@@ -1,0 +1,27 @@
+area,season,league,subject,source,detail
+Player totals,2324,ENG-Premier League,Andreas Pereira (Fulham),Understat,"FBref 2613 minutes and 3 goals; provider 2756 minutes and 3 goals; ID 922, name+club"
+Player totals,2324,ESP-La Liga,Chris Ramos (Cádiz),Understat,"FBref 2612 minutes and 5 goals; provider 2752 minutes and 5 goals; ID 6920, name+club"
+Player totals,2324,ESP-La Liga,Roberto Navarro (Cádiz),Understat,"FBref 1888 minutes and 1 goals; provider 2029 minutes and 1 goals; ID 8765, name+club"
+Player totals,2324,ESP-La Liga,Rubén Alcaraz (Cádiz),Understat,"FBref 3134 minutes and 1 goals; provider 3256 minutes and 1 goals; ID 6917, name+club"
+Player totals,2425,ESP-La Liga,Álvaro Pascual (Sevilla),Understat,"FBref 408 minutes and 1 goals; provider 43 minutes and 0 goals; ID 13276, name+club"
+Player totals,2526,ESP-La Liga,Alberto Reina (Oviedo),Understat,"FBref 2462 minutes and 4 goals; provider 2616 minutes and 4 goals; ID 13700, name+club"
+Player totals,2526,ESP-La Liga,Federico Viñas (Oviedo),Understat,"FBref 2439 minutes and 7 goals; provider 2575 minutes and 7 goals; ID 13705, name+club"
+Player totals,2526,ESP-La Liga,Ilyas Chaira (Oviedo),Understat,"FBref 2447 minutes and 6 goals; provider 2584 minutes and 7 goals; ID 13701, name+club"
+Player totals,2526,ESP-La Liga,Pape Gueye (Villarreal),Understat,"FBref 2131 minutes and 4 goals; provider 2280 minutes and 4 goals; ID 8696, initial+club+totals"
+Player totals,2526,FRA-Ligue 1,Dayann Methalie (Toulouse),Understat,"FBref 1871 minutes and 2 goals; provider 1996 minutes and 2 goals; ID 12841, name+club"
+Player totals,2324,GER-Bundesliga,Chris Führich (Stuttgart),Understat,"FBref 2567 minutes and 8 goals; provider 2709 minutes and 8 goals; ID 6449, name+club"
+Player totals,2425,GER-Bundesliga,Myron Boadu (Bochum),Understat,"FBref 1042 minutes and 8 goals; provider 999 minutes and 6 goals; ID 9612, name+club"
+Player totals,2324,ITA-Serie A,Andrea Belotti (Fiorentina / Roma),Understat,"FBref 1538 minutes and 4 goals; provider 1626 minutes and 6 goals; ID 1186, name+club"
+Player totals,2324,ITA-Serie A,Matteo Ruggeri (Atalanta),Understat,"FBref 2359 minutes and 0 goals; provider 2489 minutes and 0 goals; ID 8872, name+club"
+Player totals,2223,ITA-Serie A,Cyril Ngonge (Hellas Verona),SofaScore,"FBref 745 minutes and 3 goals; provider 828 minutes and 5 goals; ID 877037, name+club"
+Player totals,2324,ITA-Serie A,Andrea Belotti (Fiorentina / Roma),SofaScore,"FBref 1538 minutes and 4 goals; provider 1644 minutes and 6 goals; ID 220223, name+club"
+Provider ID changes,,,juan cruz armada|1992,SofaScore,"Provider IDs used in different seasons: 814360, 897902"
+FBref player vs team,2425,FRA-Ligue 1,Le Havre,goals,"Summed player rows 38, source team table 37"
+FBref player vs team,2425,FRA-Ligue 1,Toulouse,goals,"Summed player rows 43, source team table 42"
+Team fixture count,2526,FRA-Ligue 1,nantes,Football-Data,"FBref 33, scored fixtures 34"
+Team fixture count,2526,FRA-Ligue 1,toulouse,Football-Data,"FBref 33, scored fixtures 34"
+Team fixture count,2324,ITA-Serie A,atalanta,Football-Data,"FBref 37, scored fixtures 38"
+Team fixture count,2324,ITA-Serie A,fiorentina,Football-Data,"FBref 37, scored fixtures 38"
+League goal totals,2425,FRA-Ligue 1,FBref credited goals + own goals,Football-Data score totals,FBref minus reference -2 goals
+League goal totals,2324,ITA-Serie A,FBref credited goals + own goals,Football-Data score totals,FBref minus reference -5 goals
+World Cup own goals,2026,INT-World Cup,Qatar v Switzerland,FIFA match recap and saved FBref player table,FIFA credits Qatar’s equalizer to a Miro Muheim own goal; the saved FBref miscellaneous table omits it

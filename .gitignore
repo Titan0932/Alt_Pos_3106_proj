@@ -20,3 +20,4 @@ datasets/top5-football-dataset/_passnet.log
 
 datasets/top5-football-dataset/__pycache__/
 *.pyc
+.DS_Store
