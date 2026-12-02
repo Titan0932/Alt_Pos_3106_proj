@@ -1,0 +1,22 @@
+# Raw scraped HTML cache — huge, regenerable
+datasets/top5-football-dataset/data/_cache/
+*.err.log
+datasets/top5-football-dataset/__pycache__/
+*.pyc
+
+# logs / scratch
+datasets/top5-football-dataset/pull.log
+datasets/top5-football-dataset/err.txt
+datasets/top5-football-dataset/downloaded_files/
+
+# scratch pull logs
+*_pull.log
+*_pull2.log
+datasets/top5-football-dataset/_ucl.log
+datasets/top5-football-dataset/_wc_shots.log
+datasets/top5-football-dataset/data/**/_*.log
+datasets/top5-football-dataset/data/worldcup_pull.log
+datasets/top5-football-dataset/_passnet.log
+
+datasets/top5-football-dataset/__pycache__/
+*.pyc
