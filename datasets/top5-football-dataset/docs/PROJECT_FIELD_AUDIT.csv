@@ -1,0 +1,241 @@
+master_column,source,grain,recommendation,reason,project_column,epl_2223_populated_pct,epl_2324_populated_pct,epl_2425_populated_pct,epl_2526_populated_pct,top5_outfield_populated_pct,epl_observed_zeros
+league,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",league,100.0,100.0,100.0,100.0,100.0,
+season,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",,100.0,100.0,100.0,100.0,100.0,0.0
+season_label,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",season,100.0,100.0,100.0,100.0,100.0,
+team,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",clubs,100.0,100.0,100.0,100.0,100.0,
+player,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",player,100.0,100.0,100.0,100.0,100.0,
+player_key,Derived identity or join evidence,see source identity rules,Metadata or exposure,"Use for joins, minutes, grouping or display.",player_key,100.0,100.0,100.0,100.0,100.0,
+nation,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",,99.8,100.0,99.8,100.0,99.9,
+pos,FBref,player–club–league–season,Metadata or exposure,Broad FBref groups describe the season row. Detailed role labels require lineups.,position_groups,100.0,100.0,100.0,100.0,100.0,
+age,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",,100.0,100.0,99.8,100.0,99.9,0.0
+nineties,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",,100.0,100.0,100.0,100.0,100.0,57.0
+season_nineties,Derived,see source and denominator,Metadata or exposure,"Use for joins, minutes, grouping or display.",,100.0,100.0,100.0,100.0,100.0,0.0
+multi_club,Derived,see source and denominator,Metadata or exposure,"Use for joins, minutes, grouping or display.",,100.0,100.0,100.0,100.0,100.0,1868.0
+born,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",,100.0,100.0,99.8,100.0,99.9,0.0
+identity_birth_year,Derived identity or join evidence,see source identity rules,Metadata or exposure,"Use for joins, minutes, grouping or display.",birth_year,100.0,100.0,99.8,100.0,99.9,0.0
+playing_time_mp,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",appearances,100.0,100.0,100.0,100.0,100.0,0.0
+playing_time_starts,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",starts,100.0,100.0,100.0,100.0,100.0,295.0
+playing_time_min,FBref,player–club–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",fbref_minutes,100.0,100.0,100.0,100.0,100.0,0.0
+fb_gls,FBref,player–club–league–season,Extended match or context,Keep as output context and an optional finishing feature.,goals,100.0,100.0,100.0,100.0,100.0,983.0
+fb_ast,FBref,player–club–league–season,Extended match or context,Keep as output context; compare it with chance creation separately.,assists,100.0,100.0,100.0,100.0,100.0,1022.0
+fb_g_a,FBref,player–club–league–season,Cross-check or derive,Sum goals and assists if this composite is needed.,,100.0,100.0,100.0,100.0,100.0,703.0
+fb_pk,FBref,player–club–league–season,Review before use,Confirm the field definition and aggregation before adding it to a feature set.,,100.0,100.0,100.0,100.0,100.0,1970.0
+fb_crdy,FBref,player–club–league–season,Extended match or context,Keep as discipline context; cards are sparse as a role signal.,yellow_cards,100.0,100.0,100.0,100.0,100.0,553.0
+fb_crdr,FBref,player–club–league–season,Extended match or context,Keep as discipline context; red cards are rare.,red_cards,100.0,100.0,100.0,100.0,100.0,1939.0
+fb_sh,FBref,player–club–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,shots,100.0,100.0,100.0,100.0,100.0,262.0
+fb_sot,FBref,player–club–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,shots_on_target,100.0,100.0,100.0,100.0,100.0,526.0
+fb_sot_pct,FBref,player–club–league–season,Cross-check or derive,Calculate shot accuracy from shots on target and shots.,,87.7,85.9,87.7,89.0,87.9,264.0
+fb_g_sh,FBref,player–club–league–season,Cross-check or derive,Calculate goals per shot when testing finishing.,,87.7,85.9,87.7,89.0,87.9,730.0
+us_match_method,Derived identity or join evidence,see source identity rules,Metadata or exposure,"Use for joins, minutes, grouping or display.",,97.5,96.9,97.2,96.9,94.1,
+us_player_id,Understat,player–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",,97.5,96.9,97.2,96.9,94.1,0.0
+us_xg,Understat,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",expected_goals,97.5,96.9,97.2,96.9,94.1,238.0
+us_np_xg,Understat,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,non_penalty_expected_goals,97.5,96.9,97.2,96.9,94.1,238.0
+us_xa,Understat,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,expected_assists,97.5,96.9,97.2,96.9,94.1,298.0
+us_xg_chain,Understat,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",xg_chain,97.5,96.9,97.2,96.9,94.1,128.0
+us_xg_buildup,Understat,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",xg_buildup,97.5,96.9,97.2,96.9,94.1,169.0
+us_shots,Understat,player–league–season,Cross-check or derive,Use FBref shots as the single shot-volume input; compare sources separately.,,97.5,96.9,97.2,96.9,94.1,238.0
+us_key_passes,Understat,player–league–season,Cross-check or derive,Use SofaScore key passes in this extract; verify definitions before substituting.,,97.5,96.9,97.2,96.9,94.1,298.0
+us_np_goals,Understat,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",non_penalty_goals,97.5,96.9,97.2,96.9,94.1,931.0
+us_minutes,Understat,player–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",understat_minutes,97.5,96.9,97.2,96.9,94.1,0.0
+np_xg_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,97.5,96.9,97.2,96.9,94.1,238.0
+xa_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,97.5,96.9,97.2,96.9,94.1,298.0
+xg_chain_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,97.5,96.9,97.2,96.9,94.1,128.0
+shots_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,97.5,96.9,97.2,96.9,94.1,238.0
+key_passes_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,97.5,96.9,97.2,96.9,94.1,298.0
+tackles_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,99.8,100.0,0.0,0.0,50.1,100.0
+tackles_def_3rd_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,99.8,100.0,0.0,0.0,50.1,153.0
+tackles_mid_3rd_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,99.8,100.0,0.0,0.0,50.1,169.0
+tackles_att_3rd_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,99.8,100.0,0.0,0.0,50.1,293.0
+interceptions_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,100.0,100.0,100.0,100.0,100.0,325.0
+blocks_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,99.8,100.0,0.0,0.0,50.1,114.0
+fouls_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,100.0,100.0,100.0,100.0,100.0,219.0
+tackles_won_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,100.0,100.0,100.0,100.0,100.0,264.0
+errors_p90,Derived,see source and denominator,Cross-check or derive,Recompute from matched provider exposure and the required row grain.,,99.8,100.0,0.0,0.0,50.1,772.0
+np_g_minus_xg,Derived,see source and denominator,Cross-check or derive,Derive from Understat non-penalty goals and expected goals when needed.,,97.5,96.9,97.2,96.9,94.1,238.0
+ss_match_method,Derived identity or join evidence,see source identity rules,Metadata or exposure,"Use for joins, minutes, grouping or display.",,97.5,98.1,98.1,91.2,94.2,
+ss_player_id,SofaScore,player–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",sofascore_player_id,97.5,98.1,98.1,91.2,94.2,0.0
+ss_rating,SofaScore,player–league–season,Rating context,An aggregate provider judgment or rating exposure. Keep outside event inputs.,,97.5,98.1,98.1,91.2,94.2,38.0
+ss_totalRating,SofaScore,player–league–season,Rating context,An aggregate provider judgment or rating exposure. Keep outside event inputs.,,97.5,98.1,98.1,91.2,94.2,38.0
+ss_countRating,SofaScore,player–league–season,Rating context,An aggregate provider judgment or rating exposure. Keep outside event inputs.,,97.5,98.1,98.1,91.2,94.2,38.0
+ss_goals,SofaScore,player–league–season,Cross-check or derive,Use FBref goals and compare source agreement by player and season.,,97.5,98.1,98.1,91.2,94.2,916.0
+ss_bigChancesCreated,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",big_chances_created,97.5,98.1,98.1,91.2,94.2,757.0
+ss_bigChancesMissed,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",big_chances_missed,97.5,98.1,98.1,91.2,94.2,902.0
+ss_assists,SofaScore,player–league–season,Cross-check or derive,Use FBref assists and retain this alternate provider definition for checks.,,97.5,98.1,98.1,91.2,94.2,949.0
+ss_expectedAssists,SofaScore,player–league–season,Cross-check or derive,Keep the Understat xA model consistent in the main profiles.,,97.5,97.0,96.6,89.8,93.6,81.0
+ss_goalsAssistsSum,SofaScore,player–league–season,Cross-check or derive,Combined value repeats the two underlying counts.,,97.5,98.1,98.1,91.2,94.2,641.0
+ss_accuratePasses,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,pass_completions,97.5,98.1,98.1,91.2,94.2,31.0
+ss_inaccuratePasses,SofaScore,player–league–season,Cross-check or derive,Use the attempt and completion counts to calculate unsuccessful passes.,,97.5,98.1,98.1,91.2,94.2,79.0
+ss_totalPasses,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,pass_attempts,97.5,98.1,98.1,91.2,94.2,27.0
+ss_accuratePassesPercentage,SofaScore,player–league–season,Cross-check or derive,Retain the provider rate for checks. Prefer a validated success/attempt pair.,,97.5,98.1,98.1,91.2,94.2,31.0
+ss_accurateOwnHalfPasses,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",own_half_pass_completions,97.5,98.1,98.1,91.2,94.2,61.0
+ss_accurateOppositionHalfPasses,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,opposition_half_pass_completions,97.5,98.1,98.1,91.2,94.2,52.0
+ss_accurateFinalThirdPasses,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,final_third_pass_completions,97.5,98.1,98.1,91.2,94.2,82.0
+ss_keyPasses,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,key_passes,97.5,98.1,98.1,91.2,94.2,295.0
+ss_successfulDribbles,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,successful_dribbles,97.5,98.1,98.1,91.2,94.2,303.0
+ss_successfulDribblesPercentage,SofaScore,player–league–season,Cross-check or derive,Retain the provider rate for checks. Prefer a validated success/attempt pair.,,97.5,98.1,98.1,91.2,94.2,303.0
+ss_tackles,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,tackles,97.5,98.1,98.1,91.2,94.2,165.0
+ss_interceptions,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,interceptions,97.5,98.1,98.1,91.2,94.2,287.0
+ss_yellowCards,SofaScore,player–league–season,Cross-check or derive,Use FBref yellow cards for profile context.,,97.5,98.1,98.1,91.2,94.2,498.0
+ss_directRedCards,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1939.0
+ss_redCards,SofaScore,player–league–season,Cross-check or derive,Use FBref red cards; retain this as an alternate source.,,97.4,98.1,98.1,91.2,94.2,1859.0
+ss_accurateCrosses,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,completed_crosses,97.5,98.1,98.1,91.2,94.2,719.0
+ss_accurateCrossesPercentage,SofaScore,player–league–season,Cross-check or derive,Retain the provider rate for checks. Prefer a validated success/attempt pair.,,97.5,98.1,98.1,91.2,94.2,719.0
+ss_totalShots,SofaScore,player–league–season,Cross-check or derive,Use FBref shots for overall volume and this source for its shot splits.,,97.5,98.1,98.1,91.2,94.2,233.0
+ss_shotsOnTarget,SofaScore,player–league–season,Cross-check or derive,Use FBref shots on target and keep the alternate source for checks.,,97.5,98.1,98.1,91.2,94.2,468.0
+ss_shotsOffTarget,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,363.0
+ss_groundDuelsWon,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,ground_duels_won,97.5,98.1,98.1,91.2,94.2,112.0
+ss_groundDuelsWonPercentage,SofaScore,player–league–season,Cross-check or derive,Retain the provider rate for checks. Prefer a validated success/attempt pair.,,97.5,98.1,98.1,91.2,94.2,112.0
+ss_aerialDuelsWon,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,aerials_won,97.5,98.1,98.1,91.2,94.2,247.0
+ss_aerialDuelsWonPercentage,SofaScore,player–league–season,Cross-check or derive,Retain the provider rate for checks. Prefer a validated success/attempt pair.,,97.5,98.1,98.1,91.2,94.2,247.0
+ss_totalDuelsWon,SofaScore,player–league–season,Cross-check or derive,Keep aerial and ground duel wins as separate outfield measurements.,,97.5,98.1,98.1,91.2,94.2,92.0
+ss_totalDuelsWonPercentage,SofaScore,player–league–season,Cross-check or derive,Keep aerial and ground success rates as separate measurements.,,97.5,98.1,98.1,91.2,94.2,92.0
+ss_minutesPlayed,SofaScore,player–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",sofascore_minutes,97.5,98.1,98.1,91.2,94.2,0.0
+ss_goalConversionPercentage,SofaScore,player–league–season,Cross-check or derive,A finishing summary overlaps goals and shots.,,97.5,98.1,98.1,91.2,94.2,916.0
+ss_penaltiesTaken,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1868.0
+ss_penaltyGoals,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.4,98.1,98.1,91.2,94.2,1885.0
+ss_penaltyWon,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1792.0
+ss_penaltyConceded,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1738.0
+ss_shotFromSetPiece,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1680.0
+ss_freeKickGoal,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1985.0
+ss_goalsFromInsideTheBox,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,972.0
+ss_goalsFromOutsideTheBox,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1654.0
+ss_shotsFromInsideTheBox,SofaScore,player–league–season,Extended match or context,Shows shot location. Compare box frequency or share with the main shot measure.,shots_inside_box,97.5,98.1,98.1,91.2,94.2,310.0
+ss_shotsFromOutsideTheBox,SofaScore,player–league–season,Extended match or context,Shows shot location. Box and outside-box counts overlap total volume.,shots_outside_box,97.5,98.1,98.1,91.2,94.2,538.0
+ss_headedGoals,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1586.0
+ss_leftFootGoals,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1461.0
+ss_rightFootGoals,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1263.0
+ss_accurateLongBalls,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,long_pass_completions,97.5,98.1,98.1,91.2,94.2,269.0
+ss_accurateLongBallsPercentage,SofaScore,player–league–season,Cross-check or derive,Retain the provider rate for checks. Prefer a validated success/attempt pair.,,97.5,98.1,98.1,91.2,94.2,269.0
+ss_clearances,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,clearances,97.5,98.1,98.1,91.2,94.2,220.0
+ss_errorLeadToGoal,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",errors_leading_to_goal,97.5,98.1,98.1,91.2,94.2,1678.0
+ss_errorLeadToShot,SofaScore,player–league–season,Extended match or context,Keep for rare-event review. Compare accounts with enough minutes.,errors_leading_to_shot,97.5,98.1,98.1,91.2,94.2,1357.0
+ss_dispossessed,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",dispossessed,97.5,98.1,98.1,91.2,94.2,264.0
+ss_possessionLost,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",possessions_lost,97.5,98.1,98.1,91.2,94.2,39.0
+ss_possessionWonAttThird,SofaScore,player–league–season,Core match candidate,"Counts attacking-third regains, one outcome of pressing.",possession_won_attacking_third,97.5,98.1,98.1,91.2,94.2,432.0
+ss_totalChippedPasses,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,193.0
+ss_accurateChippedPasses,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,286.0
+ss_touches,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,touches,97.5,98.1,98.1,91.2,94.2,10.0
+ss_wasFouled,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",fouls_won,97.5,98.1,98.1,91.2,94.2,226.0
+ss_fouls,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",fouls_committed,97.5,98.1,98.1,91.2,94.2,202.0
+ss_hitWoodwork,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1364.0
+ss_ownGoals,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.4,98.1,98.1,91.2,94.2,1904.0
+ss_dribbledPast,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",dribbled_past,97.5,98.1,98.1,91.2,94.2,240.0
+ss_offsides,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,853.0
+ss_blockedShots,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",shots_blocked,97.5,98.1,98.1,91.2,94.2,456.0
+ss_passToAssist,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1829.0
+ss_saves,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_kilometersCovered,SofaScore,player–league–season,Measured tracking,Keep for a season-specific analysis; coverage starts in 2025/26.,distance_km,0.0,0.0,0.0,90.6,22.5,0.0
+ss_numberOfSprints,SofaScore,player–league–season,Measured tracking,Keep for a season-specific analysis; coverage starts in 2025/26.,sprints,0.0,0.0,0.0,90.6,22.5,1.0
+ss_topSpeed,SofaScore,player–league–season,Measured tracking,Keep for a season-specific analysis; coverage starts in 2025/26.,top_speed_kmh,0.0,0.0,0.0,90.6,22.5,0.0
+ss_cleanSheet,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,909.0
+ss_penaltyFaced,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_penaltySave,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_savedShotsFromInsideTheBox,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_savedShotsFromOutsideTheBox,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_goalsConcededInsideTheBox,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,160.0
+ss_goalsConcededOutsideTheBox,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,494.0
+ss_punches,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_runsOut,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_successfulRunsOut,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_highClaims,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_crossesNotClaimed,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_matchesStarted,SofaScore,player–league–season,Cross-check or derive,Use the FBref club-stint starts when consolidating a league season.,,97.5,98.1,98.1,91.2,94.2,262.0
+ss_penaltyConversion,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1886.0
+ss_setPieceConversion,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1985.0
+ss_totalAttemptAssist,SofaScore,player–league–season,Cross-check or derive,Use the declared key-pass measure; keep this for provider comparisons.,,97.5,98.1,98.1,91.2,94.2,295.0
+ss_totalContest,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,dribble_attempts,97.5,98.1,98.1,91.2,94.2,203.0
+ss_totalCross,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",cross_attempts,97.5,98.1,98.1,91.2,94.2,332.0
+ss_duelLost,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,duels_lost,97.5,98.1,98.1,91.2,94.2,78.0
+ss_aerialLost,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,aerials_lost,97.5,98.1,98.1,91.2,94.2,171.0
+ss_attemptPenaltyMiss,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,2025.0
+ss_attemptPenaltyPost,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,2027.0
+ss_attemptPenaltyTarget,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,1987.0
+ss_totalLongBalls,SofaScore,player–league–season,Core match candidate,Prioritize for event-level equivalents and display comparisons.,long_pass_attempts,97.5,98.1,98.1,91.2,94.2,185.0
+ss_goalsConceded,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.5,98.1,98.1,91.2,94.2,150.0
+ss_tacklesWon,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",tackles_won,97.5,98.1,98.1,91.2,94.2,233.0
+ss_tacklesWonPercentage,SofaScore,player–league–season,Cross-check or derive,Retain the provider rate for checks. Prefer a validated success/attempt pair.,,97.5,98.1,98.1,91.2,94.2,233.0
+ss_scoringFrequency,SofaScore,player–league–season,Cross-check or derive,Goals and exposure describe the same scoring frequency.,,97.5,98.1,98.1,91.2,94.2,916.0
+ss_yellowRedCards,SofaScore,player–league–season,Specialist match detail,Keep in the master for situational analysis or provider cross-checks.,,97.4,98.1,98.1,91.2,94.2,1949.0
+ss_savesCaught,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_savesParried,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,97.5,98.1,98.1,91.2,94.2,2033.0
+ss_totalOwnHalfPasses,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",own_half_pass_attempts,97.5,98.1,98.1,91.2,94.2,56.0
+ss_totalOppositionHalfPasses,SofaScore,player–league–season,Extended match or context,"Keep for targeted comparisons, availability checks or sensitivity tests.",opposition_half_pass_attempts,97.5,98.1,98.1,91.2,94.2,38.0
+ss_totwAppearances,SofaScore,player–league–season,Rating context,An aggregate provider judgment or rating exposure. Keep outside event inputs.,,97.5,98.1,98.1,91.2,94.2,1325.0
+ss_expectedGoals,SofaScore,player–league–season,Cross-check or derive,Keep the Understat xG model consistent in the main profiles.,,97.5,88.9,86.6,82.2,88.0,76.0
+ss_goalKicks,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,0.0,98.1,98.1,91.2,69.9,1275.0
+ss_ballRecovery,SofaScore,player–league–season,Extended match or context,Useful for regains; the 2022/23 coverage gap limits comparisons.,ball_recoveries,0.2,98.1,98.1,91.2,69.9,77.0
+ss_outfielderBlocks,SofaScore,player–league–season,Cross-check or derive,Use blocked shots consistently; this additional block field is sparse by season.,,0.0,98.1,0.0,91.2,28.0,257.0
+ss_id,SofaScore,player–league–season,Metadata or exposure,"Use for joins, minutes, grouping or display.",,0.0,0.0,98.1,91.2,46.2,0.0
+ss_appearances,SofaScore,player–league–season,Cross-check or derive,Use FBref club-stint appearances in the project profile.,,97.5,98.1,98.1,91.2,94.2,0.0
+ss_goalsPrevented,SofaScore,player–league–season,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,8.5,0.0,0.0,0.0,0.4,0.0
+fifa_overall_rating,SoFIFA,player–game roster,Game-roster context,"Use as reference with the game edition, outside the match feature set.",fifa_overall_rating,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_potential,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_id,SoFIFA,player–game roster,Metadata or exposure,"Use for joins, minutes, grouping or display.",,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_birth_year,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,0.0,92.0,68.9,91.4,57.4,0.0
+fifa_height,SoFIFA,player–game roster,Game-roster context,"Use as reference with the game edition, outside the match feature set.",fifa_height,88.1,92.0,68.9,91.4,77.7,
+fifa_weight,SoFIFA,player–game roster,Game-roster context,"Use as reference with the game edition, outside the match feature set.",fifa_weight,88.1,92.0,68.9,91.4,77.7,
+fifa_foot,SoFIFA,player–game roster,Game-roster context,"Use as reference with the game edition, outside the match feature set.",fifa_foot,88.1,92.0,68.9,91.4,77.7,
+fifa_best_position,SoFIFA,player–game roster,Game-roster context,"Use as reference with the game edition, outside the match feature set.",fifa_best_position,88.1,5.0,68.9,91.4,57.4,
+fifa_growth,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,559.0
+fifa_joined,SoFIFA,player–game roster,Archive only,Roster economics and dates answer a different scouting question.,,0.0,80.4,68.9,91.4,53.8,
+fifa_loan_date_end,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,0.0,0.0,7.2,7.6,4.8,
+fifa_crossing,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_finishing,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_heading_accuracy,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_short_passing,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_volleys,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_dribbling,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_curve,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_fk_accuracy,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_long_passing,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_ball_control,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_acceleration,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_sprint_speed,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_agility,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_reactions,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_balance,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_shot_power,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_jumping,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_stamina,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_strength,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_long_shots,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_aggression,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_interceptions,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_attack_position,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_vision,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_penalties,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_composure,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_defensive_awareness,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_standing_tackle,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_sliding_tackle,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_gk_diving,SoFIFA,player–game roster,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_gk_handling,SoFIFA,player–game roster,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_gk_kicking,SoFIFA,player–game roster,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_gk_positioning,SoFIFA,player–game roster,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_gk_reflexes,SoFIFA,player–game roster,Goalkeeper analysis,Keep with the source for a separate goalkeeper task.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_weak_foot,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,90.6,68.9,91.4,77.6,0.0
+fifa_skill_moves,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_attacking_work_rate,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,0.0,0.0,0.0,20.4,
+fifa_defensive_work_rate,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,0.0,0.0,0.0,20.4,
+fifa_international_reputation,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_body_type,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,0.0,92.0,68.9,91.4,57.4,
+fifa_pace,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,5.0,68.9,91.4,57.4,0.0
+fifa_face_shooting,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,5.0,68.9,91.4,57.4,0.0
+fifa_face_passing,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,5.0,68.9,91.4,57.4,0.0
+fifa_face_dribbling,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,5.0,68.9,91.4,57.4,0.0
+fifa_face_defending,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,5.0,68.9,91.4,57.4,0.0
+fifa_face_physical,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,5.0,68.9,91.4,57.4,0.0
+fifa_playstyles,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,0.0,68.7,56.4,72.4,40.4,
+fifa_number_of_playstyles,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,0.0,68.7,68.9,91.4,51.3,161.0
+fifa_acceleration_type,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,0.0,0.0,68.9,91.4,36.4,
+fifa_club_position,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,87.9,92.0,68.9,91.4,77.7,
+fifa_contract_start,SoFIFA,player–game roster,Archive only,Roster economics and dates answer a different scouting question.,,88.1,80.4,61.7,83.8,69.4,0.0
+fifa_contract_end,SoFIFA,player–game roster,Archive only,Roster economics and dates answer a different scouting question.,,87.9,80.4,61.7,83.8,69.4,0.0
+fifa_value_eur,SoFIFA,player–game roster,Archive only,Roster economics and dates answer a different scouting question.,,88.1,92.0,68.9,91.4,77.7,1.0
+fifa_wage_eur,SoFIFA,player–game roster,Archive only,Roster economics and dates answer a different scouting question.,,88.1,92.0,68.9,91.4,77.7,1.0
+fifa_release_clause_eur,SoFIFA,player–game roster,Archive only,Roster economics and dates answer a different scouting question.,,88.1,80.4,68.9,91.4,74.2,102.0
+fifa_age,SoFIFA,player–game roster,Game-roster reference,Game ratings or roster labels can encode positional judgments.,,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_edition,SoFIFA,player–game roster,Game-roster context,"Use as reference with the game edition, outside the match feature set.",fifa_edition,88.1,92.0,68.9,91.4,77.7,
+fifa_match_method,Derived identity or join evidence,see source identity rules,Metadata or exposure,"Use for joins, minutes, grouping or display.",,88.1,92.0,68.9,91.4,77.7,
+fifa_height_cm,SoFIFA,player–game roster,Metadata or exposure,"Use for joins, minutes, grouping or display.",fifa_height_cm,88.1,92.0,68.9,91.4,77.7,0.0
+fifa_weight_kg,SoFIFA,player–game roster,Metadata or exposure,"Use for joins, minutes, grouping or display.",fifa_weight_kg,88.1,92.0,68.9,91.4,77.7,0.0

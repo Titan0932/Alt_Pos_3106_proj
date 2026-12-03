@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football position profiles</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f3f6f5;
+  --surface: #fff;
+  --ink: #102924;
+  --muted: #546661;
+  --line: #d5e0db;
+  --accent: #146c57;
+  --accent-light: #e3f1eb;
+  --navy: #12332e;
+  --tabular: ui-monospace, "SF Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #121e1c;
+    --surface: #192826;
+    --ink: #e9f2ee;
+    --muted: #a5bbb2;
+    --line: #354a43;
+    --accent: #76d4ab;
+    --accent-light: #233d34;
+    --navy: #0a1b17;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
+a { color: var(--accent); }
+button, input, select { font: inherit; }
+button, summary, select { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.masthead {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  align-items: center; padding: 13px clamp(16px, 3vw, 40px); background: var(--navy); color: #eff8f3;
+}
+.masthead nav { display: flex; flex-wrap: wrap; gap: 16px; }
+.masthead a { color: #b4e3ce; font-size: .88rem; text-underline-offset: 3px; }
+.masthead span { font-weight: 740; letter-spacing: -.02em; }
+.layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - 49px); }
+aside { border-right: 1px solid var(--line); background: var(--surface); }
+.sidebar { position: sticky; top: 0; display: flex; flex-direction: column; max-height: 100dvh; }
+.filters { padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.filters label { display: grid; gap: 4px; color: var(--muted); font-size: .78rem; font-weight: 650; min-width: 0; }
+.full { grid-column: 1 / -1; }
+input:not([type="checkbox"]), select {
+  min-width: 0; width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 6px;
+  color: var(--ink); background: var(--paper); font-size: .85rem;
+}
+#count {
+  min-height: 37px; margin: 0; padding: 9px 18px; font-size: .8rem;
+  color: var(--muted); border-block: 1px solid var(--line);
+}
+#roster { overflow-y: auto; min-height: 0; }
+.roster-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px;
+  text-align: left; width: 100%; border: 0; border-bottom: 1px solid var(--line);
+  border-inline-start: 3px solid transparent; background: var(--surface); color: var(--ink); padding: 10px 15px;
+}
+.roster-row:hover, .roster-row[aria-current="true"] { background: var(--accent-light); }
+.roster-row[aria-current="true"] { border-inline-start-color: var(--accent); }
+.roster-row b, .roster-row .club { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.club, .roster-row small { color: var(--muted); font-size: .75rem; }
+.roster-row .position { font: .75rem/1.5 var(--tabular); color: var(--accent); }
+main { width: min(100%, 1440px); margin-inline: auto; padding: clamp(18px, 3vw, 38px); min-width: 0; }
+h1, h2, h3, p { margin-block-start: 0; }
+h1 { margin-bottom: 5px; font-size: clamp(2rem, 3.75vw, 3.65rem); letter-spacing: -.055em; line-height: 1.03; overflow-wrap: anywhere; }
+h2 { margin-bottom: 8px; font-size: 1.12rem; letter-spacing: -.018em; }
+h3 { margin-bottom: 0; font-size: .91rem; }
+.subline { color: var(--muted); margin-bottom: 14px; }
+.hero {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-start;
+  padding: clamp(17px, 2.3vw, 28px); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+  border-radius: 8px; background: var(--surface);
+}
+.role { display: grid; gap: 3px; font-size: .84rem; color: var(--muted); }
+.role b { color: var(--ink); font-weight: 670; }
+.exposure { display: grid; gap: 3px; font-size: .81rem; color: var(--muted); min-width: 105px; }
+.exposure b { color: var(--accent); font: 700 1.8rem/1.2 var(--tabular); }
+.block { margin-block: 23px; }
+.note { color: var(--muted); font-size: .82rem; margin-bottom: 11px; }
+.note:last-child { margin-bottom: 0; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 861px) and (max-width: 1240px) { .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .metrics { grid-template-columns: 1fr; } }
+.detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 680px) { .detail-grid { grid-template-columns: 1fr; } }
+.panel { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); min-width: 0; }
+
+.scope-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 14px;
+}
+.scope-label { color: var(--muted); font-size: .84rem; padding-inline-end: 4px; }
+.scope-button {
+  background: var(--surface); color: var(--muted); border: 1px solid var(--line);
+  padding: 7px 13px; border-radius: 6px; font-weight: 650; font-size: .84rem;
+}
+.scope-button[aria-pressed="true"] {
+  background: var(--accent-light); border-color: var(--accent); color: var(--accent);
+}
+.scope-button:hover { color: var(--accent); }
+.performance {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; margin: 0;
+}
+.performance > div { padding: 11px 13px; }
+.performance dt, .attribute-panel dt { color: var(--muted); font-size: .82rem; }
+.performance dd {
+  margin: 3px 0 0; font: 700 1.25rem/1.25 var(--tabular);
+}
+.attribute-panel { padding: 13px 14px; }
+.attribute-panel dl {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px;
+  margin: 8px 0 0; font-size: .83rem;
+}
+.attribute-panel dd { margin: 0; text-align: right; font-weight: 690; font-variant-numeric: tabular-nums; }
+.attributes .value { color: var(--accent); }
+.coverage { display: inline-block; margin-left: 4px; color: var(--muted); font: .68rem system-ui, sans-serif; }
+.scouting { margin: 10px 0; }
+.scouting dt, .scouting dd { display: inline; margin: 0 5px 0 0; }
+.scouting dt { color: var(--muted); font-size: .78rem; }
+.scouting dd { font-size: .83rem; font-weight: 650; margin-right: 16px; }
+.ranks { padding: 10px 14px; margin: 0; }
+.rank-row {
+  display: grid; grid-template-columns: minmax(110px, 190px) minmax(50px, 1fr) 70px;
+  gap: 10px; align-items: center; padding: 6px 0;
+  border-bottom: 1px solid var(--line); font-size: .83rem;
+}
+.rank-row:last-child { border-bottom: 0; }
+.rank-row dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.rank-row small { color: var(--muted); }
+.track { display: block; height: 6px; background: var(--line); border-radius: 4px; }
+.track span { display: block; width: var(--rank); height: 100%; background: var(--accent); border-radius: 4px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 610px; font-size: .84rem; }
+th, td { padding: 8px 11px; text-align: left; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: .75rem; }
+td.number { text-align: right; font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: none; }
+tr.active td { background: var(--accent-light); }
+details > summary { padding: 12px 15px; font-weight: 660; }
+details > div { padding: 0 15px 14px; color: var(--muted); font-size: .86rem; }
+details ul { padding-inline-start: 20px; margin-block: 0 9px; }
+.empty { padding: 27px 16px; color: var(--muted); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { border-right: 0; border-bottom: 1px solid var(--line); }
+  .sidebar { position: static; }
+  #roster { max-height: 175px; }
+}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <span>Player season profiles</span>
+  <nav aria-label="Dataset files">
+    <a href="../data/project/premier_league_seasons.csv">Premier League CSV</a>
+    <a href="../docs/PROJECT_DATA.md">Data notes</a>
+  </nav>
+</header>
+<div class="layout">
+  <aside aria-label="Find players">
+    <div class="sidebar">
+      <div class="filters">
+        <label class="full">Player or club<input id="search" type="search" placeholder="Search by name"></label>
+        <label>League played in<select id="league"></select></label>
+        <label>Position group<select id="position">
+          <option value="">All positions</option>
+          <option value="GK">Goalkeeper</option>
+          <option value="DF">Defender</option>
+          <option value="MF">Midfielder</option>
+          <option value="FW">Forward</option>
+        </select></label>
+      </div>
+      <p id="count" aria-live="polite"></p>
+      <div id="roster"></div>
+    </div>
+  </aside>
+  <main id="card" aria-label="Player profile"></main>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script id="config" type="application/json">__CONFIG__</script>
+<script>
+const {columns, data} = JSON.parse(document.getElementById('data').textContent);
+const config = JSON.parse(document.getElementById('config').textContent);
+const profiles = data.map(row => Object.fromEntries(columns.map((col, i) => [col, row[i]])));
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
+const searchText = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const leaguesOf = row => row.leagues.split(' / ');
+const leagueName = league => league.split('-').slice(1).join('-');
+const groupName = {GK: 'Goalkeeper', DF: 'Defender', MF: 'Midfielder', FW: 'Forward'};
+const number = (value, digits = 0) => value == null ? '—' :
+  value.toLocaleString('en', {maximumFractionDigits: digits});
+const money = value => value == null ? '—' : '€' + number(value);
+const identity = row => row.player_key;
+const histories = new Map();
+const players = [];
+for (const row of profiles) {
+  const key = identity(row);
+  if (!histories.has(key)) histories.set(key, new Map());
+  histories.get(key).set(row.season, row);
+  if (row.season === 'Overall') players.push(row);
+}
+const leagues = [...new Set(players.flatMap(leaguesOf))].sort();
+$('league').innerHTML = '<option value="">All leagues</option>' + leagues.map(league =>
+  `<option value="${esc(league)}">${esc(leagueName(league))}</option>`).join('');
+let selected = players.findIndex(row => row.player === 'Cole Palmer');
+let scope;
+
+function playerHistory(index) {
+  const history = histories.get(identity(players[index]));
+  const seasons = [...history.keys()].filter(season => season !== 'Overall').sort().reverse();
+  return {history, seasons};
+}
+
+function renderRoster() {
+  const term = searchText($('search').value.trim());
+  const matches = [];
+  players.forEach((row, index) => {
+    if (($('league').value && !leaguesOf(row).includes($('league').value)) ||
+        ($('position').value && !row.position_groups.split(',').includes($('position').value)) ||
+        !searchText(`${row.player} ${row.clubs}`).includes(term)) return;
+    matches.push(index);
+  });
+  if (!matches.includes(selected)) selected = matches[0] ?? null;
+  $('count').textContent = `${number(matches.length)} ${matches.length === 1 ? 'player' : 'players'}`;
+  $('roster').innerHTML = matches.map(index => {
+    const row = players[index];
+    return `<button class="roster-row" type="button" data-player="${index}" aria-current="${index === selected}">
+      <b>${esc(row.player)}</b><span class="position">${esc(row.primary_group)}</span>
+      <span class="club">${esc(row.clubs)}</span><small>${number(row.fbref_minutes)} min</small>
+    </button>`;
+  }).join('');
+  renderProfile();
+}
+
+const friendlyLabels = {
+  own_half_passes: 'Own-half pass completions', opp_half_passes: 'Opposition-half pass completions',
+  final_third_passes: 'Final-third pass completions', long_balls: 'Long-pass completions',
+  press_won_att_third: 'Attacking-third ball wins', aerial_pct: 'Aerial duels won %',
+  ground_duel_pct: 'Ground duels won %', error_to_shot: 'Errors leading to shots',
+  error_to_goal: 'Errors leading to goals', pass_accuracy: 'Pass accuracy',
+  att_positioning: 'Attacking positioning', def_awareness: 'Defensive awareness',
+  fk_accuracy: 'Free-kick accuracy',
+};
+const label = key => friendlyLabels[key] || key[0].toUpperCase() + key.slice(1).replaceAll('_', ' ');
+const shareFields = new Set(['pass_accuracy', 'aerial_pct', 'ground_duel_pct']);
+const decimalFields = new Set(['expected_goals', 'non_penalty_expected_goals', 'expected_assists', 'xg_chain']);
+
+function stat(row, field) {
+  const value = row[field];
+  const display = number(value, decimalFields.has(field) || shareFields.has(field) ? 2 : 0);
+  const unit = shareFields.has(field) && value != null ? '%' : '';
+  const matched = row.partial[field];
+  const coverage = matched == null ? '' :
+    `<small class="coverage" title="${matched} of ${row.league_seasons} league-seasons available">(${matched}/${row.league_seasons})</small>`;
+  return display + unit + coverage;
+}
+
+function detailPanel(title, fields, row, attributes = false) {
+  const rows = Object.entries(fields).map(([key, field]) => {
+    const partial = row.attribute_partial?.[field];
+    const coverage = partial == null ? '' :
+      `<small class="coverage" title="${partial} of ${row.attribute_editions} available editions">(${partial}/${row.attribute_editions})</small>`;
+    return `<dt>${esc(label(key))}</dt><dd class="${attributes ? 'value' : ''}">
+      ${attributes ? number(row[field], 1) + coverage : stat(row, field)}</dd>`;
+  }).join('');
+  return `<section class="panel attribute-panel${attributes ? ' attributes' : ''}">
+    <h3>${esc(label(title))}</h3><dl>${rows}</dl></section>`;
+}
+
+function renderAttributes(row) {
+  if (!row.fifa_edition) return '<p class="note">SoFIFA ratings unavailable for this period.</p>';
+  const context = [
+    ['Preferred foot', row.fifa_foot], ['Height', row.fifa_height], ['Weight', row.fifa_weight],
+    ['Overall rating', row.fifa_overall_rating], ['Potential', row.fifa_potential],
+    ['Value', money(row.fifa_value_eur)], ['Wage', money(row.fifa_wage_eur)],
+    ['Release clause', money(row.fifa_release_clause_eur)], ['Contract end', row.fifa_contract_end],
+  ];
+  const styles = row.fifa_playstyles ? row.fifa_playstyles.replaceAll('\u2003', ' · ') : '';
+  return `
+    <dl class="scouting">${context.map(([key, value]) =>
+      `<dt>${esc(key)}</dt><dd>${esc(value ?? '—')}</dd>`).join('')}</dl>
+    <div class="metrics">${Object.entries(config.attributes).map(([group, fields]) =>
+      detailPanel(group, fields, row, true)).join('')}</div>
+    ${styles ? `<p class="note" style="margin-top:9px"><b>EA PlayStyles</b> ${esc(styles)}</p>` : ''}`;
+}
+
+function renderRanks(row) {
+  const items = config.percentiles.flatMap(([key, text]) => {
+    const rank = row[`rank_${key}`];
+    if (rank == null) return [];
+    const peers = row[`peers_${key}`];
+    const unit = key.endsWith('_p90') ? ' /90' : '%';
+    return [`<div class="rank-row">
+      <dt>${esc(text + unit)}</dt><span class="track" aria-hidden="true"><span style="--rank:${rank}%"></span></span>
+      <dd>${number(rank)} <small>· ${number(peers)}</small></dd>
+    </div>`];
+  });
+  return items.length ? `<dl class="panel ranks">${items.join('')}</dl>` :
+    '<p class="note">No ranking available for this period.</p>';
+}
+
+function renderHistory(history, seasons) {
+  return seasons.map(season => {
+    const row = history.get(season);
+    return `<tr class="${season === scope ? 'active' : ''}">
+      <td>${esc(season)}</td>
+      <td>${esc(row.clubs)}</td>
+      ${['fbref_minutes', 'goals', 'assists', 'expected_goals', 'non_penalty_expected_goals',
+          'expected_assists', 'xg_chain', 'understat_shots'].map(field =>
+        `<td class="number">${stat(row, field)}</td>`).join('')}
+    </tr>`;
+  }).join('');
+}
+
+function renderProfile() {
+  if (selected == null) {
+    $('card').innerHTML = '<p class="empty">No players match these filters.</p>';
+    return;
+  }
+  const {history, seasons} = playerHistory(selected);
+  if (!history.has(scope)) scope = seasons[0];
+  const row = history.get(scope);
+  const overall = scope === 'Overall';
+  const period = overall
+    ? [...new Set([seasons[seasons.length - 1], seasons[0]])].join('–') : scope;
+  const peerNote = `${groupName[row.primary_group]} peers across the five leagues · ${config.peerMinutes}+ minutes
+    in ${overall ? 'the dataset window' : scope}. Counts use per-90 rates to compare workloads.
+    The small number beside each percentile is the number of eligible profiles for that metric.`;
+  const attributesNote = overall && row.roster_season
+    ? `Ratings average ${row.attribute_editions} distinct EA ${row.attribute_editions === 1 ? 'edition' : 'editions'}.
+       Roster context uses ${row.fifa_edition} from ${row.roster_season}.`
+    : 'SoFIFA game-roster ratings for the selected season.';
+  $('card').innerHTML = `
+    <nav class="scope-bar" aria-label="Profile period">
+      <span class="scope-label" aria-hidden="true">Period</span>
+      ${['Overall', ...seasons].map(season =>
+        `<button type="button" class="scope-button" aria-pressed="${season === scope}"
+          data-scope="${esc(season)}">${esc(season)}</button>`).join('')}
+    </nav>
+    <div class="hero">
+      <div>
+        <h1>${esc(row.player)}</h1>
+        <p class="subline">${esc(row.clubs)} · ${esc(leaguesOf(row).map(leagueName).join(' / '))}</p>
+        <div class="role">
+          <span>FBref groups <b>${esc(row.position_groups.replaceAll(',', ', '))}</b>
+            ${row.age == null ? '' : ` · Age ${overall ? 'in latest season ' : ''}<b>${number(row.age)}</b>`}
+            ${row.nation ? ` · <b>${esc(row.nation)}</b>` : ''}</span>
+          <span>SoFIFA best position <b>${row.fifa_best_position
+            ? `${esc(row.fifa_best_position)} · ${esc(row.fifa_edition)}` : '—'}</b></span>
+        </div>
+      </div>
+      <div class="exposure"><b>${esc(overall ? 'Overall' : period)}</b>
+        <span>${overall ? esc(period) : 'League season'}</span></div>
+    </div>
+    <section class="block" aria-label="Performance">
+      <h2>Performance — ${esc(scope)}</h2>
+      <p class="note">League totals. xG means expected goals and xA means expected assists.</p>
+      <dl class="performance">${Object.entries(config.performance).map(([title, field]) =>
+        `<div class="panel"><dt>${esc(title)}</dt><dd>${stat(row, field)}</dd></div>`).join('')}</dl>
+    </section>
+    <section class="block" aria-label="Match detail">
+      <h2>Detail — ${esc(scope)}</h2>
+      <p class="note">SofaScore match totals and success percentages.
+        ${Object.keys(row.partial).length ? 'Numbers in parentheses show available league-seasons for partial totals.' : ''}</p>
+      <div class="metrics detail-grid">
+        ${detailPanel('on_the_ball', config.onBall, row)}
+        ${detailPanel('defending_and_pressing', config.defending, row)}
+      </div>
+    </section>
+    <section class="block" aria-label="EA attributes">
+      <h2>Attributes — ${esc(overall ? 'Overall' : row.fifa_edition || 'SoFIFA')}</h2>
+      <p class="note">${esc(attributesNote)}</p>
+      ${renderAttributes(row)}
+    </section>
+    <section class="block" aria-label="Peer percentiles">
+      <h2>Percentiles — ${esc(scope)}</h2>
+      <p class="note">${esc(peerNote)}</p>
+      ${renderRanks(row)}
+    </section>
+    <details class="panel">
+      <summary>Compare season totals</summary>
+      <div class="scroll"><table><thead><tr>
+        <th scope="col">Season</th><th scope="col">Clubs</th><th scope="col">Minutes</th>
+        <th scope="col">Goals</th><th scope="col">Assists</th><th scope="col">xG</th>
+        <th scope="col">Non-penalty xG</th><th scope="col">xA</th><th scope="col">xG chain</th><th scope="col">Shots</th>
+      </tr></thead><tbody>${renderHistory(history, seasons)}</tbody></table></div>
+    </details>`;
+}
+
+$('roster').addEventListener('click', event => {
+  const button = event.target.closest('button[data-player]');
+  if (!button) return;
+  selected = Number(button.dataset.player);
+  renderProfile();
+  for (const row of $('roster').querySelectorAll('[data-player]')) {
+    row.setAttribute('aria-current', String(Number(row.dataset.player) === selected));
+  }
+});
+
+$('card').addEventListener('click', event => {
+  const button = event.target.closest('button[data-scope]');
+  if (!button) return;
+  scope = button.dataset.scope;
+  renderProfile();
+  const current = $('card').querySelector('.scope-button[aria-pressed="true"]');
+  current?.focus({preventScroll: true});
+});
+
+for (const key of ['search', 'league', 'position']) $(key).addEventListener('input', renderRoster);
+renderRoster();
+</script>
+</body>
+</html>
