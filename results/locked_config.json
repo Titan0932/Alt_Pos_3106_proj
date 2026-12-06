@@ -1,0 +1,94 @@
+{
+  "input_csv": "/Users/testuser/Documents/MyFiles/School/COMP 3106/Final project/premier_league_2015_16_player_position_stats.csv",
+  "best_rf_params": {
+    "n_estimators": 300,
+    "max_depth": 8,
+    "min_samples_leaf": 3,
+    "class_weight": "balanced",
+    "sample_weight_mode": "minutes",
+    "random_state": 42
+  },
+  "supported_roles": [
+    "Center Attacking Midfield",
+    "Center Defensive Midfield",
+    "Center Forward",
+    "Left Back",
+    "Left Center Back",
+    "Left Center Forward",
+    "Left Center Midfield",
+    "Left Defensive Midfield",
+    "Left Midfield",
+    "Left Wing",
+    "Left Wing Back",
+    "Right Back",
+    "Right Center Back",
+    "Right Center Forward",
+    "Right Center Midfield",
+    "Right Defensive Midfield",
+    "Right Midfield",
+    "Right Wing",
+    "Right Wing Back"
+  ],
+  "feature_columns": [
+    "pass_per_90",
+    "ball_receipt_per_90",
+    "carry_per_90",
+    "dribble_per_90",
+    "shot_per_90",
+    "duel_per_90",
+    "dispossessed_per_90",
+    "miscontrol_per_90",
+    "foul_won_per_90",
+    "pressure_per_90",
+    "ball_recovery_per_90",
+    "clearance_per_90",
+    "block_per_90",
+    "interception_per_90",
+    "dribbled_past_per_90",
+    "foul_committed_per_90"
+  ],
+  "dev_training_rows": 633,
+  "dev_training_players": 305,
+  "general_test_players": 77,
+  "manual_test_players": 6,
+  "pipeline_config": {
+    "input_csv": "premier_league_2015_16_player_position_stats.csv",
+    "dropped_positions": [
+      "Goalkeeper",
+      "Center Midfield",
+      "Center Back",
+      "Left Attacking Midfield",
+      "Right Attacking Midfield"
+    ],
+    "default_min_position_minutes": 180.0,
+    "position_min_minutes_overrides": {
+      "Left Wing Back": 90.0,
+      "Right Wing Back": 90.0
+    },
+    "alternative_min_minutes": 180.0,
+    "random_seed": 42,
+    "general_test_fraction": 0.2,
+    "cv_folds": 5,
+    "top_k": 5,
+    "rf_n_estimators": 300,
+    "rf_grid": {
+      "max_depth": [
+        8,
+        16,
+        null
+      ],
+      "min_samples_leaf": [
+        1,
+        3
+      ],
+      "class_weight": [
+        null,
+        "balanced"
+      ],
+      "sample_weight_mode": [
+        "none",
+        "minutes"
+      ]
+    }
+  }
+}

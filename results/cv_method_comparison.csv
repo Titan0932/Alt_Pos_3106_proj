@@ -1,0 +1,4 @@
+method,total_eval_players,eligible_players,hits,hit_rate,hit_rate_pct,only_unsupported_alt_players,no_qualifying_alt_players,main_pos_top1_acc,main_pos_topk_recall
+frequency_baseline,305,163,86,0.5276,52.76,0,142,0.0557,0.3607
+nearest_average_baseline,305,163,147,0.9018,90.18,0,142,0.2689,0.859
+random_forest,305,163,154,0.9448,94.48,0,142,0.3377,0.882

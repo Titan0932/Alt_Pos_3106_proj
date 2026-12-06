@@ -1,0 +1,55 @@
+============================================================================
+PLAYER POSITION RECOMMENDATION WALKTHROUGH: Gylfi Þór Sigurðsson (ID: 3944)
+============================================================================
+Team(s)                : Swansea City
+Split                  : manual_test
+Total outfield minutes : 2896.2 min
+Main position          : Center Attacking Midfield (2045.5 min)
+Verified alternatives  : Center Forward, Left Attacking Midfield
+
+1. Frequency Baseline (training profile count; higher = more common)
+   #1  Center Forward                score=50.0000  <-- [VERIFIED ALT - HIT]
+   #2  Right Wing                    score=47.0000
+   #3  Center Attacking Midfield     score=45.0000  <-- [MAIN]
+   #4  Left Wing                     score=45.0000
+   #5  Right Center Midfield         score=45.0000
+
+2. Nearest-Average Baseline (Euclidean distance; smaller = closer)
+   #1  Left Midfield                 score= 2.3210
+   #2  Right Midfield                score= 2.3339
+   #3  Center Attacking Midfield     score= 2.3490  <-- [MAIN]
+   #4  Right Wing                    score= 2.4992
+   #5  Right Center Midfield         score= 2.6730
+
+3. Random Forest (predicted probability; higher = stronger match)
+   #1  Right Wing                    score= 0.1432
+   #2  Right Midfield                score= 0.1322
+   #3  Center Attacking Midfield     score= 0.1313  <-- [MAIN]
+   #4  Left Midfield                 score= 0.1274
+   #5  Left Wing                     score= 0.1076
+
+----------------------------------------------------------------------------
+PROFILE COMPARISONS FOR RANDOM FOREST TOP-5 (player vs. role training avg)
+Note: These show statistical resemblance, not causal proof of future fit.
+----------------------------------------------------------------------------
+#1 Right Wing (RF prob = 0.143):
+   - Clearances            : player   0.62/90  vs.  Right Wing avg   0.63/90
+   - Blocks                : player   2.08/90  vs.  Right Wing avg   2.06/90
+   - Interceptions         : player   0.84/90  vs.  Right Wing avg   0.74/90
+#2 Right Midfield (RF prob = 0.132):
+   - Clearances            : player   0.62/90  vs.  Right Midfield avg   0.75/90
+   - Interceptions         : player   0.84/90  vs.  Right Midfield avg   0.81/90
+   - Passes                : player  39.81/90  vs.  Right Midfield avg  38.20/90
+#3 Center Attacking Midfield (RF prob = 0.131):
+   - Clearances            : player   0.62/90  vs.  Center Attacking Midfield avg   0.60/90
+   - Interceptions         : player   0.84/90  vs.  Center Attacking Midfield avg   0.58/90
+   - Shots                 : player   2.67/90  vs.  Center Attacking Midfield avg   2.09/90
+#4 Left Midfield (RF prob = 0.127):
+   - Dribbled past         : player   1.37/90  vs.  Left Midfield avg   1.72/90
+   - Clearances            : player   0.62/90  vs.  Left Midfield avg   0.91/90
+   - Dispossessed          : player   1.40/90  vs.  Left Midfield avg   2.25/90
+#5 Left Wing (RF prob = 0.108):
+   - Clearances            : player   0.62/90  vs.  Left Wing avg   0.77/90
+   - Dribbles              : player   1.55/90  vs.  Left Wing avg   3.90/90
+   - Interceptions         : player   0.84/90  vs.  Left Wing avg   0.84/90
+

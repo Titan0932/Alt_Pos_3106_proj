@@ -1,0 +1,17 @@
+feature,importance
+clearance_per_90,0.1099
+miscontrol_per_90,0.0977
+dispossessed_per_90,0.0695
+pass_per_90,0.0662
+pressure_per_90,0.0645
+ball_recovery_per_90,0.0643
+dribble_per_90,0.0636
+interception_per_90,0.0622
+duel_per_90,0.0619
+shot_per_90,0.0559
+dribbled_past_per_90,0.0526
+ball_receipt_per_90,0.0515
+foul_committed_per_90,0.0488
+carry_per_90,0.0473
+block_per_90,0.0429
+foul_won_per_90,0.0413
