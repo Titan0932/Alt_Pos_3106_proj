@@ -8,6 +8,41 @@ def load_json(path):
 
     return json_file
 
+PATH_TO_DATA = 'datasets/statsbomb-dataset/data'
+
+COMPETITION_ID = 2
+SEASON_ID = 27
+
+EVENT_TYPES = [
+        "pass attempt", # if it was a pass
+        "pass completed", # if the pass was successful
+        "pass assist", # if the pass led to a goal
+        "cross attempt", # if the pass was a cross
+        "key pass attempt", # if the pass led to a shot
+        "ball receipt attempt", # if the player attempted to receive the ball
+        "ball receipt completed", # if the player successfully received the ball
+        "carry attempt", # if the player attempted to carry the ball
+        "dribble attempt", # if the player attempted to dribble
+        "dribble completed", # if the player successfully dribbled
+        "shot attempt", # if the player attempted a shot
+        "shot on target", # if the shot was on target
+        "goal", # if the shot resulted in a goal
+        "dispossessed", # if the player lost the ball to an opponent
+        "miscontrol", # if the player lost control of the ball
+        "foul committed", # if the player committed a foul
+        "foul won", # if the player won a foul
+        "pressure", # if the player applied pressure to an opponent
+        "ball recovered", # if the player recovered the ball
+        "clearance", # if the player cleared the ball
+        "block", # if the player blocked a shot or pass
+        "interception", # if the player intercepted a pass
+        "dribbled past", # if the player was dribbled past by an opponent
+        "tackle attempt", # if the player attempted a tackle
+        "tackle won", # if the player won a tackle
+        "aerial duel attempt", # if the player attempted an aerial duel
+        "aerial duel won", # if the player won an aerial duel
+    ]
+
 class Team:
     def __init__(self, team_id, team_name):
         self.team_id = team_id
@@ -29,16 +64,9 @@ class Player:
         self.player_nickname = player_nickname
         self.team = team
         self.matches = []
-        self.events_by_match = {}
+        self.position_info = dict()
     def add_match(self, match):
         self.matches.append(match)
-
-
-
-PATH_TO_DATA = 'datasets/statsbomb-dataset/data'
-
-COMPETITION_ID = 2
-SEASON_ID = 27
 
 team_info = dict()
 player_info = dict()
@@ -49,9 +77,38 @@ def get_matches_from_season(competition_id, season_id):
 
     return matches
 
+def _parse_match_clock(clock):
+    try:
+        minutes, seconds = (int(part) for part in clock.split(":"))
+    except (AttributeError, ValueError) as error:
+        raise ValueError(f"Invalid match clock: {clock!r}") from error
+    if minutes < 0 or seconds < 0 or seconds >= 60:
+        raise ValueError(f"Invalid match clock: {clock!r}")
+    return minutes * 60 + seconds
+
+def _get_match_end_seconds(match_id):
+    events_path = Path(PATH_TO_DATA) / "events" / f"{match_id}.json"
+    events = load_json(events_path)
+    if not isinstance(events, list) or not events:
+        raise ValueError(f"Cannot determine match end from {events_path}")
+
+    half_ends = [
+        event
+        for event in events
+        if (event.get("type") or {}).get("name") == "Half End"
+    ]
+    end_events = half_ends or events
+    try:
+        return max(
+            int(event["minute"]) * 60 + int(event["second"]) for event in end_events
+        )
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError(f"Cannot determine match end from {events_path}") from error
+
 def get_players_from_match(match, team):
     lineups_path = Path(PATH_TO_DATA) / "lineups" / f"{match['match_id']}.json"
     lineups = load_json(lineups_path)
+    match_end_seconds = None
 
     for lineup in lineups:
         if lineup['team_id'] == team.team_id:
@@ -68,6 +125,33 @@ def get_players_from_match(match, team):
                     existing_player = player_info[player_id]
                     if existing_player.team.team_id != team.team_id:
                         existing_player.team.add_player(existing_player)
+
+                player_obj = player_info[player_id]
+                position_minutes = player_obj.position_info.setdefault(
+                    match["match_id"], {}
+                )
+                for interval in player.get("positions", []):
+                    start_seconds = _parse_match_clock(interval["from"])
+                    end_clock = interval.get("to")
+                    if end_clock is None:
+                        if match_end_seconds is None:
+                            match_end_seconds = _get_match_end_seconds(
+                                match["match_id"]
+                            )
+                        end_seconds = match_end_seconds
+                    else:
+                        end_seconds = _parse_match_clock(end_clock)
+
+                    if end_seconds < start_seconds:
+                        raise ValueError(
+                            f"Position interval ends before it starts for player {player_id}"
+                        )
+
+                    position_name = interval.get("position") or "Unknown"
+                    position_minutes[position_name] = (
+                        position_minutes.get(position_name, 0)
+                        + (end_seconds - start_seconds) / 60
+                    )
 
 def get_season_match_data(competition_id, season_id):
     
@@ -95,27 +179,31 @@ def get_season_match_data(competition_id, season_id):
         
     return
 
+
+
 def get_stats_from_match(match_id):
+
+    accepted_event_ids = [
+        30,42,43,14,16,3,38,21,17,2,9,6,10,39,22,4
+    ]
+
     events_path = Path(PATH_TO_DATA) / "events" / f"{match_id}.json"
     events = load_json(events_path)
 
-    events_by_player = {}
-    for player in player_info.values():
-        player.events_by_match[match_id] = []
-
     for event in events:
-        player = event.get("player")
-        if not player:
-            continue
+        event_type = event.get('type', {}).get('id', None)
+        if event_type in accepted_event_ids:
+            player_id = event.get('player', {}).get('id', None)
+            if player_id not in player_info:
+                player_info[player_id] = Player(player_id, event.get('player', {}).get('name', None), event.get('team', {}).get('id', None), None)
+            position = event.get('position', {}).get('name', None)
+            position_id = event.get('position', {}).get('id', None)
+            
 
-        player_id = player["id"]
-        if player_id not in player_info:
-            continue
 
-        events_by_player.setdefault(player_id, []).append(event)
-        player_info[player_id].events_by_match[match_id].append(event)
+        
 
-    return events_by_player
+    
 
 TEST_MATCH = 3754217
 
