@@ -1,4 +1,4 @@
 method,total_eval_players,eligible_players,hits,hit_rate,hit_rate_pct,only_unsupported_alt_players,no_qualifying_alt_players,main_pos_top1_acc,main_pos_topk_recall
-frequency_baseline,305,163,79,0.4847,48.47,0,142,0.0623,0.3475
-nearest_average_baseline,305,163,147,0.9018,90.18,0,142,0.3049,0.8557
-random_forest,305,163,156,0.9571,95.71,0,142,0.3443,0.8951
+frequency_baseline,305,168,79,0.4702,47.02,0,137,0.0623,0.3475
+nearest_average_baseline,305,168,149,0.8869,88.69,0,137,0.3049,0.8557
+random_forest,305,168,157,0.9345,93.45,0,137,0.3443,0.8951

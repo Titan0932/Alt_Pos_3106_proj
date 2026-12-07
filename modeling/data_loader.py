@@ -21,6 +21,7 @@ import pandas as pd
 from modeling.config import (
     MODEL_FEATURE_COLUMNS,
     RAW_EVENT_TOTAL_COLUMNS,
+    min_alternative_minutes_for_position,
     min_minutes_for_position,
 )
 
@@ -164,7 +165,6 @@ def _build_player_combined_table(
         return pd.DataFrame(columns=columns)
 
     dropped_positions = set(config["dropped_positions"])
-    min_alternative_minutes = float(config["alternative_min_minutes"])
     team_column = _resolve_team_column(active_rows)
 
     qualifying_player_rows = active_rows[
@@ -175,7 +175,7 @@ def _build_player_combined_table(
             int(player_id),
             player_rows,
             dropped_positions=dropped_positions,
-            min_alternative_minutes=min_alternative_minutes,
+            config=config,
             team_column=team_column,
         )
         for player_id, player_rows in qualifying_player_rows.groupby("player_id")
@@ -193,23 +193,31 @@ def _summarize_player(
     player_rows: pd.DataFrame,
     *,
     dropped_positions: set[str],
-    min_alternative_minutes: float,
+    config: dict[str, Any],
     team_column: str | None,
 ) -> dict[str, Any]:
     """Collapse all position rows for a single player into one summary dict."""
-    # Main position is the role with the most minutes; alphabetical order breaks ties.
+    # Main position is the supported role with the most minutes; alphabetical order breaks ties.
     rows_by_minutes = player_rows.sort_values(
         ["minutes_played", "position"], ascending=[False, True]
     )
-    primary_row = rows_by_minutes.iloc[0]
+    supported_rows = rows_by_minutes[
+        ~rows_by_minutes["position"].astype(str).isin(dropped_positions)
+    ]
+    primary_row = supported_rows.iloc[0]
 
     main_position = str(primary_row["position"])
     main_position_minutes = round(float(primary_row["minutes_played"]), 2)
     total_minutes = round(float(player_rows["minutes_played"].sum()), 2)
 
-    # Qualifying alternatives are non-main roles meeting the configured minute floor.
+    # Qualifying alternatives are non-main roles meeting the configured per-position minute floor.
     alternative_rows = rows_by_minutes[rows_by_minutes["position"] != main_position]
-    qualifying_alt_mask = alternative_rows["minutes_played"] >= min_alternative_minutes
+    required_alt_minutes = alternative_rows["position"].astype(str).map(
+        lambda pos: min_alternative_minutes_for_position(pos, config)
+    )
+    qualifying_alt_mask = (
+        alternative_rows["minutes_played"].astype(float) >= required_alt_minutes
+    )
     qualifying_alternatives = sorted(
         set(alternative_rows.loc[qualifying_alt_mask, "position"].astype(str))
     )

@@ -27,7 +27,7 @@ player_id,player_name,main_position,qualifying_alternatives,has_qualifying_alt,o
 3511,Héctor Bellerín Moruno,Right Back,,0,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,,0,0,frequency_baseline
 3520,Jeffrey Schlupp,Left Back,Left Midfield,1,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,0.0,0,0,frequency_baseline
 3541,Chris Brunt,Left Back,,0,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,,0,0,frequency_baseline
-3576,Martin Olsson,Left Back,,0,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,,0,0,frequency_baseline
+3576,Martin Olsson,Left Back,Left Wing Back,1,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,0.0,0,0,frequency_baseline
 3598,Wilfried Guemiand Bony,Center Forward,Left Center Forward,1,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,0.0,0,1,frequency_baseline
 3600,Morgan Schneiderlin,Right Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield|Right Center Midfield,1,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,Left Center Midfield|Left Defensive Midfield,1.0,0,0,frequency_baseline
 3602,Faustino Marcos Alberto Rojo,Left Back,,0,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,,0,0,frequency_baseline
@@ -59,7 +59,7 @@ player_id,player_name,main_position,qualifying_alternatives,has_qualifying_alt,o
 9452,Gary O''Neil,Right Defensive Midfield,Left Defensive Midfield|Right Center Midfield,1,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,Left Defensive Midfield,1.0,0,0,frequency_baseline
 9463,Alexander Banor Tettey,Right Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield,1,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,Left Center Midfield|Left Defensive Midfield,1.0,0,0,frequency_baseline
 9626,Tommy Elphick,Right Center Back,,0,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,,0,0,frequency_baseline
-10499,Ivo Daniel Ferreira Mendonca Pinto,Right Back,,0,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,,0,0,frequency_baseline
+10499,Ivo Daniel Ferreira Mendonca Pinto,Right Back,Right Wing Back,1,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,0.0,0,0,frequency_baseline
 10783,Lee Cattermole,Left Center Midfield,Center Defensive Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,0.0,0,1,frequency_baseline
 11012,Jonathan Grant Evans,Left Center Back,Center Defensive Midfield|Left Back|Right Center Back,1,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,,0.0,0,0,frequency_baseline
 11117,Scott Sinclair,Left Wing,Right Center Forward|Right Wing,1,0,Left Defensive Midfield|Center Forward|Left Wing|Left Center Midfield|Right Wing,Right Wing,1.0,0,1,frequency_baseline
@@ -104,7 +104,7 @@ player_id,player_name,main_position,qualifying_alternatives,has_qualifying_alt,o
 3511,Héctor Bellerín Moruno,Right Back,,0,0,Left Wing Back|Right Wing Back|Right Back|Left Back|Left Center Midfield,,,0,1,nearest_average_baseline
 3520,Jeffrey Schlupp,Left Back,Left Midfield,1,0,Right Wing Back|Right Midfield|Right Wing|Right Back|Left Wing,,0.0,0,0,nearest_average_baseline
 3541,Chris Brunt,Left Back,,0,0,Right Center Back|Left Center Back|Right Back|Left Wing Back|Left Back,,,0,1,nearest_average_baseline
-3576,Martin Olsson,Left Back,,0,0,Left Center Back|Right Center Back|Right Back|Left Back|Left Wing Back,,,0,1,nearest_average_baseline
+3576,Martin Olsson,Left Back,Left Wing Back,1,0,Left Center Back|Right Center Back|Right Back|Left Back|Left Wing Back,Left Wing Back,1.0,0,1,nearest_average_baseline
 3598,Wilfried Guemiand Bony,Center Forward,Left Center Forward,1,0,Center Forward|Left Center Forward|Right Center Forward|Center Attacking Midfield|Right Midfield,Left Center Forward,1.0,1,1,nearest_average_baseline
 3600,Morgan Schneiderlin,Right Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield|Right Center Midfield,1,0,Center Defensive Midfield|Right Defensive Midfield|Left Defensive Midfield|Right Center Midfield|Left Center Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield|Right Center Midfield,1.0,0,1,nearest_average_baseline
 3602,Faustino Marcos Alberto Rojo,Left Back,,0,0,Left Back|Right Back|Right Defensive Midfield|Left Wing Back|Right Center Midfield,,,1,1,nearest_average_baseline
@@ -136,7 +136,7 @@ player_id,player_name,main_position,qualifying_alternatives,has_qualifying_alt,o
 9452,Gary O''Neil,Right Defensive Midfield,Left Defensive Midfield|Right Center Midfield,1,0,Center Defensive Midfield|Right Defensive Midfield|Right Center Midfield|Left Defensive Midfield|Right Back,Left Defensive Midfield|Right Center Midfield,1.0,0,1,nearest_average_baseline
 9463,Alexander Banor Tettey,Right Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield,1,0,Right Defensive Midfield|Right Center Midfield|Right Back|Left Wing Back|Center Defensive Midfield,Center Defensive Midfield,1.0,1,1,nearest_average_baseline
 9626,Tommy Elphick,Right Center Back,,0,0,Right Center Back|Left Center Back|Left Wing Back|Right Back|Left Back,,,1,1,nearest_average_baseline
-10499,Ivo Daniel Ferreira Mendonca Pinto,Right Back,,0,0,Right Back|Left Back|Right Wing Back|Left Wing Back|Right Defensive Midfield,,,1,1,nearest_average_baseline
+10499,Ivo Daniel Ferreira Mendonca Pinto,Right Back,Right Wing Back,1,0,Right Back|Left Back|Right Wing Back|Left Wing Back|Right Defensive Midfield,Right Wing Back,1.0,1,1,nearest_average_baseline
 10783,Lee Cattermole,Left Center Midfield,Center Defensive Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Right Back|Left Back|Right Defensive Midfield|Right Wing Back|Left Wing Back,Right Defensive Midfield,1.0,0,0,nearest_average_baseline
 11012,Jonathan Grant Evans,Left Center Back,Center Defensive Midfield|Left Back|Right Center Back,1,0,Left Center Back|Right Center Back|Right Back|Left Back|Right Wing Back,Left Back|Right Center Back,1.0,1,1,nearest_average_baseline
 11117,Scott Sinclair,Left Wing,Right Center Forward|Right Wing,1,0,Right Center Forward|Left Wing|Right Midfield|Right Wing|Left Center Forward,Right Center Forward|Right Wing,1.0,0,1,nearest_average_baseline
@@ -181,7 +181,7 @@ player_id,player_name,main_position,qualifying_alternatives,has_qualifying_alt,o
 3511,Héctor Bellerín Moruno,Right Back,,0,0,Left Back|Right Back|Left Wing Back|Right Defensive Midfield|Right Wing Back,,,0,1,random_forest
 3520,Jeffrey Schlupp,Left Back,Left Midfield,1,0,Left Midfield|Right Wing Back|Right Wing|Left Wing|Right Midfield,Left Midfield,1.0,0,0,random_forest
 3541,Chris Brunt,Left Back,,0,0,Left Wing Back|Right Back|Left Back|Right Center Back|Right Wing Back,,,0,1,random_forest
-3576,Martin Olsson,Left Back,,0,0,Right Back|Left Back|Left Wing Back|Right Center Back|Right Wing Back,,,0,1,random_forest
+3576,Martin Olsson,Left Back,Left Wing Back,1,0,Right Back|Left Back|Left Wing Back|Right Center Back|Right Wing Back,Left Wing Back,1.0,0,1,random_forest
 3598,Wilfried Guemiand Bony,Center Forward,Left Center Forward,1,0,Center Forward|Right Center Forward|Left Center Forward|Left Wing|Right Wing,Left Center Forward,1.0,1,1,random_forest
 3600,Morgan Schneiderlin,Right Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield|Right Center Midfield,1,0,Right Defensive Midfield|Left Defensive Midfield|Center Defensive Midfield|Left Center Midfield|Right Center Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield|Right Center Midfield,1.0,1,1,random_forest
 3602,Faustino Marcos Alberto Rojo,Left Back,,0,0,Left Back|Right Back|Right Defensive Midfield|Center Defensive Midfield|Right Center Midfield,,,1,1,random_forest
@@ -213,7 +213,7 @@ player_id,player_name,main_position,qualifying_alternatives,has_qualifying_alt,o
 9452,Gary O''Neil,Right Defensive Midfield,Left Defensive Midfield|Right Center Midfield,1,0,Center Defensive Midfield|Right Defensive Midfield|Left Defensive Midfield|Left Center Midfield|Right Center Midfield,Left Defensive Midfield|Right Center Midfield,1.0,0,1,random_forest
 9463,Alexander Banor Tettey,Right Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield,1,0,Center Defensive Midfield|Left Defensive Midfield|Right Defensive Midfield|Right Back|Left Back,Center Defensive Midfield|Left Defensive Midfield,1.0,0,1,random_forest
 9626,Tommy Elphick,Right Center Back,,0,0,Left Center Back|Right Center Back|Left Wing Back|Left Back|Right Back,,,0,1,random_forest
-10499,Ivo Daniel Ferreira Mendonca Pinto,Right Back,,0,0,Left Midfield|Right Back|Right Wing Back|Center Defensive Midfield|Left Back,,,0,1,random_forest
+10499,Ivo Daniel Ferreira Mendonca Pinto,Right Back,Right Wing Back,1,0,Left Midfield|Right Back|Right Wing Back|Center Defensive Midfield|Left Back,Right Wing Back,1.0,0,1,random_forest
 10783,Lee Cattermole,Left Center Midfield,Center Defensive Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Left Defensive Midfield|Left Center Midfield|Right Defensive Midfield|Right Center Midfield|Right Wing Back,Right Center Midfield|Right Defensive Midfield,1.0,0,1,random_forest
 11012,Jonathan Grant Evans,Left Center Back,Center Defensive Midfield|Left Back|Right Center Back,1,0,Left Center Back|Right Back|Right Center Back|Left Back|Center Defensive Midfield,Center Defensive Midfield|Left Back|Right Center Back,1.0,1,1,random_forest
 11117,Scott Sinclair,Left Wing,Right Center Forward|Right Wing,1,0,Left Center Forward|Right Center Forward|Center Forward|Right Midfield|Right Wing,Right Center Forward|Right Wing,1.0,0,0,random_forest

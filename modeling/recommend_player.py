@@ -32,8 +32,8 @@ from modeling.scorer import parse_alt_set
 
 
 REPORT_WIDTH = 76
-DEFAULT_COMPARISON_FEATURE_COUNT = 3
-PLAYER_GAP_PENALTY_WEIGHT = 0.6
+DEFAULT_MATCH_FEATURE_COUNT = 3
+DEFAULT_GAP_FEATURE_COUNT = 3
 MAX_AMBIGUOUS_MATCHES_SHOWN = 8
 
 SPLITS_FILENAME = "player_splits.csv"
@@ -169,7 +169,7 @@ def _format_player_header(
         f"Main position          : {main_position} ({main_position_minutes:.1f} min)",
         (
             "Verified alternatives  : "
-            f"{', '.join(verified_alternatives) if verified_alternatives else 'None (>=180 min)'}"
+            f"{', '.join(verified_alternatives) if verified_alternatives else 'None'}"
         ),
         "",
     ]
@@ -216,20 +216,31 @@ def _format_profile_comparisons(
     ]
     for row in rf_rankings_df.itertuples(index=False):
         role = str(row.position)
-        comparison_features = _pick_comparison_features(
+        match_features, gap_features = _pick_comparison_features(
             player_features=player_features,
             role_profile=role_means.loc[role],
             overall_mean=overall_mean,
             overall_std=overall_std,
-            n_features=DEFAULT_COMPARISON_FEATURE_COUNT,
+            n_matches=DEFAULT_MATCH_FEATURE_COUNT,
+            n_gaps=DEFAULT_GAP_FEATURE_COUNT,
         )
         lines.append(f"#{row.rank} {role} (RF prob = {row.score:.3f}):")
-        for feature_column in comparison_features:
+        lines.append("   Closest role matches:")
+        for feature_column in match_features:
             label, unit = FEATURE_DISPLAY_META[feature_column]
             player_value = player_features[feature_column]
             role_average = role_means.loc[role, feature_column]
             lines.append(
-                f"   - {label:22s}: player {player_value:6.2f}{unit}  vs.  {role} avg {role_average:6.2f}{unit}"
+                f"     - {label:20s}: player {player_value:6.2f}{unit}  vs.  {role} avg {role_average:6.2f}{unit}"
+            )
+        lines.append("   Largest gaps:")
+        for feature_column in gap_features:
+            label, unit = FEATURE_DISPLAY_META[feature_column]
+            player_value = player_features[feature_column]
+            role_average = role_means.loc[role, feature_column]
+            delta = player_value - role_average
+            lines.append(
+                f"     - {label:20s}: player {player_value:6.2f}{unit}  vs.  {role} avg {role_average:6.2f}{unit}  ({delta:+.2f})"
             )
     lines.append("")
     return lines
@@ -240,32 +251,42 @@ def _pick_comparison_features(
     role_profile: pd.Series,
     overall_mean: pd.Series,
     overall_std: pd.Series,
-    n_features: int = DEFAULT_COMPARISON_FEATURE_COUNT,
-) -> list[str]:
-    """Select the top `n_features` explaining why a player matches a target role.
+    n_matches: int = DEFAULT_MATCH_FEATURE_COUNT,
+    n_gaps: int = DEFAULT_GAP_FEATURE_COUNT,
+) -> tuple[list[str], list[str]]:
+    """Select `n_matches` closest role-strength matches and `n_gaps` largest differences.
 
-    Ranks features by `role_distinctiveness - 0.6 * player_gap` (in cross-role
-    standard deviations) so chosen metrics both define the target role and
-    closely align with the player's own rate.
+    Matches pick the smallest standardized `player_gap` among traits where the
+    target role is above the cross-role average (`role_z > 0`), falling back to
+    all features if fewer than `n_matches` traits are above average. Gaps pick
+    the largest `player_gap` among the remaining stats.
     """
-    scored_features: list[tuple[str, float]] = []
+    positive_role_gaps: list[tuple[str, float]] = []
+    all_gaps: list[tuple[str, float]] = []
     for feature_column in MODEL_FEATURE_COLUMNS:
         std_value = overall_std[feature_column]
         if pd.isna(std_value) or pd.isna(player_features[feature_column]):
             continue
-        role_distinctiveness = abs(
-            (role_profile[feature_column] - overall_mean[feature_column]) / std_value
+        role_z = (role_profile[feature_column] - overall_mean[feature_column]) / std_value
+        player_gap = float(
+            abs((player_features[feature_column] - role_profile[feature_column]) / std_value)
         )
-        player_gap = abs(
-            (player_features[feature_column] - role_profile[feature_column]) / std_value
-        )
-        relevance_score = float(
-            role_distinctiveness - PLAYER_GAP_PENALTY_WEIGHT * player_gap
-        )
-        scored_features.append((feature_column, relevance_score))
+        all_gaps.append((feature_column, player_gap))
+        if role_z > 0:
+            positive_role_gaps.append((feature_column, player_gap))
 
-    scored_features.sort(key=lambda pair: (-pair[1], pair[0]))
-    return [feature_column for feature_column, _ in scored_features[:n_features]]
+    match_pool = positive_role_gaps if len(positive_role_gaps) >= n_matches else all_gaps
+    match_pool.sort(key=lambda pair: (pair[1], pair[0]))
+    selected_matches = [feature_column for feature_column, _ in match_pool[:n_matches]]
+    selected_match_set = set(selected_matches)
+
+    all_gaps.sort(key=lambda pair: (-pair[1], pair[0]))
+    selected_gaps = [
+        feature_column
+        for feature_column, _ in all_gaps
+        if feature_column not in selected_match_set
+    ][:n_gaps]
+    return selected_matches, selected_gaps
 
 
 def _lookup_player_split(

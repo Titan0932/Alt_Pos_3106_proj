@@ -72,10 +72,18 @@ def score_rankings(
         raise ValueError(
             f"Missing alternative-positions column {alt_column!r} in eval_players_df"
         )
+    if "method" in rankings_df.columns and rankings_df["method"].nunique() > 1:
+        raise ValueError(
+            "score_rankings expects predictions for a single method; filter by 'method' first."
+        )
 
     top_rankings_df = rankings_df[rankings_df["rank"] <= top_k].sort_values(
         ["player_id", "rank"]
     )
+    if top_rankings_df.duplicated(subset=["player_id", "rank"]).any():
+        raise ValueError(
+            "Duplicate (player_id, rank) entries found in rankings_df."
+        )
     ranked_by_player: dict[int, list[str]] = (
         top_rankings_df.groupby("player_id")["position"].apply(list).to_dict()
     )

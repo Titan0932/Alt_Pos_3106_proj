@@ -111,3 +111,11 @@ def min_minutes_for_position(position: str, config: dict[str, Any]) -> float:
     if position in overrides:
         return float(overrides[position])
     return float(config["default_min_position_minutes"])
+
+
+def min_alternative_minutes_for_position(position: str, config: dict[str, Any]) -> float:
+    """Return the configured minimum minutes for a position to count as a qualifying alternative."""
+    overrides = config.get("position_min_minutes_overrides", {})
+    if position in overrides:
+        return float(overrides[position])
+    return float(config["alternative_min_minutes"])
