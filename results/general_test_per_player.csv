@@ -153,80 +153,80 @@ player_id,player_name,main_position,qualifying_alternatives,has_qualifying_alt,o
 36983,Juan Carlos Paredes Reasco,Right Back,,0,0,Left Wing Back|Right Wing Back|Right Back|Left Back|Right Defensive Midfield,,,0,1,nearest_average_baseline
 40124,Rickie Lambert,Right Center Forward,Center Forward,1,0,Center Forward|Left Center Forward|Right Center Forward|Center Attacking Midfield|Right Midfield,Center Forward,1.0,0,1,nearest_average_baseline
 42900,Cheik Ismaël Tioté,Right Center Midfield,Left Defensive Midfield|Right Defensive Midfield,1,0,Center Defensive Midfield|Left Defensive Midfield|Right Defensive Midfield|Right Center Midfield|Left Center Midfield,Left Defensive Midfield|Right Defensive Midfield,1.0,0,1,nearest_average_baseline
-3037,Mousa Sidi Yaya Dembélé,Left Defensive Midfield,Center Attacking Midfield|Left Center Midfield|Right Center Midfield|Right Defensive Midfield|Right Wing,1,0,Left Center Midfield|Right Center Midfield|Left Defensive Midfield|Right Defensive Midfield|Left Midfield,Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1.0,0,1,random_forest
-3043,Christian Dannemann Eriksen,Left Wing,Center Attacking Midfield|Right Wing,1,0,Center Attacking Midfield|Left Midfield|Right Wing|Left Wing|Right Midfield,Center Attacking Midfield|Right Wing,1.0,0,1,random_forest
+3037,Mousa Sidi Yaya Dembélé,Left Defensive Midfield,Center Attacking Midfield|Left Center Midfield|Right Center Midfield|Right Defensive Midfield|Right Wing,1,0,Left Center Midfield|Left Defensive Midfield|Right Center Midfield|Right Defensive Midfield|Center Defensive Midfield,Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1.0,0,1,random_forest
+3043,Christian Dannemann Eriksen,Left Wing,Center Attacking Midfield|Right Wing,1,0,Center Attacking Midfield|Left Midfield|Left Wing|Right Wing|Right Midfield,Center Attacking Midfield|Right Wing,1.0,0,1,random_forest
 3044,Chancel Mbemba Mangulu,Right Center Back,Left Center Back,1,0,Left Center Back|Right Center Back|Right Back|Left Back|Left Wing Back,Left Center Back,1.0,0,1,random_forest
 3081,Jamaal Lascelles,Left Center Back,,0,0,Left Center Back|Right Center Back|Left Wing Back|Left Back|Right Back,,,1,1,random_forest
-3090,Nicolás Hernán Otamendi,Right Center Back,Left Center Back,1,0,Left Center Back|Right Back|Right Center Back|Left Back|Center Defensive Midfield,Left Center Back,1.0,0,1,random_forest
-3091,Moussa Sissoko,Right Wing,Center Attacking Midfield|Left Wing|Right Midfield,1,0,Left Midfield|Right Wing|Left Wing|Right Midfield|Center Attacking Midfield,Center Attacking Midfield|Left Wing|Right Midfield,1.0,0,1,random_forest
+3090,Nicolás Hernán Otamendi,Right Center Back,Left Center Back,1,0,Left Center Back|Right Back|Left Back|Right Center Back|Center Defensive Midfield,Left Center Back,1.0,0,1,random_forest
+3091,Moussa Sissoko,Right Wing,Center Attacking Midfield|Left Wing|Right Midfield,1,0,Left Midfield|Left Wing|Right Wing|Right Midfield|Center Attacking Midfield,Center Attacking Midfield|Left Wing|Right Midfield,1.0,0,1,random_forest
 3092,Dwight Gayle,Center Forward,,0,0,Left Center Forward|Center Forward|Right Center Forward|Right Midfield|Left Midfield,,,0,1,random_forest
-3196,Wahbi Khazri,Left Midfield,,0,0,Left Midfield|Left Wing|Right Wing|Center Attacking Midfield|Right Midfield,,,1,1,random_forest
-3263,Craig Cathcart,Right Center Back,Left Center Back,1,0,Right Center Back|Left Center Back|Left Back|Left Wing Back|Left Midfield,Left Center Back,1.0,1,1,random_forest
+3196,Wahbi Khazri,Left Midfield,,0,0,Left Midfield|Left Wing|Center Attacking Midfield|Right Wing|Right Midfield,,,1,1,random_forest
+3263,Craig Cathcart,Right Center Back,Left Center Back,1,0,Right Center Back|Left Center Back|Left Back|Right Wing Back|Left Wing Back,Left Center Back,1.0,1,1,random_forest
 3267,Luis Antonio Valencia Mosquera,Right Back,,0,0,Left Defensive Midfield|Left Center Midfield|Right Defensive Midfield|Right Center Midfield|Right Back,,,0,1,random_forest
-3286,Nathan Redmond,Right Midfield,Right Wing,1,0,Right Wing|Left Midfield|Left Wing|Center Attacking Midfield|Right Midfield,Right Wing,1.0,0,1,random_forest
+3286,Nathan Redmond,Right Midfield,Right Wing,1,0,Left Wing|Right Wing|Left Midfield|Center Attacking Midfield|Right Midfield,Right Wing,1.0,0,1,random_forest
 3289,Romelu Lukaku Menama,Center Forward,,0,0,Center Forward|Left Center Forward|Right Center Forward|Center Attacking Midfield|Left Wing,,,1,1,random_forest
 3297,Andros Townsend,Right Wing,Left Wing,1,0,Left Wing|Left Midfield|Right Wing|Right Midfield|Center Attacking Midfield,Left Wing,1.0,0,1,random_forest
 3300,Maya Yoshida,Left Center Back,Right Back,1,0,Left Back|Right Center Back|Left Wing Back|Left Center Back|Right Back,Right Back,1.0,0,1,random_forest
 3316,James Tomkins,Right Back,Right Center Back,1,0,Left Center Back|Right Center Back|Left Back|Right Back|Right Wing Back,Right Center Back,1.0,0,1,random_forest
-3328,James Ward-Prowse,Right Center Midfield,Center Attacking Midfield|Right Defensive Midfield|Right Wing,1,0,Right Center Midfield|Right Defensive Midfield|Left Center Midfield|Left Defensive Midfield|Right Midfield,Right Defensive Midfield,1.0,1,1,random_forest
-3337,Jermain Defoe,Center Forward,Left Center Forward|Right Center Forward,1,0,Left Center Forward|Center Forward|Right Center Forward|Right Midfield|Center Attacking Midfield,Left Center Forward|Right Center Forward,1.0,0,1,random_forest
-3389,Eliaquim Mangala,Left Center Back,,0,0,Right Center Back|Left Center Back|Left Wing Back|Left Back|Right Back,,,0,1,random_forest
-3391,Rolando Aarons,Left Back,,0,0,Right Center Midfield|Left Midfield|Left Center Midfield|Left Defensive Midfield|Right Midfield,,,0,0,random_forest
-3437,Francis Joseph Coquelin,Left Defensive Midfield,Right Center Midfield|Right Defensive Midfield,1,0,Left Defensive Midfield|Left Center Midfield|Right Defensive Midfield|Right Center Midfield|Center Defensive Midfield,Right Center Midfield|Right Defensive Midfield,1.0,1,1,random_forest
+3328,James Ward-Prowse,Right Center Midfield,Center Attacking Midfield|Right Defensive Midfield|Right Wing,1,0,Right Defensive Midfield|Left Center Midfield|Right Center Midfield|Left Defensive Midfield|Left Back,Right Defensive Midfield,1.0,0,1,random_forest
+3337,Jermain Defoe,Center Forward,Left Center Forward|Right Center Forward,1,0,Left Center Forward|Center Forward|Right Center Forward|Right Midfield|Right Wing,Left Center Forward|Right Center Forward,1.0,0,1,random_forest
+3389,Eliaquim Mangala,Left Center Back,,0,0,Right Center Back|Left Center Back|Right Back|Left Back|Left Wing Back,,,0,1,random_forest
+3391,Rolando Aarons,Left Back,,0,0,Left Midfield|Left Center Midfield|Right Midfield|Right Center Midfield|Left Defensive Midfield,,,0,0,random_forest
+3437,Francis Joseph Coquelin,Left Defensive Midfield,Right Center Midfield|Right Defensive Midfield,1,0,Left Defensive Midfield|Right Defensive Midfield|Left Center Midfield|Center Defensive Midfield|Right Center Midfield,Right Center Midfield|Right Defensive Midfield,1.0,1,1,random_forest
 3443,Joel Ward,Right Back,,0,0,Right Back|Left Back|Center Defensive Midfield|Right Defensive Midfield|Left Defensive Midfield,,,1,1,random_forest
-3472,Willian Borges da Silva,Right Wing,Center Attacking Midfield,1,0,Center Attacking Midfield|Right Wing|Left Midfield|Left Wing|Right Midfield,Center Attacking Midfield,1.0,0,1,random_forest
-3473,James Philip Milner,Right Center Midfield,Left Center Midfield|Left Wing|Right Defensive Midfield|Right Midfield|Right Wing,1,0,Left Center Midfield|Right Midfield|Left Defensive Midfield|Right Center Midfield|Left Midfield,Left Center Midfield|Right Midfield,1.0,0,1,random_forest
-3480,Geoff Cameron,Right Center Back,Left Center Back|Right Back|Right Defensive Midfield,1,0,Right Back|Left Back|Center Defensive Midfield|Right Defensive Midfield|Left Wing Back,Right Back|Right Defensive Midfield,1.0,0,0,random_forest
-3490,James Morrison,Left Center Midfield,Center Attacking Midfield|Right Center Midfield,1,0,Left Midfield|Right Midfield|Right Center Midfield|Left Center Midfield|Right Wing,Right Center Midfield,1.0,0,1,random_forest
-3511,Héctor Bellerín Moruno,Right Back,,0,0,Left Back|Right Back|Left Wing Back|Right Center Midfield|Right Defensive Midfield,,,0,1,random_forest
+3472,Willian Borges da Silva,Right Wing,Center Attacking Midfield,1,0,Center Attacking Midfield|Left Wing|Right Wing|Left Midfield|Right Midfield,Center Attacking Midfield,1.0,0,1,random_forest
+3473,James Philip Milner,Right Center Midfield,Left Center Midfield|Left Wing|Right Defensive Midfield|Right Midfield|Right Wing,1,0,Left Center Midfield|Right Midfield|Left Defensive Midfield|Right Center Midfield|Right Wing,Left Center Midfield|Right Midfield|Right Wing,1.0,0,1,random_forest
+3480,Geoff Cameron,Right Center Back,Left Center Back|Right Back|Right Defensive Midfield,1,0,Right Back|Left Back|Center Defensive Midfield|Right Defensive Midfield|Left Defensive Midfield,Right Back|Right Defensive Midfield,1.0,0,0,random_forest
+3490,James Morrison,Left Center Midfield,Center Attacking Midfield|Right Center Midfield,1,0,Left Midfield|Right Midfield|Right Wing|Right Center Midfield|Left Center Midfield,Right Center Midfield,1.0,0,1,random_forest
+3511,Héctor Bellerín Moruno,Right Back,,0,0,Left Back|Right Back|Left Wing Back|Right Defensive Midfield|Right Wing Back,,,0,1,random_forest
 3520,Jeffrey Schlupp,Left Back,Left Midfield,1,0,Left Midfield|Right Wing Back|Right Wing|Left Wing|Right Midfield,Left Midfield,1.0,0,0,random_forest
 3541,Chris Brunt,Left Back,,0,0,Left Wing Back|Right Back|Left Back|Right Center Back|Right Wing Back,,,0,1,random_forest
-3576,Martin Olsson,Left Back,,0,0,Right Back|Left Back|Right Center Back|Left Wing Back|Right Wing Back,,,0,1,random_forest
+3576,Martin Olsson,Left Back,,0,0,Right Back|Left Back|Left Wing Back|Right Center Back|Right Wing Back,,,0,1,random_forest
 3598,Wilfried Guemiand Bony,Center Forward,Left Center Forward,1,0,Center Forward|Right Center Forward|Left Center Forward|Left Wing|Right Wing,Left Center Forward,1.0,1,1,random_forest
 3600,Morgan Schneiderlin,Right Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield|Right Center Midfield,1,0,Right Defensive Midfield|Left Defensive Midfield|Center Defensive Midfield|Left Center Midfield|Right Center Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield|Right Center Midfield,1.0,1,1,random_forest
-3602,Faustino Marcos Alberto Rojo,Left Back,,0,0,Left Back|Right Defensive Midfield|Right Back|Center Defensive Midfield|Left Center Back,,,1,1,random_forest
+3602,Faustino Marcos Alberto Rojo,Left Back,,0,0,Left Back|Right Back|Right Defensive Midfield|Center Defensive Midfield|Right Center Midfield,,,1,1,random_forest
 3603,Mame Biram Diouf,Center Forward,Right Wing,1,0,Center Forward|Left Center Forward|Right Center Forward|Right Midfield|Left Midfield,,0.0,1,1,random_forest
-3605,Sung-Yeung Ki,Left Center Midfield,Right Center Midfield,1,0,Left Defensive Midfield|Right Center Midfield|Left Center Midfield|Right Defensive Midfield|Center Defensive Midfield,Right Center Midfield,1.0,0,1,random_forest
-3606,Ander Herrera Agüera,Center Attacking Midfield,Right Center Midfield,1,0,Center Attacking Midfield|Left Center Midfield|Left Defensive Midfield|Right Center Midfield|Left Midfield,Right Center Midfield,1.0,1,1,random_forest
+3605,Sung-Yeung Ki,Left Center Midfield,Right Center Midfield,1,0,Left Defensive Midfield|Right Center Midfield|Right Defensive Midfield|Left Center Midfield|Center Defensive Midfield,Right Center Midfield,1.0,0,1,random_forest
+3606,Ander Herrera Agüera,Center Attacking Midfield,Right Center Midfield,1,0,Left Center Midfield|Center Attacking Midfield|Left Defensive Midfield|Right Center Midfield|Right Wing,Right Center Midfield,1.0,0,1,random_forest
 3611,Kevin Wimmer,Left Center Back,,0,0,Left Center Back|Right Center Back|Left Back|Left Wing Back|Right Defensive Midfield,,,1,1,random_forest
 3629,Sadio Mané,Center Attacking Midfield,Left Wing|Right Wing,1,0,Left Wing|Right Wing|Left Midfield|Center Attacking Midfield|Right Center Forward,Left Wing|Right Wing,1.0,0,1,random_forest
 3635,Jordon Ibe,Right Wing,Left Wing,1,0,Left Wing|Right Wing|Center Attacking Midfield|Left Midfield|Right Center Forward,Left Wing,1.0,0,1,random_forest
-3643,Phil Bardsley,Right Back,,0,0,Right Back|Left Back|Left Center Back|Left Wing Back|Right Defensive Midfield,,,1,1,random_forest
-3645,Gary Cahill,Right Center Back,Left Center Back,1,0,Left Center Back|Right Center Back|Left Back|Right Wing Back|Right Back,Left Center Back,1.0,0,1,random_forest
-3668,Theo Walcott,Left Wing,Center Forward|Right Wing,1,0,Center Forward|Left Center Forward|Right Center Forward|Left Midfield|Left Wing,Center Forward,1.0,0,1,random_forest
-3725,José Holebas,Left Back,,0,0,Right Back|Left Back|Right Defensive Midfield|Right Center Midfield|Left Midfield,,,0,1,random_forest
-3814,Riyad Mahrez,Right Midfield,Center Attacking Midfield,1,0,Left Wing|Left Midfield|Right Wing|Right Midfield|Center Attacking Midfield,Center Attacking Midfield,1.0,0,1,random_forest
-3897,Pedro Mba Obiang Avomo,Center Defensive Midfield,Left Defensive Midfield,1,0,Left Defensive Midfield|Center Defensive Midfield|Right Defensive Midfield|Right Center Midfield|Right Back,Left Defensive Midfield,1.0,0,1,random_forest
+3643,Phil Bardsley,Right Back,,0,0,Right Back|Left Back|Left Center Back|Left Wing Back|Right Wing Back,,,1,1,random_forest
+3645,Gary Cahill,Right Center Back,Left Center Back,1,0,Left Center Back|Right Center Back|Right Wing Back|Left Back|Left Wing Back,Left Center Back,1.0,0,1,random_forest
+3668,Theo Walcott,Left Wing,Center Forward|Right Wing,1,0,Left Center Forward|Right Center Forward|Center Forward|Left Midfield|Left Wing,Center Forward,1.0,0,1,random_forest
+3725,José Holebas,Left Back,,0,0,Right Back|Left Back|Left Midfield|Right Center Midfield|Right Defensive Midfield,,,0,1,random_forest
+3814,Riyad Mahrez,Right Midfield,Center Attacking Midfield,1,0,Left Wing|Right Wing|Left Midfield|Right Midfield|Center Attacking Midfield,Center Attacking Midfield,1.0,0,1,random_forest
+3897,Pedro Mba Obiang Avomo,Center Defensive Midfield,Left Defensive Midfield,1,0,Left Defensive Midfield|Right Defensive Midfield|Center Defensive Midfield|Right Center Midfield|Left Center Midfield,Left Defensive Midfield,1.0,0,1,random_forest
 3957,César Azpilicueta Tanco,Left Back,Right Back,1,0,Left Back|Right Back|Center Defensive Midfield|Right Defensive Midfield|Left Center Back,Right Back,1.0,1,1,random_forest
-3961,N''Golo Kanté,Left Defensive Midfield,Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Center Defensive Midfield|Right Defensive Midfield|Left Center Midfield|Left Defensive Midfield|Right Center Midfield,Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1.0,0,1,random_forest
-3962,Diafra Sakho,Center Forward,Right Center Forward|Right Wing,1,0,Center Forward|Right Center Forward|Left Center Forward|Right Wing|Center Attacking Midfield,Right Center Forward|Right Wing,1.0,1,1,random_forest
-4275,Ross Barkley,Center Attacking Midfield,Right Center Midfield,1,0,Left Wing|Center Attacking Midfield|Right Wing|Left Midfield|Right Midfield,,0.0,0,1,random_forest
-4347,Jordan Amavi,Left Back,,0,0,Center Defensive Midfield|Right Defensive Midfield|Left Center Midfield|Left Back|Left Defensive Midfield,,,0,1,random_forest
-4751,Michael Carrick,Center Defensive Midfield,Left Defensive Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Left Back|Right Defensive Midfield|Right Back|Right Center Midfield|Left Wing Back,Right Center Midfield|Right Defensive Midfield,1.0,0,0,random_forest
-4807,Cameron Jerome,Center Forward,,0,0,Center Forward|Left Center Forward|Right Center Forward|Center Attacking Midfield|Right Midfield,,,1,1,random_forest
+3961,N''Golo Kanté,Left Defensive Midfield,Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Center Defensive Midfield|Right Defensive Midfield|Left Defensive Midfield|Right Center Midfield|Left Center Midfield,Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1.0,0,1,random_forest
+3962,Diafra Sakho,Center Forward,Right Center Forward|Right Wing,1,0,Center Forward|Right Center Forward|Left Center Forward|Right Wing|Right Midfield,Right Center Forward|Right Wing,1.0,1,1,random_forest
+4275,Ross Barkley,Center Attacking Midfield,Right Center Midfield,1,0,Left Wing|Center Attacking Midfield|Right Wing|Left Midfield|Right Center Forward,,0.0,0,1,random_forest
+4347,Jordan Amavi,Left Back,,0,0,Center Defensive Midfield|Left Defensive Midfield|Right Center Midfield|Right Defensive Midfield|Left Center Midfield,,,0,0,random_forest
+4751,Michael Carrick,Center Defensive Midfield,Left Defensive Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Left Back|Right Defensive Midfield|Right Center Midfield|Left Wing Back|Right Back,Right Center Midfield|Right Defensive Midfield,1.0,0,0,random_forest
+4807,Cameron Jerome,Center Forward,,0,0,Center Forward|Left Center Forward|Right Center Forward|Center Attacking Midfield|Right Wing,,,1,1,random_forest
 4913,Bojan Krkíc Pérez,Center Attacking Midfield,Center Forward,1,0,Left Wing|Right Wing|Left Midfield|Center Attacking Midfield|Right Midfield,,0.0,0,1,random_forest
 5198,Diego da Silva Costa,Center Forward,,0,0,Center Forward|Left Center Forward|Right Center Forward|Left Wing|Center Attacking Midfield,,,1,1,random_forest
-5458,Odion Jude Ighalo,Left Center Forward,Center Attacking Midfield|Center Forward|Right Center Forward,1,0,Center Forward|Right Center Forward|Left Center Forward|Right Wing|Center Attacking Midfield,Center Attacking Midfield|Center Forward|Right Center Forward,1.0,0,1,random_forest
+5458,Odion Jude Ighalo,Left Center Forward,Center Attacking Midfield|Center Forward|Right Center Forward,1,0,Center Forward|Right Center Forward|Left Center Forward|Right Wing|Right Midfield,Center Forward|Right Center Forward,1.0,0,1,random_forest
 7110,Bacary Sagna,Right Back,,0,0,Right Back|Left Back|Left Wing Back|Left Center Back|Right Center Back,,,1,1,random_forest
-7171,Fabio Borini,Left Wing,Right Midfield,1,0,Left Midfield|Right Center Forward|Right Wing|Right Midfield|Left Wing,Right Midfield,1.0,0,1,random_forest
-7884,Marcin Ryszard Wasilewski,Right Center Back,,0,0,Right Center Back|Left Center Back|Left Wing Back|Right Back|Left Back,,,1,1,random_forest
+7171,Fabio Borini,Left Wing,Right Midfield,1,0,Left Midfield|Right Center Forward|Right Wing|Right Midfield|Left Center Forward,Right Midfield,1.0,0,0,random_forest
+7884,Marcin Ryszard Wasilewski,Right Center Back,,0,0,Right Center Back|Left Center Back|Left Wing Back|Right Back|Right Wing Back,,,1,1,random_forest
 9452,Gary O''Neil,Right Defensive Midfield,Left Defensive Midfield|Right Center Midfield,1,0,Center Defensive Midfield|Right Defensive Midfield|Left Defensive Midfield|Left Center Midfield|Right Center Midfield,Left Defensive Midfield|Right Center Midfield,1.0,0,1,random_forest
-9463,Alexander Banor Tettey,Right Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield,1,0,Center Defensive Midfield|Right Back|Right Defensive Midfield|Left Defensive Midfield|Left Back,Center Defensive Midfield|Left Defensive Midfield,1.0,0,1,random_forest
+9463,Alexander Banor Tettey,Right Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Left Defensive Midfield,1,0,Center Defensive Midfield|Left Defensive Midfield|Right Defensive Midfield|Right Back|Left Back,Center Defensive Midfield|Left Defensive Midfield,1.0,0,1,random_forest
 9626,Tommy Elphick,Right Center Back,,0,0,Left Center Back|Right Center Back|Left Wing Back|Left Back|Right Back,,,0,1,random_forest
-10499,Ivo Daniel Ferreira Mendonca Pinto,Right Back,,0,0,Right Back|Left Midfield|Right Wing Back|Center Defensive Midfield|Left Center Midfield,,,1,1,random_forest
+10499,Ivo Daniel Ferreira Mendonca Pinto,Right Back,,0,0,Left Midfield|Right Back|Right Wing Back|Center Defensive Midfield|Left Back,,,0,1,random_forest
 10783,Lee Cattermole,Left Center Midfield,Center Defensive Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Left Defensive Midfield|Left Center Midfield|Right Defensive Midfield|Right Center Midfield|Right Wing Back,Right Center Midfield|Right Defensive Midfield,1.0,0,1,random_forest
 11012,Jonathan Grant Evans,Left Center Back,Center Defensive Midfield|Left Back|Right Center Back,1,0,Left Center Back|Right Back|Right Center Back|Left Back|Center Defensive Midfield,Center Defensive Midfield|Left Back|Right Center Back,1.0,1,1,random_forest
-11117,Scott Sinclair,Left Wing,Right Center Forward|Right Wing,1,0,Left Center Forward|Right Center Forward|Center Forward|Right Midfield|Left Wing,Right Center Forward,1.0,0,1,random_forest
-16457,Jeremain Lens,Right Wing,Center Attacking Midfield|Left Midfield|Right Midfield,1,0,Left Wing|Right Wing|Center Attacking Midfield|Right Center Forward|Left Midfield,Center Attacking Midfield|Left Midfield,1.0,0,1,random_forest
-16932,Youssouf Chafiq Mulumbu Ngangu,Left Defensive Midfield,,0,0,Right Defensive Midfield|Left Center Midfield|Center Defensive Midfield|Left Defensive Midfield|Right Center Midfield,,,0,1,random_forest
-18872,Martin Škrtel,Right Center Back,Center Back,1,1,Right Center Back|Left Center Back|Left Wing Back|Right Wing Back|Left Back,,0.0,1,1,random_forest
-19362,Rudy Gestede,Center Forward,Left Center Forward|Right Center Forward,1,0,Center Forward|Left Center Forward|Right Center Forward|Right Wing|Right Midfield,Left Center Forward|Right Center Forward,1.0,1,1,random_forest
-20046,Phil Jagielka,Left Center Back,Right Center Back,1,0,Left Center Back|Right Center Back|Left Back|Right Wing Back|Right Defensive Midfield,Right Center Back,1.0,1,1,random_forest
-20285,Joleon Lescott,Left Center Back,Center Back|Right Center Back,1,0,Right Center Back|Left Center Back|Left Wing Back|Left Back|Right Back,Right Center Back,1.0,0,1,random_forest
+11117,Scott Sinclair,Left Wing,Right Center Forward|Right Wing,1,0,Left Center Forward|Right Center Forward|Center Forward|Right Midfield|Right Wing,Right Center Forward|Right Wing,1.0,0,0,random_forest
+16457,Jeremain Lens,Right Wing,Center Attacking Midfield|Left Midfield|Right Midfield,1,0,Left Wing|Right Wing|Center Attacking Midfield|Left Midfield|Right Midfield,Center Attacking Midfield|Left Midfield|Right Midfield,1.0,0,1,random_forest
+16932,Youssouf Chafiq Mulumbu Ngangu,Left Defensive Midfield,,0,0,Left Center Midfield|Center Defensive Midfield|Right Center Midfield|Left Defensive Midfield|Right Defensive Midfield,,,0,1,random_forest
+18872,Martin Škrtel,Right Center Back,Center Back,1,1,Right Center Back|Left Center Back|Right Wing Back|Left Back|Left Wing Back,,0.0,1,1,random_forest
+19362,Rudy Gestede,Center Forward,Left Center Forward|Right Center Forward,1,0,Center Forward|Left Center Forward|Right Center Forward|Right Midfield|Right Wing,Left Center Forward|Right Center Forward,1.0,1,1,random_forest
+20046,Phil Jagielka,Left Center Back,Right Center Back,1,0,Left Center Back|Right Center Back|Left Back|Right Wing Back|Center Defensive Midfield,Right Center Back,1.0,1,1,random_forest
+20285,Joleon Lescott,Left Center Back,Center Back|Right Center Back,1,0,Right Center Back|Left Center Back|Left Wing Back|Right Back|Left Back,Right Center Back,1.0,0,1,random_forest
 23488,Mario Suárez Mata,Right Defensive Midfield,,0,0,Center Defensive Midfield|Right Defensive Midfield|Left Defensive Midfield|Right Center Midfield|Left Center Midfield,,,0,1,random_forest
 26696,Arouna Koné,Left Wing,Right Wing,1,0,Left Wing|Right Wing|Center Attacking Midfield|Left Midfield|Right Center Forward,Right Wing,1.0,1,1,random_forest
 26699,Emmanuel Adebayor,Center Forward,Left Center Forward,1,0,Center Forward|Left Center Forward|Right Center Forward|Right Wing|Center Attacking Midfield,Left Center Forward,1.0,1,1,random_forest
-27853,Mauro Matías Zárate,Left Midfield,Right Wing,1,0,Left Wing|Right Wing|Center Attacking Midfield|Right Center Forward|Left Midfield,Right Wing,1.0,0,1,random_forest
-36983,Juan Carlos Paredes Reasco,Right Back,,0,0,Left Wing Back|Center Defensive Midfield|Right Back|Right Defensive Midfield|Left Back,,,0,1,random_forest
-40124,Rickie Lambert,Right Center Forward,Center Forward,1,0,Center Forward|Left Center Forward|Right Center Forward|Right Wing|Center Attacking Midfield,Center Forward,1.0,0,1,random_forest
-42900,Cheik Ismaël Tioté,Right Center Midfield,Left Defensive Midfield|Right Defensive Midfield,1,0,Center Defensive Midfield|Right Defensive Midfield|Left Defensive Midfield|Left Center Midfield|Left Back,Left Defensive Midfield|Right Defensive Midfield,1.0,0,0,random_forest
+27853,Mauro Matías Zárate,Left Midfield,Right Wing,1,0,Left Wing|Center Attacking Midfield|Right Wing|Left Midfield|Right Center Forward,Right Wing,1.0,0,1,random_forest
+36983,Juan Carlos Paredes Reasco,Right Back,,0,0,Left Wing Back|Right Center Midfield|Right Back|Right Defensive Midfield|Center Defensive Midfield,,,0,1,random_forest
+40124,Rickie Lambert,Right Center Forward,Center Forward,1,0,Center Forward|Left Center Forward|Right Center Forward|Center Attacking Midfield|Right Wing,Center Forward,1.0,0,1,random_forest
+42900,Cheik Ismaël Tioté,Right Center Midfield,Left Defensive Midfield|Right Defensive Midfield,1,0,Center Defensive Midfield|Right Defensive Midfield|Left Defensive Midfield|Left Back|Left Center Midfield,Left Defensive Midfield|Right Defensive Midfield,1.0,0,0,random_forest

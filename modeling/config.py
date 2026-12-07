@@ -15,68 +15,94 @@ PIPELINE_CONFIG_PATH = CONFIGS_DIR / "pipeline_config.json"
 MANUAL_TEST_PLAYERS_PATH = CONFIGS_DIR / "manual_test_players.json"
 DEFAULT_INPUT_CSV = PROJECT_ROOT / "premier_league_2015_16_player_position_stats.csv"
 
-# Core outfield event_total_* columns produced by scripts/export_position_stats_to_csv.py.
+# Single source of truth for the stats used by the models.
+# Replace this list with `EVENT_TYPES` from `scripts/functions.py` once its CSV is ready;
+# spaces are normalized to underscores automatically when building CSV column names.
+SELECTED_EVENTS: list[str] = [
+    "pass",
+    "ball_receipt",
+    "carry",
+    "dribble",
+    "shot",
+    "duel",
+    "dispossessed",
+    "miscontrol",
+    "foul_won",
+    "pressure",
+    "ball_recovery",
+    "clearance",
+    "block",
+    "interception",
+    "dribbled_past",
+    "foul_committed",
+]
+
+EVENT_TOTAL_PREFIX = "event_total_"
+EVENT_PER_90_PREFIX = "event_per_90_"
+
+
+def _event_slug(event_name: str) -> str:
+    """Normalize an event name (e.g., 'pass attempt' -> 'pass_attempt')."""
+    return event_name.strip().lower().replace(" ", "_")
+
+
 RAW_EVENT_TOTAL_COLUMNS: list[str] = [
-    "event_total_pass",
-    "event_total_ball_receipt",
-    "event_total_carry",
-    "event_total_dribble",
-    "event_total_shot",
-    "event_total_duel",
-    "event_total_dispossessed",
-    "event_total_miscontrol",
-    "event_total_foul_won",
-    "event_total_pressure",
-    "event_total_ball_recovery",
-    "event_total_clearance",
-    "event_total_block",
-    "event_total_interception",
-    "event_total_dribbled_past",
-    "event_total_foul_committed",
+    f"{EVENT_TOTAL_PREFIX}{_event_slug(name)}" for name in SELECTED_EVENTS
 ]
 
-# Mapping from raw event_total_* column -> per-90 model feature name
-PER_90_SOURCE_COLUMNS: list[tuple[str, str]] = [
-    (col, col.removeprefix("event_total_") + "_per_90")
-    for col in RAW_EVENT_TOTAL_COLUMNS
+# Exact ordered list of numeric features fed into the models.
+MODEL_FEATURE_COLUMNS: list[str] = [
+    f"{EVENT_PER_90_PREFIX}{_event_slug(name)}" for name in SELECTED_EVENTS
 ]
 
-# Exact ordered list of numeric features fed into the models (16 per-90 features).
-MODEL_FEATURE_COLUMNS: list[str] = [dest for _, dest in PER_90_SOURCE_COLUMNS]
+# Optional pretty display labels for walkthrough output; any new event added to
+# SELECTED_EVENTS falls back automatically to a title-cased label with "/90".
+_DISPLAY_LABEL_OVERRIDES: dict[str, str] = {
+    "pass": "Passes",
+    "ball_receipt": "Ball receipts",
+    "carry": "Carries",
+    "dribble": "Dribbles",
+    "shot": "Shots",
+    "duel": "Duels",
+    "dispossessed": "Dispossessed",
+    "miscontrol": "Miscontrols",
+    "foul_won": "Fouls won",
+    "pressure": "Pressures",
+    "ball_recovery": "Ball recoveries",
+    "clearance": "Clearances",
+    "block": "Blocks",
+    "interception": "Interceptions",
+    "dribbled_past": "Dribbled past",
+    "foul_committed": "Fouls committed",
+}
 
-# Human-readable labels & units for walkthrough explanations
 FEATURE_DISPLAY_META: dict[str, tuple[str, str]] = {
-    "pass_per_90": ("Passes", "/90"),
-    "ball_receipt_per_90": ("Ball receipts", "/90"),
-    "carry_per_90": ("Carries", "/90"),
-    "dribble_per_90": ("Dribbles", "/90"),
-    "shot_per_90": ("Shots", "/90"),
-    "duel_per_90": ("Duels", "/90"),
-    "dispossessed_per_90": ("Dispossessed", "/90"),
-    "miscontrol_per_90": ("Miscontrols", "/90"),
-    "foul_won_per_90": ("Fouls won", "/90"),
-    "pressure_per_90": ("Pressures", "/90"),
-    "ball_recovery_per_90": ("Ball recoveries", "/90"),
-    "clearance_per_90": ("Clearances", "/90"),
-    "block_per_90": ("Blocks", "/90"),
-    "interception_per_90": ("Interceptions", "/90"),
-    "dribbled_past_per_90": ("Dribbled past", "/90"),
-    "foul_committed_per_90": ("Fouls committed", "/90"),
+    f"{EVENT_PER_90_PREFIX}{_event_slug(name)}": (
+        _DISPLAY_LABEL_OVERRIDES.get(
+            _event_slug(name), _event_slug(name).replace("_", " ").capitalize()
+        ),
+        "/90",
+    )
+    for name in SELECTED_EVENTS
 }
 
 
 def load_config(path: Path = PIPELINE_CONFIG_PATH) -> dict[str, Any]:
     """Load the pipeline JSON configuration."""
-    with path.open(encoding="utf-8") as file:
-        return json.load(file)
+    with path.open(encoding="utf-8") as config_file:
+        return json.load(config_file)
 
 
 def resolve_input_csv(config: dict[str, Any], override: Path | None = None) -> Path:
-    """Resolve the generated CSV with the extracted data."""
+    """Resolve the extracted stats CSV path.
+
+    Priority order: explicit `override` path, then `config["input_csv"]`
+    (resolved relative to `PROJECT_ROOT`), and finally `DEFAULT_INPUT_CSV`.
+    """
     if override is not None:
         return override
-    rel = config.get("input_csv")
-    return (PROJECT_ROOT / rel) if rel else DEFAULT_INPUT_CSV
+    configured_csv = config.get("input_csv")
+    return (PROJECT_ROOT / configured_csv) if configured_csv else DEFAULT_INPUT_CSV
 
 
 def min_minutes_for_position(position: str, config: dict[str, Any]) -> float:

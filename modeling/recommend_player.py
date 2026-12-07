@@ -1,7 +1,7 @@
 """Runnable CLI player walkthrough & recommendation demo.
 
 Loads `results/model_bundle.pkl` and the CSV data via `modeling.data_loader`,
-then displays a player's main position, verified alternatives, top-5 rankings from
+then displays a player's main position, verified alternatives, top-K rankings from
 all three methods, and side-by-side profile comparisons against role training averages.
 
 Run from the repository root:
@@ -28,31 +28,31 @@ from modeling.config import (
     resolve_input_csv,
 )
 from modeling.data_loader import load_tables
-from modeling.features import compute_features
 from modeling.scorer import parse_alt_set
 
 
-def _pick_comparison_features(
-    player_feats: pd.Series,
-    role_means: pd.DataFrame,
-    target_role: str,
-    n_features: int = 3,
-) -> list[str]:
-    overall_mean = role_means.mean(axis=0)
-    overall_std = role_means.std(axis=0).replace(0, np.nan)
-    role_vec = role_means.loc[target_role]
+REPORT_WIDTH = 76
+DEFAULT_COMPARISON_FEATURE_COUNT = 3
+PLAYER_GAP_PENALTY_WEIGHT = 0.6
+MAX_AMBIGUOUS_MATCHES_SHOWN = 8
 
-    scored: list[tuple[float, str]] = []
-    for col in MODEL_FEATURE_COLUMNS:
-        std_val = overall_std[col]
-        if pd.isna(std_val) or std_val == 0 or pd.isna(player_feats[col]):
-            continue
-        role_distinctiveness = abs((role_vec[col] - overall_mean[col]) / std_val)
-        player_gap = abs((player_feats[col] - role_vec[col]) / std_val)
-        scored.append((float(role_distinctiveness - 0.6 * player_gap), col))
+SPLITS_FILENAME = "player_splits.csv"
+MODEL_BUNDLE_FILENAME = "model_bundle.pkl"
 
-    scored.sort(key=lambda item: (-item[0], item[1]))
-    return [col for _, col in scored[:n_features]]
+METHOD_DISPLAY_SECTIONS: tuple[tuple[str, str], ...] = (
+    (
+        "frequency_baseline",
+        "1. Frequency Baseline (training profile count; higher = more common)",
+    ),
+    (
+        "nearest_average_baseline",
+        "2. Nearest-Average Baseline (Euclidean distance; smaller = closer)",
+    ),
+    (
+        "random_forest",
+        "3. Random Forest (predicted probability; higher = stronger match)",
+    ),
+)
 
 
 def format_player_walkthrough(
@@ -61,141 +61,273 @@ def format_player_walkthrough(
     split_row: pd.Series | None = None,
     top_k: int = 5,
 ) -> str:
+    """Format a human-readable recommendation walkthrough report for one player."""
     models = bundle["models"]
     role_means: pd.DataFrame = bundle["role_feature_means"]
 
-    single_df = pd.DataFrame([player_row])
-    X_player = compute_features(single_df)
-    player_feats = X_player.iloc[0]
+    player_feature_df = pd.DataFrame([player_row])[MODEL_FEATURE_COLUMNS]
+    player_features = player_feature_df.iloc[0]
 
-    pid = int(player_row["player_id"])
-    name = str(player_row["player_name"])
-    teams = str(player_row.get("teams", ""))
-    main_pos = str(player_row["main_position"])
-    main_min = float(player_row.get("main_position_minutes", 0.0))
-    total_min = float(player_row["minutes_played"])
-    alts = sorted(parse_alt_set(player_row.get("qualifying_alternatives", "")))
-    split_label = str(split_row["split"]) if split_row is not None else "unknown"
-
-    lines: list[str] = []
-    lines.append("=" * 76)
-    lines.append(f"PLAYER POSITION RECOMMENDATION WALKTHROUGH: {name} (ID: {pid})")
-    lines.append("=" * 76)
-    lines.append(f"Team(s)                : {teams}")
-    lines.append(f"Split                  : {split_label}")
-    lines.append(f"Total outfield minutes : {total_min:.1f} min")
-    lines.append(f"Main position          : {main_pos} ({main_min:.1f} min)")
-    lines.append(
-        f"Verified alternatives  : {', '.join(alts) if alts else 'None (>=180 min)'}"
+    player_id = int(player_row["player_id"])
+    main_position = str(player_row["main_position"])
+    verified_alternatives = sorted(
+        parse_alt_set(player_row.get("qualifying_alternatives", ""))
     )
-    lines.append("")
 
-    method_titles = [
-        ("frequency_baseline", "1. Frequency Baseline (training profile count; higher = more common)"),
-        ("nearest_average_baseline", "2. Nearest-Average Baseline (Euclidean distance; smaller = closer)"),
-        ("random_forest", "3. Random Forest (predicted probability; higher = stronger match)"),
-    ]
+    rankings_by_method = {
+        method_key: models[method_key].rank_players(
+            player_feature_df, [player_id], top_k=top_k
+        )
+        for method_key, _ in METHOD_DISPLAY_SECTIONS
+    }
 
-    rf_ranks_df: pd.DataFrame | None = None
-    for method_key, header in method_titles:
-        model = models[method_key]
-        ranks = model.rank_players(X_player, [pid], top_k=top_k)
-        if method_key == "random_forest":
-            rf_ranks_df = ranks
+    lines = _format_player_header(
+        player_row=player_row,
+        split_row=split_row,
+        verified_alternatives=verified_alternatives,
+    )
+    lines.extend(
+        _format_method_rankings(
+            rankings_by_method=rankings_by_method,
+            main_position=main_position,
+            verified_alternatives=verified_alternatives,
+        )
+    )
 
-        lines.append(header)
-        for row in ranks.itertuples(index=False):
-            tags: list[str] = []
-            if row.position == main_pos:
-                tags.append("MAIN")
-            if row.position in alts:
-                tags.append("VERIFIED ALT - HIT")
-            tag_str = f"  <-- [{' | '.join(tags)}]" if tags else ""
-            lines.append(f"   #{row.rank}  {row.position:28s}  score={row.score:7.4f}{tag_str}")
-        lines.append("")
-
-    if rf_ranks_df is not None:
-        lines.append("-" * 76)
-        lines.append("PROFILE COMPARISONS FOR RANDOM FOREST TOP-5 (player vs. role training avg)")
-        lines.append("Note: These show statistical resemblance, not causal proof of future fit.")
-        lines.append("-" * 76)
-        for row in rf_ranks_df.itertuples(index=False):
-            role = str(row.position)
-            comp_cols = _pick_comparison_features(player_feats, role_means, role, n_features=3)
-            lines.append(f"#{row.rank} {role} (RF prob = {row.score:.3f}):")
-            for col in comp_cols:
-                label, unit = FEATURE_DISPLAY_META[col]
-                p_val = player_feats[col]
-                r_val = role_means.loc[role, col]
-                lines.append(
-                    f"   - {label:22s}: player {p_val:6.2f}{unit}  vs.  {role} avg {r_val:6.2f}{unit}"
-                )
-        lines.append("")
+    rf_rankings_df = rankings_by_method.get("random_forest")
+    if rf_rankings_df is not None:
+        lines.extend(
+            _format_profile_comparisons(
+                rf_rankings_df=rf_rankings_df,
+                player_features=player_features,
+                role_means=role_means,
+            )
+        )
 
     return "\n".join(lines)
 
 
 def find_player_row(
-    comb_df: pd.DataFrame, player_id: int | None, player_name: str | None
+    player_combined: pd.DataFrame, player_id: int | None, player_name: str | None
 ) -> pd.Series:
+    """Look up a single player row by exact `player_id` or case-insensitive `player_name`."""
     if player_id is not None:
-        matches = comb_df[comb_df["player_id"] == player_id]
-        if matches.empty:
+        matching_rows = player_combined[player_combined["player_id"] == player_id]
+        if matching_rows.empty:
             raise ValueError(f"No eligible player found with player_id={player_id}")
-        return matches.iloc[0]
+        return matching_rows.iloc[0]
 
     if player_name:
-        mask = comb_df["player_name"].str.casefold().str.contains(player_name.casefold(), na=False)
-        matches = comb_df[mask]
-        if matches.empty:
+        normalized_query = player_name.casefold()
+        normalized_names = player_combined["player_name"].str.casefold()
+        matching_rows = player_combined[
+            normalized_names.str.contains(normalized_query, na=False, regex=False)
+        ]
+        if matching_rows.empty:
             raise ValueError(f"No eligible player matching {player_name!r}")
-        if len(matches) > 1:
-            exact = matches[matches["player_name"].str.casefold() == player_name.casefold()]
-            if len(exact) == 1:
-                return exact.iloc[0]
+        if len(matching_rows) > 1:
+            exact_matches = matching_rows[
+                matching_rows["player_name"].str.casefold() == normalized_query
+            ]
+            if len(exact_matches) == 1:
+                return exact_matches.iloc[0]
             choices = ", ".join(
-                f"{r.player_name} (ID {r.player_id})" for r in matches.head(8).itertuples(index=False)
+                f"{row.player_name} (ID {row.player_id})"
+                for row in matching_rows.head(MAX_AMBIGUOUS_MATCHES_SHOWN).itertuples(
+                    index=False
+                )
             )
-            raise ValueError(f"Multiple players matched {player_name!r}: {choices}. Use --player-id.")
-        return matches.iloc[0]
+            raise ValueError(
+                f"Multiple players matched {player_name!r}: {choices}. Use --player-id."
+            )
+        return matching_rows.iloc[0]
 
     raise ValueError("Provide either --player-id or --player-name.")
 
 
+def _format_player_header(
+    player_row: pd.Series,
+    split_row: pd.Series | None,
+    verified_alternatives: list[str],
+) -> list[str]:
+    """Build the player summary header block at the top of the walkthrough report."""
+    player_id = int(player_row["player_id"])
+    player_name = str(player_row["player_name"])
+    teams = str(player_row.get("teams", ""))
+    main_position = str(player_row["main_position"])
+    main_position_minutes = float(player_row.get("main_position_minutes", 0.0))
+    total_minutes = float(player_row["minutes_played"])
+    split_label = str(split_row["split"]) if split_row is not None else "unknown"
+
+    return [
+        "=" * REPORT_WIDTH,
+        f"PLAYER POSITION RECOMMENDATION WALKTHROUGH: {player_name} (ID: {player_id})",
+        "=" * REPORT_WIDTH,
+        f"Team(s)                : {teams}",
+        f"Split                  : {split_label}",
+        f"Total outfield minutes : {total_minutes:.1f} min",
+        f"Main position          : {main_position} ({main_position_minutes:.1f} min)",
+        (
+            "Verified alternatives  : "
+            f"{', '.join(verified_alternatives) if verified_alternatives else 'None (>=180 min)'}"
+        ),
+        "",
+    ]
+
+
+def _format_method_rankings(
+    rankings_by_method: dict[str, pd.DataFrame],
+    main_position: str,
+    verified_alternatives: list[str],
+) -> list[str]:
+    """Format top-K ranked roles for each recommendation method."""
+    lines: list[str] = []
+    for method_key, header in METHOD_DISPLAY_SECTIONS:
+        rankings = rankings_by_method[method_key]
+        lines.append(header)
+        for row in rankings.itertuples(index=False):
+            tags: list[str] = []
+            if row.position == main_position:
+                tags.append("MAIN")
+            if row.position in verified_alternatives:
+                tags.append("VERIFIED ALT - HIT")
+            tag_suffix = f"  <-- [{' | '.join(tags)}]" if tags else ""
+            lines.append(
+                f"   #{row.rank}  {row.position:28s}  score={row.score:7.4f}{tag_suffix}"
+            )
+        lines.append("")
+    return lines
+
+
+def _format_profile_comparisons(
+    rf_rankings_df: pd.DataFrame,
+    player_features: pd.Series,
+    role_means: pd.DataFrame,
+) -> list[str]:
+    """Format side-by-side feature comparisons for the Random Forest top-K roles."""
+    overall_mean = role_means.mean(axis=0)
+    overall_std = role_means.std(axis=0).replace(0, np.nan)
+
+    lines = [
+        "-" * REPORT_WIDTH,
+        f"PROFILE COMPARISONS FOR RANDOM FOREST TOP-{len(rf_rankings_df)} (player vs. role training avg)",
+        "Note: These show statistical resemblance, not causal proof of future fit.",
+        "-" * REPORT_WIDTH,
+    ]
+    for row in rf_rankings_df.itertuples(index=False):
+        role = str(row.position)
+        comparison_features = _pick_comparison_features(
+            player_features=player_features,
+            role_profile=role_means.loc[role],
+            overall_mean=overall_mean,
+            overall_std=overall_std,
+            n_features=DEFAULT_COMPARISON_FEATURE_COUNT,
+        )
+        lines.append(f"#{row.rank} {role} (RF prob = {row.score:.3f}):")
+        for feature_column in comparison_features:
+            label, unit = FEATURE_DISPLAY_META[feature_column]
+            player_value = player_features[feature_column]
+            role_average = role_means.loc[role, feature_column]
+            lines.append(
+                f"   - {label:22s}: player {player_value:6.2f}{unit}  vs.  {role} avg {role_average:6.2f}{unit}"
+            )
+    lines.append("")
+    return lines
+
+
+def _pick_comparison_features(
+    player_features: pd.Series,
+    role_profile: pd.Series,
+    overall_mean: pd.Series,
+    overall_std: pd.Series,
+    n_features: int = DEFAULT_COMPARISON_FEATURE_COUNT,
+) -> list[str]:
+    """Select the top `n_features` explaining why a player matches a target role.
+
+    Ranks features by `role_distinctiveness - 0.6 * player_gap` (in cross-role
+    standard deviations) so chosen metrics both define the target role and
+    closely align with the player's own rate.
+    """
+    scored_features: list[tuple[str, float]] = []
+    for feature_column in MODEL_FEATURE_COLUMNS:
+        std_value = overall_std[feature_column]
+        if pd.isna(std_value) or pd.isna(player_features[feature_column]):
+            continue
+        role_distinctiveness = abs(
+            (role_profile[feature_column] - overall_mean[feature_column]) / std_value
+        )
+        player_gap = abs(
+            (player_features[feature_column] - role_profile[feature_column]) / std_value
+        )
+        relevance_score = float(
+            role_distinctiveness - PLAYER_GAP_PENALTY_WEIGHT * player_gap
+        )
+        scored_features.append((feature_column, relevance_score))
+
+    scored_features.sort(key=lambda pair: (-pair[1], pair[0]))
+    return [feature_column for feature_column, _ in scored_features[:n_features]]
+
+
+def _lookup_player_split(
+    splits_df: pd.DataFrame | None, player_id: int
+) -> pd.Series | None:
+    """Return the split assignment row for `player_id`, or `None` if unavailable."""
+    if splits_df is None:
+        return None
+    matching_splits = splits_df[splits_df["player_id"] == player_id]
+    if matching_splits.empty:
+        return None
+    return matching_splits.iloc[0]
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Interactive player position-recommendation walkthrough.")
+    """CLI entry point for displaying and optionally saving a player walkthrough."""
+    parser = argparse.ArgumentParser(
+        description="Interactive player position-recommendation walkthrough."
+    )
     parser.add_argument("--player-id", type=int, help="StatsBomb player_id")
-    parser.add_argument("--player-name", type=str, help="Player name (or unique substring)")
-    parser.add_argument("--input-csv", type=Path, help="Override teammate CSV path")
+    parser.add_argument(
+        "--player-name", type=str, help="Player name (or unique substring)"
+    )
+    parser.add_argument(
+        "--input-csv",
+        type=Path,
+        help="Override path to the extracted player-position stats CSV",
+    )
     parser.add_argument("--config", type=Path, default=PIPELINE_CONFIG_PATH)
     parser.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
     parser.add_argument("--top-k", type=int, default=5)
-    parser.add_argument("--save", type=Path, help="Optional file path to save the walkthrough text")
+    parser.add_argument(
+        "--save", type=Path, help="Optional file path to save the walkthrough text"
+    )
     args = parser.parse_args()
 
     config = load_config(args.config)
     input_csv = resolve_input_csv(config, args.input_csv)
-    _, comb_df = load_tables(input_csv, config)
+    _, player_combined = load_tables(input_csv, config)
 
-    splits_path = args.results_dir / "player_splits.csv"
+    splits_path = args.results_dir / SPLITS_FILENAME
     splits_df = pd.read_csv(splits_path) if splits_path.exists() else None
 
-    with (args.results_dir / "model_bundle.pkl").open("rb") as file:
-        bundle = pickle.load(file)
+    bundle_path = args.results_dir / MODEL_BUNDLE_FILENAME
+    if not bundle_path.exists():
+        raise FileNotFoundError(
+            f"Missing {bundle_path}. Run `python3 -m modeling.train_and_evaluate` first."
+        )
+    with bundle_path.open("rb") as bundle_file:
+        bundle = pickle.load(bundle_file)
 
-    player_row = find_player_row(comb_df, args.player_id, args.player_name)
-    split_row = None
-    if splits_df is not None:
-        sub = splits_df[splits_df["player_id"] == int(player_row["player_id"])]
-        if not sub.empty:
-            split_row = sub.iloc[0]
+    player_row = find_player_row(player_combined, args.player_id, args.player_name)
+    split_row = _lookup_player_split(splits_df, int(player_row["player_id"]))
 
-    text = format_player_walkthrough(player_row, bundle, split_row=split_row, top_k=args.top_k)
-    print(text)
+    walkthrough_text = format_player_walkthrough(
+        player_row, bundle, split_row=split_row, top_k=args.top_k
+    )
+    print(walkthrough_text)
 
     if args.save:
         args.save.parent.mkdir(parents=True, exist_ok=True)
-        args.save.write_text(text + "\n", encoding="utf-8")
+        args.save.write_text(walkthrough_text + "\n", encoding="utf-8")
         print(f"Saved walkthrough backup to {args.save}")
     return 0
 

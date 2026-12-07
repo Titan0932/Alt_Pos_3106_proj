@@ -1,12 +1,13 @@
 """Load and prepare training and evaluation tables from the extracted stats CSV.
 
 Reads the player-position CSV produced by the extractor (`input_csv` in config)
-and builds two tables:
+and builds two tables, both populated with the per-90 `MODEL_FEATURE_COLUMNS`:
   1. `position_totals`: one row per qualifying `(player_id, position)` that
      passes the role and minimum-minute rules in `configs/pipeline_config.json`.
   2. `player_combined`: one aggregated row per player appearing in
      `position_totals`, recording their `main_position`, minute-based
-     qualifying/supported alternative positions, and total raw event counts.
+     qualifying/supported alternative positions, total raw event counts, and
+     season-wide per-90 feature rates.
 """
 
 from __future__ import annotations
@@ -14,9 +15,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from modeling.config import (
+    MODEL_FEATURE_COLUMNS,
     RAW_EVENT_TOTAL_COLUMNS,
     min_minutes_for_position,
 )
@@ -45,6 +48,8 @@ def load_tables(
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Read the extracted CSV and return `(position_totals, player_combined)`.
 
+    Both returned DataFrames include all 16 per-90 `MODEL_FEATURE_COLUMNS`.
+
     Args:
         csv_path: Path to the extracted player-position statistics CSV.
         config: Loaded pipeline configuration dictionary.
@@ -53,12 +58,41 @@ def load_tables(
         A `(position_totals, player_combined)` tuple of DataFrames.
 
     Raises:
-        ValueError: If `csv_path` is missing any required metadata or event columns.
+        ValueError: If `csv_path` is missing any required metadata or event columns,
+            or if `minutes_played` is not strictly positive.
     """
     active_rows = _load_and_clean_csv(csv_path)
     position_totals = _filter_qualifying_positions(active_rows, config)
-    player_combined = _build_player_combined_table(active_rows, position_totals, config)
+    if not set(MODEL_FEATURE_COLUMNS).issubset(position_totals.columns):
+        position_totals = _add_per_90_columns(position_totals)
+
+    player_combined = _add_per_90_columns(
+        _build_player_combined_table(active_rows, position_totals, config)
+    )
     return position_totals, player_combined
+
+
+def _add_per_90_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Attach all 16 per-90 `MODEL_FEATURE_COLUMNS` (`90.0 * raw / minutes_played`)."""
+    required_columns = {"minutes_played", *RAW_EVENT_TOTAL_COLUMNS}
+    missing_columns = required_columns.difference(df.columns)
+    if missing_columns:
+        raise ValueError(
+            f"Missing required columns for per-90 calculation: {sorted(missing_columns)}"
+        )
+
+    minutes_played = df["minutes_played"].astype(float).to_numpy()
+    if not np.all(minutes_played > 0):
+        raise ValueError("minutes_played must be strictly positive for all rows")
+
+    per_90_multiplier = 90.0 / minutes_played
+    per_90_columns = {
+        feature_column: df[raw_column].astype(float).to_numpy() * per_90_multiplier
+        for raw_column, feature_column in zip(
+            RAW_EVENT_TOTAL_COLUMNS, MODEL_FEATURE_COLUMNS
+        )
+    }
+    return df.assign(**per_90_columns)
 
 
 def _load_and_clean_csv(csv_path: Path) -> pd.DataFrame:
@@ -75,6 +109,9 @@ def _load_and_clean_csv(csv_path: Path) -> pd.DataFrame:
     active_rows = raw_stats[raw_stats["minutes_played"] > 0].copy()
     for column in RAW_EVENT_TOTAL_COLUMNS:
         active_rows[column] = active_rows[column].fillna(0.0).astype(float)
+    for column in MODEL_FEATURE_COLUMNS:
+        if column in active_rows.columns:
+            active_rows[column] = active_rows[column].fillna(0.0).astype(float)
 
     return active_rows
 

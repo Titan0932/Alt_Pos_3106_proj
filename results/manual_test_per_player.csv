@@ -11,9 +11,9 @@ player_id,player_name,main_position,qualifying_alternatives,has_qualifying_alt,o
 9536,Modou Barrow,Right Wing,Left Wing,1,0,Right Wing|Left Wing|Right Center Forward|Left Midfield|Right Midfield,Left Wing,1,1,1,nearest_average_baseline
 19288,Martín Gastón Demichelis,Left Center Back,Right Center Back,1,0,Left Center Back|Right Center Back|Left Back|Right Back|Left Wing Back,Right Center Back,1,1,1,nearest_average_baseline
 20045,Ryan Bertrand,Left Back,Left Center Back|Left Wing Back,1,0,Right Back|Left Wing Back|Left Back|Right Wing Back|Left Center Back,Left Center Back|Left Wing Back,1,0,1,nearest_average_baseline
-3329,Cédric Ricardo Alves Soares,Right Back,Right Wing Back,1,0,Right Back|Left Back|Center Defensive Midfield|Right Defensive Midfield|Right Wing Back,Right Wing Back,1,1,1,random_forest
-3626,Ben Watson,Left Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Right Back|Left Back|Center Defensive Midfield|Right Defensive Midfield|Right Center Midfield,Center Defensive Midfield|Right Center Midfield|Right Defensive Midfield,1,0,0,random_forest
-3944,Gylfi Þór Sigurðsson,Center Attacking Midfield,Center Forward|Left Attacking Midfield,1,0,Left Midfield|Right Wing|Left Wing|Center Attacking Midfield|Right Midfield,,0,0,1,random_forest
-9536,Modou Barrow,Right Wing,Left Wing,1,0,Right Wing|Right Center Forward|Left Wing|Left Midfield|Right Midfield,Left Wing,1,1,1,random_forest
+3329,Cédric Ricardo Alves Soares,Right Back,Right Wing Back,1,0,Right Back|Left Back|Center Defensive Midfield|Right Defensive Midfield|Right Center Midfield,,0,1,1,random_forest
+3626,Ben Watson,Left Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Left Back|Right Back|Right Defensive Midfield|Center Defensive Midfield|Right Center Midfield,Center Defensive Midfield|Right Center Midfield|Right Defensive Midfield,1,0,0,random_forest
+3944,Gylfi Þór Sigurðsson,Center Attacking Midfield,Center Forward|Left Attacking Midfield,1,0,Left Midfield|Right Wing|Right Midfield|Left Wing|Center Attacking Midfield,,0,0,1,random_forest
+9536,Modou Barrow,Right Wing,Left Wing,1,0,Right Wing|Right Center Forward|Left Wing|Right Midfield|Left Midfield,Left Wing,1,1,1,random_forest
 19288,Martín Gastón Demichelis,Left Center Back,Right Center Back,1,0,Left Center Back|Right Center Back|Left Back|Center Defensive Midfield|Right Back,Right Center Back,1,1,1,random_forest
 20045,Ryan Bertrand,Left Back,Left Center Back|Left Wing Back,1,0,Right Back|Left Back|Left Wing Back|Right Wing Back|Right Center Midfield,Left Wing Back,1,0,1,random_forest

@@ -20,6 +20,29 @@ from typing import Any
 
 import pandas as pd
 
+PER_PLAYER_COLUMNS: tuple[str, ...] = (
+    "player_id",
+    "player_name",
+    "main_position",
+    "qualifying_alternatives",
+    "has_qualifying_alt",
+    "only_unsupported_alt",
+    "top_k_positions",
+    "matched_alternatives",
+    "hit",
+    "main_in_top_1",
+    "main_in_top_k",
+)
+
+BY_ROLE_COLUMNS: tuple[str, ...] = (
+    "main_position",
+    "total_players",
+    "eligible_players",
+    "hits",
+    "hit_rate_pct",
+    "only_unsupported_alt",
+)
+
 
 def parse_alt_set(value: Any) -> set[str]:
     """Parse a pipe-separated alternative-positions string into a Python set."""
@@ -45,88 +68,141 @@ def score_rankings(
       - per_player_df : one row per evaluated player with hit / matched_alternatives / top_k
       - by_role_df    : breakdown of hits and eligible players by `main_position`
     """
-    top_df = rankings_df[rankings_df["rank"] <= top_k].sort_values(["player_id", "rank"])
-    ranked_by_player: dict[int, list[str]] = (
-        top_df.groupby("player_id")["position"].apply(list).to_dict()
-    )
-
-    rows: list[dict[str, Any]] = []
-    for p in eval_players_df.itertuples(index=False):
-        pid = int(p.player_id)
-        main_pos = str(p.main_position)
-        alts = parse_alt_set(getattr(p, alt_column, ""))
-        top_positions = ranked_by_player.get(pid, [])
-        if not top_positions:
-            raise ValueError(f"Missing ranking predictions for player_id={pid}")
-
-        has_alt = len(alts) > 0
-        supported_alts = alts & supported_roles
-        only_unsupported = has_alt and len(supported_alts) == 0
-        matched = sorted(set(top_positions) & alts)
-        hit = int(len(matched) > 0) if has_alt else None
-
-        rows.append(
-            {
-                "player_id": pid,
-                "player_name": str(p.player_name),
-                "main_position": main_pos,
-                "qualifying_alternatives": "|".join(sorted(alts)),
-                "has_qualifying_alt": int(has_alt),
-                "only_unsupported_alt": int(only_unsupported),
-                "top_k_positions": "|".join(top_positions),
-                "matched_alternatives": "|".join(matched),
-                "hit": hit,
-                "main_in_top_1": int(top_positions[0] == main_pos),
-                "main_in_top_k": int(main_pos in top_positions),
-            }
+    if alt_column not in eval_players_df.columns:
+        raise ValueError(
+            f"Missing alternative-positions column {alt_column!r} in eval_players_df"
         )
 
-    per_player_df = pd.DataFrame(rows)
-    elig_df = per_player_df[per_player_df["has_qualifying_alt"] == 1]
+    top_rankings_df = rankings_df[rankings_df["rank"] <= top_k].sort_values(
+        ["player_id", "rank"]
+    )
+    ranked_by_player: dict[int, list[str]] = (
+        top_rankings_df.groupby("player_id")["position"].apply(list).to_dict()
+    )
 
-    eligible_count = int(len(elig_df))
-    hits = int(elig_df["hit"].sum()) if eligible_count > 0 else 0
-    hit_rate = (hits / eligible_count) if eligible_count > 0 else None
-    unsupported_only_count = int(elig_df["only_unsupported_alt"].sum()) if eligible_count > 0 else 0
+    player_records: list[dict[str, Any]] = []
+    for player in eval_players_df.itertuples(index=False):
+        player_id = int(player.player_id)
+        top_positions = ranked_by_player.get(player_id, [])
+        if not top_positions:
+            raise ValueError(f"Missing ranking predictions for player_id={player_id}")
+        player_records.append(
+            _score_single_player(
+                player=player,
+                top_positions=top_positions,
+                supported_roles=supported_roles,
+                alt_column=alt_column,
+            )
+        )
+
+    per_player_df = pd.DataFrame(player_records, columns=PER_PLAYER_COLUMNS)
+    summary = _build_overall_summary(per_player_df)
+    by_role_df = _build_by_role_breakdown(per_player_df)
+    return summary, per_player_df, by_role_df
+
+
+def _score_single_player(
+    player: Any,
+    top_positions: list[str],
+    supported_roles: set[str],
+    alt_column: str,
+) -> dict[str, Any]:
+    """Compute hit, match, and diagnostic flags for a single evaluated player."""
+    player_id = int(player.player_id)
+    main_position = str(player.main_position)
+    qualifying_alternatives = parse_alt_set(getattr(player, alt_column, ""))
+
+    has_qualifying_alt = len(qualifying_alternatives) > 0
+    supported_alternatives = qualifying_alternatives.intersection(supported_roles)
+    only_unsupported_alt = has_qualifying_alt and len(supported_alternatives) == 0
+    matched_alternatives = sorted(qualifying_alternatives.intersection(top_positions))
+    hit = int(len(matched_alternatives) > 0) if has_qualifying_alt else None
+
+    return {
+        "player_id": player_id,
+        "player_name": str(player.player_name),
+        "main_position": main_position,
+        "qualifying_alternatives": "|".join(sorted(qualifying_alternatives)),
+        "has_qualifying_alt": int(has_qualifying_alt),
+        "only_unsupported_alt": int(only_unsupported_alt),
+        "top_k_positions": "|".join(top_positions),
+        "matched_alternatives": "|".join(matched_alternatives),
+        "hit": hit,
+        "main_in_top_1": int(top_positions[0] == main_position),
+        "main_in_top_k": int(main_position in top_positions),
+    }
+
+
+def _build_overall_summary(per_player_df: pd.DataFrame) -> dict[str, Any]:
+    """Aggregate per-player scoring rows into an overall evaluation summary dict."""
+    if per_player_df.empty:
+        return {
+            "total_eval_players": 0,
+            "eligible_players": 0,
+            "hits": 0,
+            "hit_rate": None,
+            "hit_rate_pct": None,
+            "only_unsupported_alt_players": 0,
+            "no_qualifying_alt_players": 0,
+            "main_pos_top1_acc": None,
+            "main_pos_topk_recall": None,
+        }
+
+    eligible_players_df = per_player_df[per_player_df["has_qualifying_alt"] == 1]
+    eligible_count = int(len(eligible_players_df))
+    hit_count = int(eligible_players_df["hit"].sum()) if eligible_count > 0 else 0
+    hit_rate = (hit_count / eligible_count) if eligible_count > 0 else None
+    unsupported_only_count = (
+        int(eligible_players_df["only_unsupported_alt"].sum())
+        if eligible_count > 0
+        else 0
+    )
     no_alt_count = int((per_player_df["has_qualifying_alt"] == 0).sum())
 
-    summary = {
+    return {
         "total_eval_players": int(len(per_player_df)),
         "eligible_players": eligible_count,
-        "hits": hits,
+        "hits": hit_count,
         "hit_rate": round(hit_rate, 4) if hit_rate is not None else None,
         "hit_rate_pct": round(100.0 * hit_rate, 2) if hit_rate is not None else None,
         "only_unsupported_alt_players": unsupported_only_count,
         "no_qualifying_alt_players": no_alt_count,
-        "main_pos_top1_acc": round(float(per_player_df["main_in_top_1"].mean()), 4)
-        if len(per_player_df) > 0
-        else None,
-        "main_pos_topk_recall": round(float(per_player_df["main_in_top_k"].mean()), 4)
-        if len(per_player_df) > 0
-        else None,
+        "main_pos_top1_acc": round(float(per_player_df["main_in_top_1"].mean()), 4),
+        "main_pos_topk_recall": round(float(per_player_df["main_in_top_k"].mean()), 4),
     }
 
+
+def _build_by_role_breakdown(per_player_df: pd.DataFrame) -> pd.DataFrame:
+    """Summarize hits and eligible player counts grouped by `main_position`."""
+    if per_player_df.empty:
+        return pd.DataFrame(columns=BY_ROLE_COLUMNS)
+
     role_records: list[dict[str, Any]] = []
-    for role, grp in per_player_df.groupby("main_position"):
-        role_elig = grp[grp["has_qualifying_alt"] == 1]
-        n_elig = int(len(role_elig))
-        n_hits = int(role_elig["hit"].sum()) if n_elig > 0 else 0
+    for main_position, role_rows in per_player_df.groupby("main_position"):
+        eligible_role_rows = role_rows[role_rows["has_qualifying_alt"] == 1]
+        eligible_count = int(len(eligible_role_rows))
+        hit_count = int(eligible_role_rows["hit"].sum()) if eligible_count > 0 else 0
         role_records.append(
             {
-                "main_position": role,
-                "total_players": int(len(grp)),
-                "eligible_players": n_elig,
-                "hits": n_hits,
-                "hit_rate_pct": round(100.0 * n_hits / n_elig, 2) if n_elig > 0 else None,
-                "only_unsupported_alt": int(role_elig["only_unsupported_alt"].sum()) if n_elig > 0 else 0,
+                "main_position": main_position,
+                "total_players": int(len(role_rows)),
+                "eligible_players": eligible_count,
+                "hits": hit_count,
+                "hit_rate_pct": round(100.0 * hit_count / eligible_count, 2)
+                if eligible_count > 0
+                else None,
+                "only_unsupported_alt": int(
+                    eligible_role_rows["only_unsupported_alt"].sum()
+                )
+                if eligible_count > 0
+                else 0,
             }
         )
-    by_role_df = (
-        pd.DataFrame(role_records)
+    return (
+        pd.DataFrame(role_records, columns=BY_ROLE_COLUMNS)
         .sort_values(["eligible_players", "main_position"], ascending=[False, True])
         .reset_index(drop=True)
     )
-    return summary, per_player_df, by_role_df
 
 
 def run_self_test() -> None:
@@ -145,10 +221,16 @@ def run_self_test() -> None:
         ]
     )
 
-    def make_ranks(pid: int, positions: list[str]) -> list[dict[str, Any]]:
+    def make_ranks(player_id: int, positions: list[str]) -> list[dict[str, Any]]:
         return [
-            {"player_id": pid, "method": "test", "rank": i + 1, "position": pos, "score": 1.0 - i * 0.1}
-            for i, pos in enumerate(positions)
+            {
+                "player_id": player_id,
+                "method": "test",
+                "rank": rank,
+                "position": position,
+                "score": 1.0 - (rank - 1) * 0.1,
+            }
+            for rank, position in enumerate(positions, start=1)
         ]
 
     rankings_df = pd.DataFrame(
@@ -171,6 +253,7 @@ def run_self_test() -> None:
 
 
 def main() -> int:
+    """CLI entry point for running scorer self-tests."""
     parser = argparse.ArgumentParser(description="Top-5 alternative-position scorer & self-test.")
     parser.add_argument("--self-test", action="store_true", help="Run hand-worked scorer tests.")
     args = parser.parse_args()

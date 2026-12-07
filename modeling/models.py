@@ -1,7 +1,7 @@
 """Three modular position-recommendation methods sharing a single clean interface:
   1. FrequencyBaseline       : ranks supported roles by training-profile frequency
   2. NearestAverageBaseline  : ranks supported roles by Euclidean distance to standardized role means
-  3. RandomForestRecommender : 300-tree RandomForestClassifier ranking by predicted probability
+  3. RandomForestRecommender : Random Forest classifier (default 300 trees) ranking by predicted probability
 
 All three rank the exact same candidate roles (`supported_roles`) and sort ties
 deterministically (alphabetically by position name).
@@ -18,6 +18,15 @@ from sklearn.ensemble import RandomForestClassifier
 
 from modeling.config import MODEL_FEATURE_COLUMNS
 from modeling.features import FeaturePreprocessor
+
+RANKING_COLUMNS: tuple[str, ...] = (
+    "player_id",
+    "method",
+    "rank",
+    "position",
+    "score",
+    "score_meaning",
+)
 
 
 class BaseRecommender(ABC):
@@ -42,7 +51,25 @@ class BaseRecommender(ABC):
         player_ids: pd.Series | list[int],
         top_k: int = 5,
     ) -> pd.DataFrame:
-        """Return a tidy DataFrame: [player_id, method, rank, position, score, score_meaning]."""
+        """Return a tidy DataFrame with columns `RANKING_COLUMNS`."""
+
+    def _build_ranking_rows(
+        self,
+        player_id: int,
+        scored_roles: list[tuple[str, float]],
+    ) -> list[dict[str, Any]]:
+        """Format one player's ordered `(position, score)` pairs into ranking records."""
+        return [
+            {
+                "player_id": int(player_id),
+                "method": self.method_name,
+                "rank": rank,
+                "position": position,
+                "score": float(score),
+                "score_meaning": self.score_meaning,
+            }
+            for rank, (position, score) in enumerate(scored_roles, start=1)
+        ]
 
 
 class FrequencyBaseline(BaseRecommender):
@@ -60,10 +87,14 @@ class FrequencyBaseline(BaseRecommender):
         y_train: pd.Series,
         sample_weight: np.ndarray | None = None,
     ) -> FrequencyBaseline:
-        counts = y_train.value_counts()
+        """Count training-fold role occurrences sorted by frequency desc, then name asc.
+
+        `X_train` and `sample_weight` are unused and accepted for interface compatibility.
+        """
+        role_counts = y_train.value_counts()
         self.ordered_roles = sorted(
-            ((str(role), int(cnt)) for role, cnt in counts.items()),
-            key=lambda item: (-item[1], item[0]),
+            ((str(role), int(count)) for role, count in role_counts.items()),
+            key=lambda role_count: (-role_count[1], role_count[0]),
         )
         return self
 
@@ -73,21 +104,19 @@ class FrequencyBaseline(BaseRecommender):
         player_ids: pd.Series | list[int],
         top_k: int = 5,
     ) -> pd.DataFrame:
-        top_roles = self.ordered_roles[:top_k]
-        rows: list[dict[str, Any]] = []
-        for pid in player_ids:
-            for rank_idx, (role, count) in enumerate(top_roles, start=1):
-                rows.append(
-                    {
-                        "player_id": int(pid),
-                        "method": self.method_name,
-                        "rank": rank_idx,
-                        "position": role,
-                        "score": float(count),
-                        "score_meaning": self.score_meaning,
-                    }
-                )
-        return pd.DataFrame(rows)
+        """Return the same top-K training-frequency roles for every evaluated player.
+
+        `X_eval` is unused because rankings depend only on training counts.
+        Scores represent raw training-profile counts (higher = more common), with
+        alphabetical role name breaking ties.
+        """
+        top_roles = [
+            (role, float(count)) for role, count in self.ordered_roles[:top_k]
+        ]
+        ranking_rows: list[dict[str, Any]] = []
+        for player_id in player_ids:
+            ranking_rows.extend(self._build_ranking_rows(player_id, top_roles))
+        return pd.DataFrame(ranking_rows, columns=RANKING_COLUMNS)
 
 
 class NearestAverageBaseline(BaseRecommender):
@@ -106,12 +135,16 @@ class NearestAverageBaseline(BaseRecommender):
         y_train: pd.Series,
         sample_weight: np.ndarray | None = None,
     ) -> NearestAverageBaseline:
-        X_scaled = self.preprocessor.fit_transform(X_train)
-        y_arr = y_train.astype(str).to_numpy()
+        """Standardize training features and compute the mean centroid vector per role.
+
+        `sample_weight` is unused; all training profiles contribute equally to role means.
+        """
+        scaled_features = self.preprocessor.fit_transform(X_train)
+        role_labels = y_train.astype(str).to_numpy()
         self.role_centroids = {}
-        for role in sorted(set(y_arr)):
-            mask = y_arr == role
-            self.role_centroids[role] = X_scaled[mask].mean(axis=0)
+        for role in sorted(set(role_labels)):
+            role_mask = role_labels == role
+            self.role_centroids[role] = scaled_features[role_mask].mean(axis=0)
         return self
 
     def rank_players(
@@ -120,33 +153,27 @@ class NearestAverageBaseline(BaseRecommender):
         player_ids: pd.Series | list[int],
         top_k: int = 5,
     ) -> pd.DataFrame:
-        X_scaled = self.preprocessor.transform(X_eval)
-        roles = sorted(self.role_centroids.keys())
-        centroid_matrix = np.vstack([self.role_centroids[r] for r in roles])
+        """Rank roles by ascending Euclidean distance to standardized role centroids.
 
-        rows: list[dict[str, Any]] = []
-        for row_vec, pid in zip(X_scaled, player_ids):
-            dists = np.linalg.norm(centroid_matrix - row_vec, axis=1)
-            paired = sorted(
-                ((float(dist), role) for dist, role in zip(dists, roles)),
-                key=lambda item: (item[0], item[1]),
+        Lower scores indicate closer statistical resemblance; ties break
+        alphabetically by position name.
+        """
+        scaled_features = self.preprocessor.transform(X_eval)
+        role_names = sorted(self.role_centroids.keys())
+        centroid_matrix = np.vstack([self.role_centroids[role] for role in role_names])
+
+        ranking_rows: list[dict[str, Any]] = []
+        for player_vector, player_id in zip(scaled_features, player_ids, strict=True):
+            distances = np.linalg.norm(centroid_matrix - player_vector, axis=1)
+            top_roles = _select_top_roles(
+                role_names, distances, top_k, higher_is_better=False
             )
-            for rank_idx, (dist, role) in enumerate(paired[:top_k], start=1):
-                rows.append(
-                    {
-                        "player_id": int(pid),
-                        "method": self.method_name,
-                        "rank": rank_idx,
-                        "position": role,
-                        "score": round(dist, 4),
-                        "score_meaning": self.score_meaning,
-                    }
-                )
-        return pd.DataFrame(rows)
+            ranking_rows.extend(self._build_ranking_rows(player_id, top_roles))
+        return pd.DataFrame(ranking_rows, columns=RANKING_COLUMNS)
 
 
 class RandomForestRecommender(BaseRecommender):
-    """300-tree Random Forest classifier ranking roles by predicted class probability."""
+    """Random Forest classifier (default 300 trees) ranking roles by predicted probability."""
 
     method_name = "random_forest"
     score_meaning = "predicted_probability (higher = stronger match)"
@@ -182,11 +209,14 @@ class RandomForestRecommender(BaseRecommender):
         y_train: pd.Series,
         sample_weight: np.ndarray | None = None,
     ) -> RandomForestRecommender:
-        X_imp = self.preprocessor.fit_transform(X_train)
-        self.clf.fit(X_imp, y_train.astype(str), sample_weight=sample_weight)
+        """Fit the Random Forest classifier on imputed training features."""
+        imputed_features = self.preprocessor.fit_transform(X_train)
+        self.clf.fit(imputed_features, y_train.astype(str), sample_weight=sample_weight)
         self.feature_importances_ = {
-            col: round(float(imp), 4)
-            for col, imp in zip(MODEL_FEATURE_COLUMNS, self.clf.feature_importances_)
+            feature_name: round(float(importance), 4)
+            for feature_name, importance in zip(
+                MODEL_FEATURE_COLUMNS, self.clf.feature_importances_, strict=True
+            )
         }
         return self
 
@@ -196,25 +226,45 @@ class RandomForestRecommender(BaseRecommender):
         player_ids: pd.Series | list[int],
         top_k: int = 5,
     ) -> pd.DataFrame:
-        X_imp = self.preprocessor.transform(X_eval)
-        probs = self.clf.predict_proba(X_imp)
-        classes = [str(c) for c in self.clf.classes_]
+        """Rank roles by descending predicted class probability.
 
-        rows: list[dict[str, Any]] = []
-        for prob_vec, pid in zip(probs, player_ids):
-            paired = sorted(
-                ((float(p), role) for p, role in zip(prob_vec, classes)),
-                key=lambda item: (-item[0], item[1]),
+        Higher scores indicate stronger predicted match; ties break
+        alphabetically by position name.
+        """
+        imputed_features = self.preprocessor.transform(X_eval)
+        class_probabilities = self.clf.predict_proba(imputed_features)
+        role_names = [str(role) for role in self.clf.classes_]
+
+        ranking_rows: list[dict[str, Any]] = []
+        for player_probabilities, player_id in zip(
+            class_probabilities, player_ids, strict=True
+        ):
+            top_roles = _select_top_roles(
+                role_names, player_probabilities, top_k, higher_is_better=True
             )
-            for rank_idx, (prob, role) in enumerate(paired[:top_k], start=1):
-                rows.append(
-                    {
-                        "player_id": int(pid),
-                        "method": self.method_name,
-                        "rank": rank_idx,
-                        "position": role,
-                        "score": round(prob, 4),
-                        "score_meaning": self.score_meaning,
-                    }
-                )
-        return pd.DataFrame(rows)
+            ranking_rows.extend(self._build_ranking_rows(player_id, top_roles))
+        return pd.DataFrame(ranking_rows, columns=RANKING_COLUMNS)
+
+
+def _select_top_roles(
+    role_names: list[str],
+    scores: np.ndarray,
+    top_k: int,
+    *,
+    higher_is_better: bool,
+    decimals: int = 4,
+) -> list[tuple[str, float]]:
+    """Return the top-K `(role, rounded_score)` pairs with alphabetical tie-breaking."""
+    role_scores = [
+        (role, float(score))
+        for role, score in zip(role_names, scores, strict=True)
+    ]
+    if higher_is_better:
+        role_scores.sort(key=lambda pair: (-pair[1], pair[0]))
+    else:
+        role_scores.sort(key=lambda pair: (pair[1], pair[0]))
+
+    return [
+        (role, round(score, decimals))
+        for role, score in role_scores[:top_k]
+    ]
