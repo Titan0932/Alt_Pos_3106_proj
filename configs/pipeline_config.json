@@ -1,0 +1,15 @@
+{
+  "input_csv": "premier_league_2015_16_player_position_stats.csv",
+  "dropped_positions": [
+    "Goalkeeper",
+    "Center Midfield",
+    "Center Back",
+    "Left Attacking Midfield",
+    "Right Attacking Midfield"
+  ],
+  "default_min_position_minutes": 180.0,
+  "position_min_minutes_overrides": {
+    "Left Wing Back": 90.0,
+    "Right Wing Back": 90.0
+  }
+}
