@@ -51,20 +51,21 @@ class Player:
         self.player_id = player_id
         self.player_name = player_name
         self.player_nickname = player_nickname
-        self.matches_played = 0
         self.positions = dict()
-    # add a match to the player's matches played count
-    def add_match(self):
-        self.matches_played += 1
-        return
     # add a position to the player's positions dictionary
     def add_position(self, position_id, position_name):
         if position_id not in self.positions:
             self.positions[position_id] = {
                 "position_name": position_name,
+                "matches_played": 0,
                 "seconds_played": 0,
                 "events" : dict.fromkeys(EVENT_TYPES, 0)
             }
+        return
+    # add a match to the player's matches played count
+    def add_match(self, position_id):
+        if position_id in self.positions:
+            self.positions[position_id]["matches_played"] += 1
         return
     # add the amount of seconds played in a position to the player's positions dictionary
     def add_seconds_played(self, position_id, seconds):
@@ -80,8 +81,17 @@ class Player:
             self.positions[position_id]["events"]["xG"] += xG_amount
         return
     # print all the player's information
+    def get_id(self):
+        return self.player_id
+    def get_name(self):
+        if self.player_nickname is not None:
+            return self.player_nickname
+        else:
+            return self.player_name
+    def get_matches_played(self):
+        return self.matches_played
     def __str__(self):
-        return f"Player ID: {self.player_id}, Name: {self.player_name}, Nickname: {self.player_nickname}, Matches Played: {self.matches_played}, Positions: {self.positions}"
+        return f"Player ID: {self.player_id}, Name: {self.player_name}, Nickname: {self.player_nickname}, Positions: {self.positions}"
 
 #get all matches from a season given the competition id and season id
 def get_matches_from_season(competition_id, season_id):
@@ -140,20 +150,23 @@ def update_players_from_match(match_id, players):
                 player_obj= Player(player_id, player['player_name'], player.get('player_nickname', None))
                 players[player_id] = player_obj
             else:
-                player_obj = players[player_id]
-            player_obj.add_match()
+                player_obj = players[player_id]        
 
             ejected_time = None
             for card in player.get("cards", []):
                 if card.get("card_type") == "red" or card.get("card_type") == "second yellow":
                     ejected_clock = card.get("time")
                     ejected_time = get_seconds_from_match_clock(ejected_clock)
-                    
+            positions_played_in_match = []
             for interval in player.get("positions", []):
+
                 position_id = interval.get("position_id")
-                position_name = interval.get("position")
-                if position_id == 1:  # Skip goalkeepers
+                if position_id == 1:
                     continue
+                position_name = interval.get("position")
+                if position_id not in positions_played_in_match:
+                    player_obj.add_match(position_id)
+                    positions_played_in_match.append(position_id)
                 start_clock = interval.get("from")
                 end_clock = interval.get("to")
                 start_time = get_seconds_from_match_clock(start_clock)
@@ -321,12 +334,11 @@ def populate_season_match_data(competition_id, season_id):
     return players
 
 
-def generate_csv(players):
+def generate_csv(players, dest_str):
 
     df = pd.DataFrame(columns=[
         "id",
         "name",
-        "nickname",
         "matches_played",
         "position",
         "minutes_played",
@@ -387,17 +399,31 @@ def generate_csv(players):
         "event_per_90_aerial_duel_attempts",
         "event_per_90_aerial_duels_won"])
 
-    for player in players:
-        continue
-        #for position in player["positions"]
+    for player in players.values():
+        
+        id = player.get_id()
+        name = player.get_name()
+        
+        for position in player.positions.values():
+            matches_played = position["matches_played"]
+            #if matches_played == 0:
+            #    continue
+            position_name = position["position_name"]
+            minutes_played = position["seconds_played"]/60
+            events_total = list(position["events"].values())
+            events_per_90 = [round(x/minutes_played, 2) for x in events_total]
+            minutes_played = round(minutes_played, 2)
 
-    pass
+            temp_row = [id, name, matches_played, position_name, minutes_played, *events_total, *events_per_90]
+            df.loc[len(df)] = temp_row
 
-players = populate_season_match_data(COMPETITION_ID, SEASON_ID)
+    df.to_csv(f"{dest_str}/player_data.csv", index=False)
+    
+    return df
 
 
-TEST_MATCH = 3754217
-TEST_PLAYER = 3381
 
-print(players[TEST_PLAYER])
+
+
+
 
