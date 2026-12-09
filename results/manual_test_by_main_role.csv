@@ -1,0 +1,19 @@
+main_position,total_players,eligible_players,hits,hit_rate_pct,only_unsupported_alt,method
+Center Attacking Midfield,1,1,1,100.0,0,frequency_baseline
+Left Back,1,1,0,0.0,0,frequency_baseline
+Left Center Back,1,1,0,0.0,0,frequency_baseline
+Left Defensive Midfield,1,1,1,100.0,0,frequency_baseline
+Right Back,1,1,0,0.0,0,frequency_baseline
+Right Wing,1,1,1,100.0,0,frequency_baseline
+Center Attacking Midfield,1,1,1,100.0,0,nearest_average_baseline
+Left Back,1,1,1,100.0,0,nearest_average_baseline
+Left Center Back,1,1,1,100.0,0,nearest_average_baseline
+Left Defensive Midfield,1,1,1,100.0,0,nearest_average_baseline
+Right Back,1,1,1,100.0,0,nearest_average_baseline
+Right Wing,1,1,1,100.0,0,nearest_average_baseline
+Center Attacking Midfield,1,1,1,100.0,0,random_forest
+Left Back,1,1,1,100.0,0,random_forest
+Left Center Back,1,1,1,100.0,0,random_forest
+Left Defensive Midfield,1,1,1,100.0,0,random_forest
+Right Back,1,1,1,100.0,0,random_forest
+Right Wing,1,1,1,100.0,0,random_forest

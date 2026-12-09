@@ -1,0 +1,54 @@
+{
+  "description": "Editable list of reserved manual-test players (held out from training and general test). Modify `players` and re-run `python3 -m modeling.splits`.",
+  "seed": 42,
+  "players": [
+    {
+      "player_id": 3329,
+      "player_name": "C\u00e9dric Ricardo Alves Soares",
+      "teams": "Southampton",
+      "main_position": "Right Back",
+      "qualifying_alternatives": "Right Wing Back",
+      "notes": "Auto-reserved across distinct main roles; edit this JSON anytime and re-run modeling.splits"
+    },
+    {
+      "player_id": 20045,
+      "player_name": "Ryan Bertrand",
+      "teams": "Southampton",
+      "main_position": "Left Back",
+      "qualifying_alternatives": "Left Center Back|Left Wing Back",
+      "notes": "Auto-reserved across distinct main roles; edit this JSON anytime and re-run modeling.splits"
+    },
+    {
+      "player_id": 19288,
+      "player_name": "Mart\u00edn Gast\u00f3n Demichelis",
+      "teams": "Manchester City",
+      "main_position": "Left Center Back",
+      "qualifying_alternatives": "Right Center Back",
+      "notes": "Auto-reserved across distinct main roles; edit this JSON anytime and re-run modeling.splits"
+    },
+    {
+      "player_id": 3626,
+      "player_name": "Ben Watson",
+      "teams": "Watford",
+      "main_position": "Left Defensive Midfield",
+      "qualifying_alternatives": "Center Defensive Midfield|Left Center Midfield|Right Center Midfield|Right Defensive Midfield",
+      "notes": "Auto-reserved across distinct main roles; edit this JSON anytime and re-run modeling.splits"
+    },
+    {
+      "player_id": 3944,
+      "player_name": "Gylfi \u00de\u00f3r Sigur\u00f0sson",
+      "teams": "Swansea City",
+      "main_position": "Center Attacking Midfield",
+      "qualifying_alternatives": "Center Forward|Left Attacking Midfield",
+      "notes": "Auto-reserved across distinct main roles; edit this JSON anytime and re-run modeling.splits"
+    },
+    {
+      "player_id": 9536,
+      "player_name": "Modou Barrow",
+      "teams": "Swansea City",
+      "main_position": "Right Wing",
+      "qualifying_alternatives": "Left Wing",
+      "notes": "Auto-reserved across distinct main roles; edit this JSON anytime and re-run modeling.splits"
+    }
+  ]
+}

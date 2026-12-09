@@ -1,0 +1,389 @@
+player_id,player_name,main_position,split,fold
+2956,Bertrand Isidore Traoré,Center Forward,development,0
+2966,Stéphane Sessègnon,Right Midfield,development,3
+2988,Memphis Depay,Left Wing,development,4
+3037,Mousa Sidi Yaya Dembélé,Left Defensive Midfield,general_test,-1
+3041,Ciaran Clark,Left Center Back,development,4
+3043,Christian Dannemann Eriksen,Left Wing,general_test,-1
+3044,Chancel Mbemba Mangulu,Right Center Back,general_test,-1
+3049,Matt Ritchie,Right Midfield,development,4
+3052,Pablo Javier Zabaleta Girod,Right Back,development,0
+3054,Fernando Luiz Rosa,Left Defensive Midfield,development,3
+3057,Jonjo Shelvey,Left Center Midfield,development,4
+3062,Aaron Cresswell,Left Back,development,3
+3064,David Josué Jiménez Silva,Center Attacking Midfield,development,2
+3065,Paul Dummett,Left Back,development,1
+3076,Ayoze Pérez Gutiérrez,Left Wing,development,3
+3077,Jan Vertonghen,Left Center Back,development,0
+3081,Jamaal Lascelles,Left Center Back,general_test,-1
+3083,Heung-Min Son,Right Wing,development,1
+3085,Glenn Murray,Center Forward,development,3
+3086,Ben Davies,Left Back,development,1
+3087,Gnégnéri Yaya Touré,Right Defensive Midfield,development,3
+3089,Kevin De Bruyne,Right Wing,development,2
+3090,Nicolás Hernán Otamendi,Right Center Back,general_test,-1
+3091,Moussa Sissoko,Right Wing,general_test,-1
+3092,Dwight Gayle,Center Forward,general_test,-1
+3094,Bamidele Alli,Center Attacking Midfield,development,4
+3098,Victor Wanyama,Right Defensive Midfield,development,4
+3101,Vincent Kompany,Right Center Back,development,4
+3196,Wahbi Khazri,Left Midfield,general_test,-1
+3205,Kyle Walker,Right Back,development,3
+3233,Raheem Sterling,Left Wing,development,2
+3237,Sergio Leonel Agüero del Castillo,Center Forward,development,4
+3244,John Stones,Right Center Back,development,0
+3254,Florian Thauvin,Left Wing,development,1
+3263,Craig Cathcart,Right Center Back,general_test,-1
+3265,José Luis Sanmartín Mato,Center Forward,development,4
+3267,Luis Antonio Valencia Mosquera,Right Back,general_test,-1
+3270,Danny Simpson,Right Back,development,2
+3272,Oriol Romeu Vidal,Left Defensive Midfield,development,2
+3277,Yohan Cabaye,Right Defensive Midfield,development,0
+3278,Benik Afobe,Center Forward,development,0
+3286,Nathan Redmond,Right Midfield,general_test,-1
+3288,Miguel Ángel Britos Cabrera,Left Center Back,development,2
+3289,Romelu Lukaku Menama,Center Forward,general_test,-1
+3290,Federico Fernández,Right Center Back,development,3
+3293,Jesse Lingard,Right Wing,development,4
+3294,Juan Manuel Mata García,Right Wing,development,3
+3296,Marouane Fellaini-Bakkioui,Left Defensive Midfield,development,1
+3297,Andros Townsend,Right Wing,general_test,-1
+3300,Maya Yoshida,Left Center Back,general_test,-1
+3304,Harry Arter,Left Center Midfield,development,4
+3306,Nathan Aké,Left Back,development,2
+3307,Marc Albrighton,Left Midfield,development,3
+3308,Kieran Trippier,Right Back,development,4
+3309,Sebastian Prödl,Right Center Back,development,3
+3310,Tom Carroll,Left Defensive Midfield,development,3
+3311,Daley Blind,Left Center Back,development,0
+3314,Phil Jones,Right Center Back,development,0
+3316,James Tomkins,Right Back,general_test,-1
+3318,Marcus Rashford,Center Forward,development,0
+3321,Patrick van Aanholt,Left Back,development,3
+3325,Marko Arnautović,Left Wing,development,1
+3326,Chung-Yong Lee,Left Wing,development,4
+3328,James Ward-Prowse,Right Center Midfield,general_test,-1
+3329,Cédric Ricardo Alves Soares,Right Back,manual_test,-1
+3337,Jermain Defoe,Center Forward,general_test,-1
+3340,Kyle Naughton,Right Back,development,1
+3341,Steve Cook,Left Center Back,development,4
+3343,Dan Gosling,Right Center Midfield,development,2
+3344,Andrew Surman,Center Defensive Midfield,development,2
+3345,Charlie Daniels,Left Back,development,0
+3346,Joshua King,Center Forward,development,0
+3347,André Ayew Pelé,Right Wing,development,2
+3349,Michail Antonio,Right Back,development,4
+3380,Christian Benteke Liolo,Center Forward,development,1
+3381,Nemanja Matić,Left Defensive Midfield,development,0
+3382,Luke Shaw,Left Back,development,3
+3385,Alexis Alejandro Sánchez Sánchez,Left Wing,development,0
+3389,Eliaquim Mangala,Left Center Back,general_test,-1
+3391,Rolando Aarons,Left Back,general_test,-1
+3394,Laurent Koscielny,Left Center Back,development,2
+3407,Scott Dann,Right Center Back,development,0
+3436,Idrissa Gana Gueye,Left Center Midfield,development,4
+3437,Francis Joseph Coquelin,Left Defensive Midfield,general_test,-1
+3443,Joel Ward,Right Back,general_test,-1
+3448,Martin Kelly,Right Back,development,4
+3449,Wayne Routledge,Left Wing,development,0
+3450,Jordan Ayew,Left Wing,development,1
+3454,Troy Deeney,Left Center Forward,development,4
+3456,Kurt Happy Zouma,Right Center Back,development,1
+3462,Jack Frank Porteous Cork,Right Center Midfield,development,3
+3463,Junior Stanislas,Left Midfield,development,3
+3464,James McArthur,Left Defensive Midfield,development,1
+3467,Erik Pieters,Left Back,development,4
+3469,Bakary Sako,Right Wing,development,1
+3471,Dejan Lovren,Left Center Back,development,1
+3472,Willian Borges da Silva,Right Wing,general_test,-1
+3473,James Philip Milner,Right Center Midfield,general_test,-1
+3475,Per Mertesacker,Right Center Back,development,1
+3476,Muhamed Bešić,Right Center Midfield,development,1
+3478,Francesc Fàbregas i Soler,Right Defensive Midfield,development,4
+3480,Geoff Cameron,Right Center Back,general_test,-1
+3482,James Collins,Right Center Back,development,3
+3483,Mamadou Sakho,Left Center Back,development,3
+3490,James Morrison,Left Center Midfield,general_test,-1
+3491,Dimitri Payet,Left Wing,development,3
+3493,Emre Can,Left Center Midfield,development,0
+3495,Joe Gomez,Left Back,development,1
+3496,Mesut Özil,Center Attacking Midfield,development,4
+3498,Ignacio Monreal Eraso,Left Back,development,0
+3501,Philippe Coutinho Correia,Left Wing,development,1
+3504,Ruben Loftus-Cheek,Center Attacking Midfield,development,0
+3507,Wilfried Zaha,Right Wing,development,4
+3511,Héctor Bellerín Moruno,Right Back,general_test,-1
+3514,James McClean,Left Midfield,development,0
+3515,Alberto Moreno Pérez,Left Back,development,0
+3517,Aaron Ramsey,Left Defensive Midfield,development,4
+3518,Leighton Baines,Left Back,development,2
+3520,Jeffrey Schlupp,Left Back,general_test,-1
+3523,Craig Dawson,Right Back,development,3
+3525,Alex Oxlade-Chamberlain,Right Wing,development,4
+3528,Kieran Gibbs,Left Wing,development,3
+3529,Daniel Andre Sturridge,Center Forward,development,3
+3532,Jordan Brian Henderson,Right Center Midfield,development,3
+3533,Xherdan Shaqiri,Right Wing,development,0
+3535,Roberto Firmino Barbosa de Oliveira,Center Attacking Midfield,development,0
+3538,Wayne Mark Rooney,Center Forward,development,1
+3541,Chris Brunt,Left Back,general_test,-1
+3567,Georginio Wijnaldum,Center Attacking Midfield,development,2
+3568,Mohamed Naser Elsayed Elneny,Right Defensive Midfield,development,2
+3569,Daniel Nii Tackie Mensah Welbeck,Center Forward,development,0
+3576,Martin Olsson,Left Back,general_test,-1
+3583,Ashley Westwood,Right Center Midfield,development,3
+3585,Erik Lamela,Right Wing,development,3
+3586,Samuel Mark Byram,Right Back,development,1
+3589,Yannick Bolasie Yala,Left Wing,development,0
+3590,Rhu-endly Martina,Right Back,development,4
+3594,Danny Rose,Left Back,development,1
+3595,Manuel Lanzini,Left Center Midfield,development,3
+3596,Gareth McAuley,Right Center Back,development,1
+3598,Wilfried Guemiand Bony,Center Forward,general_test,-1
+3600,Morgan Schneiderlin,Right Defensive Midfield,general_test,-1
+3602,Faustino Marcos Alberto Rojo,Left Back,general_test,-1
+3603,Mame Biram Diouf,Center Forward,general_test,-1
+3604,Olivier Giroud,Center Forward,development,4
+3605,Sung-Yeung Ki,Left Center Midfield,general_test,-1
+3606,Ander Herrera Agüera,Center Attacking Midfield,general_test,-1
+3607,James McCarthy,Right Defensive Midfield,development,4
+3608,Simon Francis,Right Center Back,development,2
+3611,Kevin Wimmer,Left Center Back,general_test,-1
+3612,Ashley Young,Right Back,development,4
+3616,Callum Wilson,Center Forward,development,2
+3621,Eden Hazard,Left Wing,development,0
+3626,Ben Watson,Left Defensive Midfield,manual_test,-1
+3629,Sadio Mané,Center Attacking Midfield,general_test,-1
+3633,Gareth Barry,Left Defensive Midfield,development,4
+3635,Jordon Ibe,Right Wing,general_test,-1
+3636,Charlie Adam,Right Defensive Midfield,development,2
+3643,Phil Bardsley,Right Back,general_test,-1
+3644,Ashley Williams,Left Center Back,development,2
+3645,Gary Cahill,Right Center Back,general_test,-1
+3646,Marc Pugh,Left Midfield,development,0
+3647,Alex Iwobi,Left Wing,development,4
+3650,Daryl Janmaat,Right Back,development,2
+3651,Matt Targett,Left Back,development,2
+3658,DeAndre Yedlin,Right Back,development,1
+3662,Danny Drinkwater,Left Center Midfield,development,1
+3665,Andrew Philip King,Right Defensive Midfield,development,3
+3666,Robert Kenedy Nunes do Nascimento,Left Back,development,4
+3668,Theo Walcott,Left Wing,general_test,-1
+3669,Virgil van Dijk,Left Center Back,development,4
+3670,Jonathan Walters,Center Forward,development,4
+3671,José Leonardo Ulloa,Right Center Forward,development,2
+3683,Tom Cleverley,Left Wing,development,2
+3684,Cheikhou Kouyaté,Right Center Midfield,development,0
+3693,Damien Delaney,Left Center Back,development,4
+3708,Kelechi Promise Iheanacho,Right Center Forward,development,1
+3721,Etienne Capoue,Right Center Midfield,development,4
+3722,Steven Taylor,Right Center Back,development,1
+3725,José Holebas,Left Back,general_test,-1
+3726,Gerard Deulofeu Lázaro,Right Wing,development,3
+3810,Shinji Okazaki,Right Center Forward,development,3
+3812,Christian Fuchs,Left Back,development,1
+3813,Wes Morgan,Right Center Back,development,0
+3814,Riyad Mahrez,Right Midfield,general_test,-1
+3828,Steven Davis,Center Attacking Midfield,development,3
+3831,Dušan Tadić,Left Wing,development,2
+3842,Shane Long,Center Forward,development,1
+3843,Angelo Obinze Ogbonna,Left Center Back,development,2
+3874,Mark Noble,Left Center Midfield,development,3
+3897,Pedro Mba Obiang Avomo,Center Defensive Midfield,general_test,-1
+3944,Gylfi Þór Sigurðsson,Center Attacking Midfield,manual_test,-1
+3953,Aaron Lennon,Right Wing,development,2
+3957,César Azpilicueta Tanco,Left Back,general_test,-1
+3958,Pedro Eliezer Rodríguez Ledesma,Left Wing,development,4
+3960,José Miguel da Rocha Fonte,Right Center Back,development,4
+3961,N''Golo Kanté,Left Defensive Midfield,general_test,-1
+3962,Diafra Sakho,Center Forward,general_test,-1
+3963,Victor Moses,Right Wing,development,2
+3967,Claudio Ariel Yacob,Left Defensive Midfield,development,0
+3973,Àngel Rangel Zaragoza,Right Back,development,1
+3991,Allan Romeo Nyom,Right Back,development,0
+4022,Darren Fletcher,Right Center Midfield,development,0
+4035,Ryan Shawcross,Right Center Back,development,0
+4040,Peter Crouch,Center Forward,development,0
+4041,José Salomón Rondón Giménez,Center Forward,development,3
+4045,Leroy Fer,Left Defensive Midfield,development,3
+4090,Adam David Lallana,Center Attacking Midfield,development,4
+4269,Aleksandar Mitrović,Center Forward,development,2
+4271,Andy Carroll,Center Forward,development,0
+4275,Ross Barkley,Center Attacking Midfield,general_test,-1
+4280,Winston Reid,Right Center Back,development,2
+4317,Kevin Mirallas,Left Wing,development,3
+4346,Gilbert Gianelli Imbula Wanga,Left Defensive Midfield,development,2
+4347,Jordan Amavi,Left Back,general_test,-1
+4416,Max-Alain Gradel,Left Midfield,development,4
+4417,Ola Toivonen,Center Attacking Midfield,development,2
+4429,Yann Gérard M''Vila,Right Center Midfield,development,0
+4587,Matteo Darmian,Right Back,development,2
+4589,Séamus Coleman,Right Back,development,2
+4590,Nathaniel Edwin Clyne,Right Back,development,3
+4597,Fabian Delph,Left Defensive Midfield,development,3
+4629,José Ramiro Funes Mori,Left Center Back,development,3
+4630,Saido Berahino,Left Center Forward,development,3
+4631,Leon Britton,Center Defensive Midfield,development,0
+4700,Matthew Pennington,Left Center Back,development,1
+4724,Glen Johnson,Right Back,development,1
+4726,Kyle Bartley,Right Center Back,development,1
+4738,Lee Tomlin,Center Attacking Midfield,development,1
+4746,Younes Kaboul,Left Center Back,development,0
+4747,Divock Okoth Origi,Center Forward,development,4
+4751,Michael Carrick,Center Defensive Midfield,general_test,-1
+4807,Cameron Jerome,Center Forward,general_test,-1
+4808,Andre Wisdom,Right Back,development,2
+4817,Joe Ledley,Left Center Midfield,development,2
+4828,Adlène Guédioura,Right Midfield,development,4
+4831,Nacer Chadli,Left Wing,development,2
+4840,Massadio Haïdara,Left Back,development,1
+4884,Pape N''Diaye Souaré,Left Back,development,2
+4891,Ibrahim Afellay,Center Attacking Midfield,development,3
+4913,Bojan Krkíc Pérez,Center Attacking Midfield,general_test,-1
+5198,Diego da Silva Costa,Center Forward,general_test,-1
+5264,Guillermo Varela Olivera,Right Back,development,0
+5458,Odion Jude Ighalo,Left Center Forward,general_test,-1
+5475,John Michael Nchekwube Obinna,Right Defensive Midfield,development,0
+5489,Mile Jedinak,Left Defensive Midfield,development,2
+5540,Valon Behrami,Left Center Midfield,development,3
+5581,Joel Nathaniel Campbell Samuels,Right Wing,development,1
+5594,Branislav Ivanović,Right Back,development,3
+5596,Aleksandar Kolarov,Left Back,development,4
+5617,Sebastian Larsson,Right Center Midfield,development,1
+5685,Carlos Alberto Sánchez Moreno,Center Defensive Midfield,development,4
+5836,Bryan Oviedo,Left Back,development,0
+6300,Sebastián Coates Nión,Right Center Back,development,4
+6409,Adam Smith,Right Back,development,1
+6560,Marc Muniesa Martínez,Left Center Back,development,1
+6623,Loïc Rémy,Center Forward,development,1
+6631,Mathieu Flamini,Right Defensive Midfield,development,1
+6652,Jordi Amat Maas,Right Center Back,development,2
+6746,Gabriel Armando de Abreu,Right Center Back,development,2
+6800,Carles Gil de Pareja Vicent,Right Wing,development,0
+6821,Jesús Navas González,Right Wing,development,0
+6870,José Manuel Jurado Marín,Left Midfield,development,2
+6950,Alberto Paloschi,Center Forward,development,2
+7063,Jefferson Antonio Montero Vite,Left Wing,development,2
+7110,Bacary Sagna,Right Back,general_test,-1
+7153,Jordan Veretout,Right Center Midfield,development,2
+7171,Fabio Borini,Left Wing,general_test,-1
+7745,Steven Berghuis,Right Midfield,development,0
+7780,Lucas Pezzini Leiva,Center Defensive Midfield,development,1
+7884,Marcin Ryszard Wasilewski,Right Center Back,general_test,-1
+8061,Siem Stefan de Jong,Center Attacking Midfield,development,0
+8251,Marco van Ginkel,Right Defensive Midfield,development,3
+9452,Gary O''Neil,Right Defensive Midfield,general_test,-1
+9461,Timm Klose,Left Center Back,development,3
+9463,Alexander Banor Tettey,Right Defensive Midfield,general_test,-1
+9485,Craig Gardner,Left Midfield,development,1
+9528,Steven Naismith,Center Attacking Midfield,development,1
+9533,Leandro Bacuna,Right Back,development,4
+9536,Modou Barrow,Right Wing,manual_test,-1
+9551,Callum McManaman,Right Midfield,development,2
+9554,Steven Fletcher,Center Forward,development,1
+9578,Jonathan Howson,Left Center Midfield,development,0
+9593,Lewis Grabban,Center Forward,development,2
+9625,Glenn Whelan,Right Defensive Midfield,development,0
+9626,Tommy Elphick,Right Center Back,general_test,-1
+9627,Neil Taylor,Left Back,development,4
+9628,James Grant Chester,Left Back,development,1
+9629,Stephen Kingsley,Left Back,development,2
+9638,Jack Grealish,Center Attacking Midfield,development,1
+9641,Fraizer Campbell,Center Forward,development,3
+9642,Alan Hutton,Right Back,development,3
+9648,Paddy McNair,Right Center Back,development,3
+9649,Jack Colback,Left Defensive Midfield,development,4
+9930,Ryan Bennett,Right Center Back,development,3
+10007,Jon Flanagan,Right Back,development,2
+10499,Ivo Daniel Ferreira Mendonca Pinto,Right Back,general_test,-1
+10503,Billy Jones,Right Back,development,0
+10779,Cameron Borthwick-Jackson,Left Back,development,0
+10783,Lee Cattermole,Left Center Midfield,general_test,-1
+10931,Joe Allen,Left Center Midfield,development,1
+10955,Harry Kane,Center Forward,development,1
+10956,Eric Dier,Right Defensive Midfield,development,1
+10958,Chris Smalling,Right Center Back,development,2
+10960,Jamie Vardy,Left Center Forward,development,0
+10966,Wes Hoolahan,Center Attacking Midfield,development,1
+10967,Robert Brady,Left Back,development,0
+11012,Jonathan Grant Evans,Left Center Back,general_test,-1
+11062,Graziano Pellè,Center Forward,development,2
+11117,Scott Sinclair,Left Wing,general_test,-1
+11124,Steven Whittaker,Right Back,development,2
+11386,Santiago Cazorla González,Left Defensive Midfield,development,2
+12325,Abdul Rahman Baba,Left Back,development,3
+13200,Oluwaseyi Babajide Ojo,Right Midfield,development,0
+13248,Eunan O''Kane,Right Center Midfield,development,4
+13286,Lamine Koné,Right Center Back,development,4
+13448,Bradley Shaun Smith,Left Back,development,3
+13846,Jan Kirchhoff,Center Defensive Midfield,development,3
+15892,Jordon Mutch,Center Attacking Midfield,development,3
+15996,Éderzito António Macedo Lopes,Center Forward,development,4
+16003,Fernando Francisco Reges,Right Defensive Midfield,development,1
+16072,Vurnon Anita,Right Center Midfield,development,2
+16181,Jordy Clasie,Left Defensive Midfield,development,0
+16295,Dame N''Doye,Right Midfield,development,1
+16334,Graham Dorrans,Right Center Midfield,development,1
+16457,Jeremain Lens,Right Wing,general_test,-1
+16890,John O''Shea,Right Center Back,development,4
+16932,Youssouf Chafiq Mulumbu Ngangu,Left Defensive Midfield,general_test,-1
+18414,Bastian Schweinsteiger,Left Defensive Midfield,development,1
+18751,Jack Rodwell,Left Center Midfield,development,0
+18872,Martin Škrtel,Right Center Back,general_test,-1
+19288,Martín Gastón Demichelis,Left Center Back,manual_test,-1
+19362,Rudy Gestede,Center Forward,general_test,-1
+19688,Jason Puncheon,Center Attacking Midfield,development,3
+20005,Toby Alderweireld,Right Center Back,development,3
+20039,Anthony Martial,Left Wing,development,1
+20045,Ryan Bertrand,Left Back,manual_test,-1
+20046,Phil Jagielka,Left Center Back,general_test,-1
+20285,Joleon Lescott,Left Center Back,general_test,-1
+20287,John Terry,Left Center Back,development,1
+20302,Gaël Clichy,Left Back,development,0
+20521,Bafétimbi Gomis,Center Forward,development,2
+20527,Jonas Olsson,Left Center Back,development,4
+20543,Nikica Jelavić,Center Forward,development,1
+20641,Connor Wickham,Center Forward,development,3
+21212,Russell Martin,Right Center Back,development,0
+21254,Carl Jenkinson,Right Back,development,0
+22281,Duncan Watmore,Right Midfield,development,1
+22594,Matt Jarvis,Left Midfield,development,4
+22702,Jonathan Leko,Right Wing,development,1
+23488,Mario Suárez Mata,Right Defensive Midfield,general_test,-1
+23663,Dieumerci Mbokani Bezua,Center Forward,development,3
+24380,Tetchi Jores Charlemagne Ulrich Okore,Right Center Back,development,1
+26207,Fabricio Coloccini,Left Center Back,development,2
+26696,Arouna Koné,Left Wing,general_test,-1
+26699,Emmanuel Adebayor,Center Forward,general_test,-1
+27053,Alexandre Dimitri Song-Billong,Center Defensive Midfield,development,4
+27146,Aly Cissokho,Left Back,development,3
+27853,Mauro Matías Zárate,Left Midfield,general_test,-1
+28100,Ramires Santos do Nascimento,Right Defensive Midfield,development,2
+28247,Libor Kozák,Center Forward,development,0
+28559,Enner Remberto Valencia Lastra,Center Forward,development,4
+28782,Ritchie De Laet,Right Back,development,3
+30289,Papiss Demba Cissé,Center Forward,development,1
+30702,Brendan Joel Zibusiso Galloway,Left Back,development,4
+31296,Sébastien Aymar Bassong Nguena,Left Center Back,development,0
+36983,Juan Carlos Paredes Reasco,Right Back,general_test,-1
+38412,Kolo Habib Touré,Right Center Back,development,2
+40118,Ikechi Anya,Left Back,development,4
+40121,Philipp Wollscheid,Left Center Back,development,3
+40122,Oscar dos Santos Emboaba Júnior,Center Attacking Midfield,development,2
+40123,Robert Huth,Left Center Back,development,4
+40124,Rickie Lambert,Right Center Forward,general_test,-1
+40127,Ryan Mason,Left Defensive Midfield,development,4
+40130,Victor Chinedu Anichebe,Center Forward,development,3
+40218,Sylvain Distin,Left Center Back,development,3
+40366,Wes Brown,Left Center Back,development,0
+42699,Gabriel Imuetinyan Agbonlahor,Center Forward,development,4
+42700,Micah Richards,Right Center Back,development,4
+42701,Kieran Richardson,Left Back,development,2
+42900,Cheik Ismaël Tioté,Right Center Midfield,general_test,-1
+42902,Adam Johnson,Right Wing,development,0
+42946,Guangtai Jiang,Right Back,development,0
+43081,Almen Abdi,Right Midfield,development,2
+43627,Jordi Gómez García-Penche,Left Center Midfield,development,2
+43695,Brede Hangeland,Left Center Back,development,1
+75899,Kevin Toner,Left Center Back,development,3
+128704,Emmanuel Emenike,Center Forward,development,2

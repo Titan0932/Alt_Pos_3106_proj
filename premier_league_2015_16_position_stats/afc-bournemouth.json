@@ -1,0 +1,2811 @@
+{
+  "team": "AFC Bournemouth",
+  "competition": "Premier League",
+  "season": "2015/2016",
+  "match_count": 38,
+  "player_count": 34,
+  "minimum_position_minutes": {
+    "Center Attacking Midfield": 58.35,
+    "Center Back": 65.52,
+    "Center Defensive Midfield": 61.2,
+    "Center Forward": 119.1,
+    "Center Midfield": 25.27,
+    "Goalkeeper": 1230.52,
+    "Left Attacking Midfield": 31.97,
+    "Left Back": 143.03,
+    "Left Center Back": 187.63,
+    "Left Center Forward": 48.66,
+    "Left Center Midfield": 92.92,
+    "Left Defensive Midfield": 123.72,
+    "Left Midfield": 54.68,
+    "Left Wing": 68.09,
+    "Left Wing Back": 46.67,
+    "Right Attacking Midfield": 36.85,
+    "Right Back": 119.35,
+    "Right Center Back": 188.06,
+    "Right Center Forward": 58.75,
+    "Right Center Midfield": 82.43,
+    "Right Defensive Midfield": 93.9,
+    "Right Midfield": 50.32,
+    "Right Wing": 54.3,
+    "Right Wing Back": 30.32
+  },
+  "minimum_position_minutes_basis": "median season minutes per team-player-position across the full league",
+  "per_90_basis": "lineup minutes spent at each position",
+  "players": [
+    {
+      "player_id": 24888,
+      "player_name": "Adam Federici",
+      "positions": []
+    },
+    {
+      "player_id": 6409,
+      "player_name": "Adam Smith",
+      "positions": [
+        {
+          "position": "Left Midfield",
+          "minutes_played": 76.95,
+          "minutes_played_seconds": 4617,
+          "total": {
+            "event_count": 144,
+            "event_types": {
+              "Ball Receipt*": 40,
+              "Ball Recovery": 5,
+              "Block": 2,
+              "Carry": 28,
+              "Dispossessed": 3,
+              "Dribble": 3,
+              "Dribbled Past": 1,
+              "Duel": 5,
+              "Foul Won": 3,
+              "Miscontrol": 6,
+              "Pass": 26,
+              "Pressure": 22
+            }
+          },
+          "per_90": {
+            "event_count": 168.42,
+            "event_types": {
+              "Ball Receipt*": 46.78,
+              "Ball Recovery": 5.85,
+              "Block": 2.34,
+              "Carry": 32.75,
+              "Dispossessed": 3.51,
+              "Dribble": 3.51,
+              "Dribbled Past": 1.17,
+              "Duel": 5.85,
+              "Foul Won": 3.51,
+              "Miscontrol": 7.02,
+              "Pass": 30.41,
+              "Pressure": 25.73
+            }
+          }
+        },
+        {
+          "position": "Right Back",
+          "minutes_played": 1913.9,
+          "minutes_played_seconds": 114834,
+          "total": {
+            "event_count": 3810,
+            "event_types": {
+              "50/50": 1,
+              "Bad Behaviour": 1,
+              "Ball Receipt*": 865,
+              "Ball Recovery": 93,
+              "Block": 45,
+              "Carry": 828,
+              "Clearance": 47,
+              "Dispossessed": 30,
+              "Dribble": 50,
+              "Dribbled Past": 30,
+              "Duel": 94,
+              "Foul Committed": 35,
+              "Foul Won": 46,
+              "Injury Stoppage": 2,
+              "Interception": 27,
+              "Miscontrol": 27,
+              "Pass": 1125,
+              "Pressure": 450,
+              "Shot": 13,
+              "Substitution": 1
+            }
+          },
+          "per_90": {
+            "event_count": 179.16,
+            "event_types": {
+              "50/50": 0.05,
+              "Bad Behaviour": 0.05,
+              "Ball Receipt*": 40.68,
+              "Ball Recovery": 4.37,
+              "Block": 2.12,
+              "Carry": 38.94,
+              "Clearance": 2.21,
+              "Dispossessed": 1.41,
+              "Dribble": 2.35,
+              "Dribbled Past": 1.41,
+              "Duel": 4.42,
+              "Foul Committed": 1.65,
+              "Foul Won": 2.16,
+              "Injury Stoppage": 0.09,
+              "Interception": 1.27,
+              "Miscontrol": 1.27,
+              "Pass": 52.9,
+              "Pressure": 21.16,
+              "Shot": 0.61,
+              "Substitution": 0.05
+            }
+          }
+        },
+        {
+          "position": "Right Midfield",
+          "minutes_played": 101.18,
+          "minutes_played_seconds": 6071,
+          "total": {
+            "event_count": 165,
+            "event_types": {
+              "Ball Receipt*": 40,
+              "Ball Recovery": 3,
+              "Block": 3,
+              "Carry": 30,
+              "Dispossessed": 1,
+              "Dribbled Past": 1,
+              "Duel": 7,
+              "Foul Committed": 1,
+              "Foul Won": 3,
+              "Miscontrol": 3,
+              "Pass": 28,
+              "Pressure": 42,
+              "Shot": 2,
+              "Substitution": 1
+            }
+          },
+          "per_90": {
+            "event_count": 146.76,
+            "event_types": {
+              "Ball Receipt*": 35.58,
+              "Ball Recovery": 2.67,
+              "Block": 2.67,
+              "Carry": 26.68,
+              "Dispossessed": 0.89,
+              "Dribbled Past": 0.89,
+              "Duel": 6.23,
+              "Foul Committed": 0.89,
+              "Foul Won": 2.67,
+              "Miscontrol": 2.67,
+              "Pass": 24.91,
+              "Pressure": 37.36,
+              "Shot": 1.78,
+              "Substitution": 0.89
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 3344,
+      "player_name": "Andrew Surman",
+      "positions": [
+        {
+          "position": "Center Defensive Midfield",
+          "minutes_played": 1307.05,
+          "minutes_played_seconds": 78423,
+          "total": {
+            "event_count": 2456,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 619,
+              "Ball Recovery": 75,
+              "Block": 18,
+              "Carry": 530,
+              "Clearance": 43,
+              "Dispossessed": 3,
+              "Dribble": 5,
+              "Dribbled Past": 16,
+              "Duel": 46,
+              "Foul Committed": 7,
+              "Foul Won": 8,
+              "Injury Stoppage": 2,
+              "Interception": 27,
+              "Miscontrol": 7,
+              "Pass": 827,
+              "Player Off": 1,
+              "Player On": 1,
+              "Pressure": 214,
+              "Shield": 1,
+              "Shot": 5
+            }
+          },
+          "per_90": {
+            "event_count": 169.11,
+            "event_types": {
+              "50/50": 0.07,
+              "Ball Receipt*": 42.62,
+              "Ball Recovery": 5.16,
+              "Block": 1.24,
+              "Carry": 36.49,
+              "Clearance": 2.96,
+              "Dispossessed": 0.21,
+              "Dribble": 0.34,
+              "Dribbled Past": 1.1,
+              "Duel": 3.17,
+              "Foul Committed": 0.48,
+              "Foul Won": 0.55,
+              "Injury Stoppage": 0.14,
+              "Interception": 1.86,
+              "Miscontrol": 0.48,
+              "Pass": 56.95,
+              "Player Off": 0.07,
+              "Player On": 0.07,
+              "Pressure": 14.74,
+              "Shield": 0.07,
+              "Shot": 0.34
+            }
+          }
+        },
+        {
+          "position": "Left Center Midfield",
+          "minutes_played": 670.53,
+          "minutes_played_seconds": 40232,
+          "total": {
+            "event_count": 1461,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 381,
+              "Ball Recovery": 56,
+              "Block": 12,
+              "Carry": 345,
+              "Clearance": 2,
+              "Dispossessed": 4,
+              "Dribble": 10,
+              "Dribbled Past": 12,
+              "Duel": 27,
+              "Foul Committed": 4,
+              "Foul Won": 4,
+              "Injury Stoppage": 1,
+              "Interception": 5,
+              "Miscontrol": 7,
+              "Pass": 486,
+              "Pressure": 100,
+              "Shot": 4
+            }
+          },
+          "per_90": {
+            "event_count": 196.1,
+            "event_types": {
+              "50/50": 0.13,
+              "Ball Receipt*": 51.14,
+              "Ball Recovery": 7.52,
+              "Block": 1.61,
+              "Carry": 46.31,
+              "Clearance": 0.27,
+              "Dispossessed": 0.54,
+              "Dribble": 1.34,
+              "Dribbled Past": 1.61,
+              "Duel": 3.62,
+              "Foul Committed": 0.54,
+              "Foul Won": 0.54,
+              "Injury Stoppage": 0.13,
+              "Interception": 0.67,
+              "Miscontrol": 0.94,
+              "Pass": 65.23,
+              "Pressure": 13.42,
+              "Shot": 0.54
+            }
+          }
+        },
+        {
+          "position": "Left Defensive Midfield",
+          "minutes_played": 422.02,
+          "minutes_played_seconds": 25321,
+          "total": {
+            "event_count": 767,
+            "event_types": {
+              "Ball Receipt*": 190,
+              "Ball Recovery": 26,
+              "Block": 12,
+              "Carry": 162,
+              "Clearance": 11,
+              "Dispossessed": 4,
+              "Dribble": 4,
+              "Dribbled Past": 5,
+              "Duel": 13,
+              "Foul Committed": 7,
+              "Foul Won": 2,
+              "Interception": 11,
+              "Miscontrol": 4,
+              "Pass": 233,
+              "Pressure": 82,
+              "Shot": 1
+            }
+          },
+          "per_90": {
+            "event_count": 163.57,
+            "event_types": {
+              "Ball Receipt*": 40.52,
+              "Ball Recovery": 5.54,
+              "Block": 2.56,
+              "Carry": 34.55,
+              "Clearance": 2.35,
+              "Dispossessed": 0.85,
+              "Dribble": 0.85,
+              "Dribbled Past": 1.07,
+              "Duel": 2.77,
+              "Foul Committed": 1.49,
+              "Foul Won": 0.43,
+              "Interception": 2.35,
+              "Miscontrol": 0.85,
+              "Pass": 49.69,
+              "Pressure": 17.49,
+              "Shot": 0.21
+            }
+          }
+        },
+        {
+          "position": "Right Center Midfield",
+          "minutes_played": 428.52,
+          "minutes_played_seconds": 25711,
+          "total": {
+            "event_count": 739,
+            "event_types": {
+              "Ball Receipt*": 206,
+              "Ball Recovery": 17,
+              "Block": 7,
+              "Carry": 153,
+              "Clearance": 5,
+              "Dispossessed": 5,
+              "Dribble": 2,
+              "Dribbled Past": 6,
+              "Duel": 20,
+              "Foul Committed": 5,
+              "Foul Won": 3,
+              "Interception": 6,
+              "Miscontrol": 4,
+              "Pass": 247,
+              "Pressure": 51,
+              "Shot": 2
+            }
+          },
+          "per_90": {
+            "event_count": 155.21,
+            "event_types": {
+              "Ball Receipt*": 43.27,
+              "Ball Recovery": 3.57,
+              "Block": 1.47,
+              "Carry": 32.13,
+              "Clearance": 1.05,
+              "Dispossessed": 1.05,
+              "Dribble": 0.42,
+              "Dribbled Past": 1.26,
+              "Duel": 4.2,
+              "Foul Committed": 1.05,
+              "Foul Won": 0.63,
+              "Interception": 1.26,
+              "Miscontrol": 0.84,
+              "Pass": 51.88,
+              "Pressure": 10.71,
+              "Shot": 0.42
+            }
+          }
+        },
+        {
+          "position": "Right Defensive Midfield",
+          "minutes_played": 762.82,
+          "minutes_played_seconds": 45769,
+          "total": {
+            "event_count": 1533,
+            "event_types": {
+              "Ball Receipt*": 426,
+              "Ball Recovery": 44,
+              "Block": 16,
+              "Carry": 354,
+              "Clearance": 21,
+              "Dispossessed": 8,
+              "Dribble": 5,
+              "Dribbled Past": 8,
+              "Duel": 15,
+              "Foul Committed": 9,
+              "Foul Won": 5,
+              "Interception": 7,
+              "Miscontrol": 3,
+              "Pass": 516,
+              "Pressure": 92,
+              "Shot": 4
+            }
+          },
+          "per_90": {
+            "event_count": 180.87,
+            "event_types": {
+              "Ball Receipt*": 50.26,
+              "Ball Recovery": 5.19,
+              "Block": 1.89,
+              "Carry": 41.77,
+              "Clearance": 2.48,
+              "Dispossessed": 0.94,
+              "Dribble": 0.59,
+              "Dribbled Past": 0.94,
+              "Duel": 1.77,
+              "Foul Committed": 1.06,
+              "Foul Won": 0.59,
+              "Interception": 0.83,
+              "Miscontrol": 0.35,
+              "Pass": 60.88,
+              "Pressure": 10.85,
+              "Shot": 0.47
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 20074,
+      "player_name": "Artur Boruc",
+      "positions": [
+        {
+          "position": "Goalkeeper",
+          "minutes_played": 3022.07,
+          "minutes_played_seconds": 181324,
+          "total": {
+            "event_count": 2191,
+            "event_types": {
+              "Bad Behaviour": 2,
+              "Ball Receipt*": 302,
+              "Ball Recovery": 158,
+              "Carry": 340,
+              "Clearance": 2,
+              "Dribble": 1,
+              "Dribbled Past": 1,
+              "Error": 4,
+              "Foul Committed": 1,
+              "Foul Won": 2,
+              "Goal Keeper": 456,
+              "Injury Stoppage": 4,
+              "Interception": 1,
+              "Pass": 913,
+              "Pressure": 4
+            }
+          },
+          "per_90": {
+            "event_count": 65.25,
+            "event_types": {
+              "Bad Behaviour": 0.06,
+              "Ball Receipt*": 8.99,
+              "Ball Recovery": 4.71,
+              "Carry": 10.13,
+              "Clearance": 0.06,
+              "Dribble": 0.03,
+              "Dribbled Past": 0.03,
+              "Error": 0.12,
+              "Foul Committed": 0.03,
+              "Foul Won": 0.06,
+              "Goal Keeper": 13.58,
+              "Injury Stoppage": 0.12,
+              "Interception": 0.03,
+              "Pass": 27.19,
+              "Pressure": 0.12
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 4822,
+      "player_name": "Baily Cargill",
+      "positions": []
+    },
+    {
+      "player_id": 3278,
+      "player_name": "Benik Afobe",
+      "positions": [
+        {
+          "position": "Center Attacking Midfield",
+          "minutes_played": 104.48,
+          "minutes_played_seconds": 6269,
+          "total": {
+            "event_count": 148,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 54,
+              "Ball Recovery": 2,
+              "Carry": 26,
+              "Dispossessed": 1,
+              "Dribble": 1,
+              "Dribbled Past": 1,
+              "Duel": 4,
+              "Foul Committed": 3,
+              "Miscontrol": 2,
+              "Pass": 30,
+              "Pressure": 23
+            }
+          },
+          "per_90": {
+            "event_count": 127.48,
+            "event_types": {
+              "50/50": 0.86,
+              "Ball Receipt*": 46.51,
+              "Ball Recovery": 1.72,
+              "Carry": 22.4,
+              "Dispossessed": 0.86,
+              "Dribble": 0.86,
+              "Dribbled Past": 0.86,
+              "Duel": 3.45,
+              "Foul Committed": 2.58,
+              "Miscontrol": 1.72,
+              "Pass": 25.84,
+              "Pressure": 19.81
+            }
+          }
+        },
+        {
+          "position": "Center Forward",
+          "minutes_played": 436.27,
+          "minutes_played_seconds": 26176,
+          "total": {
+            "event_count": 678,
+            "event_types": {
+              "Ball Receipt*": 275,
+              "Ball Recovery": 12,
+              "Block": 5,
+              "Carry": 111,
+              "Clearance": 5,
+              "Dispossessed": 7,
+              "Dribble": 9,
+              "Duel": 28,
+              "Foul Committed": 6,
+              "Foul Won": 7,
+              "Injury Stoppage": 2,
+              "Miscontrol": 18,
+              "Pass": 104,
+              "Player Off": 1,
+              "Player On": 1,
+              "Pressure": 73,
+              "Shot": 9,
+              "Substitution": 5
+            }
+          },
+          "per_90": {
+            "event_count": 139.87,
+            "event_types": {
+              "Ball Receipt*": 56.73,
+              "Ball Recovery": 2.48,
+              "Block": 1.03,
+              "Carry": 22.9,
+              "Clearance": 1.03,
+              "Dispossessed": 1.44,
+              "Dribble": 1.86,
+              "Duel": 5.78,
+              "Foul Committed": 1.24,
+              "Foul Won": 1.44,
+              "Injury Stoppage": 0.41,
+              "Miscontrol": 3.71,
+              "Pass": 21.45,
+              "Player Off": 0.21,
+              "Player On": 0.21,
+              "Pressure": 15.06,
+              "Shot": 1.86,
+              "Substitution": 1.03
+            }
+          }
+        },
+        {
+          "position": "Left Center Forward",
+          "minutes_played": 265.37,
+          "minutes_played_seconds": 15922,
+          "total": {
+            "event_count": 381,
+            "event_types": {
+              "Ball Receipt*": 136,
+              "Ball Recovery": 7,
+              "Block": 5,
+              "Carry": 55,
+              "Clearance": 2,
+              "Dispossessed": 7,
+              "Dribble": 5,
+              "Dribbled Past": 2,
+              "Duel": 14,
+              "Foul Committed": 5,
+              "Foul Won": 4,
+              "Interception": 3,
+              "Miscontrol": 12,
+              "Pass": 52,
+              "Pressure": 67,
+              "Shot": 2,
+              "Substitution": 3
+            }
+          },
+          "per_90": {
+            "event_count": 129.22,
+            "event_types": {
+              "Ball Receipt*": 46.12,
+              "Ball Recovery": 2.37,
+              "Block": 1.7,
+              "Carry": 18.65,
+              "Clearance": 0.68,
+              "Dispossessed": 2.37,
+              "Dribble": 1.7,
+              "Dribbled Past": 0.68,
+              "Duel": 4.75,
+              "Foul Committed": 1.7,
+              "Foul Won": 1.36,
+              "Interception": 1.02,
+              "Miscontrol": 4.07,
+              "Pass": 17.64,
+              "Pressure": 22.72,
+              "Shot": 0.68,
+              "Substitution": 1.02
+            }
+          }
+        },
+        {
+          "position": "Right Center Forward",
+          "minutes_played": 151.75,
+          "minutes_played_seconds": 9105,
+          "total": {
+            "event_count": 221,
+            "event_types": {
+              "Ball Receipt*": 73,
+              "Ball Recovery": 5,
+              "Block": 2,
+              "Carry": 39,
+              "Clearance": 2,
+              "Dispossessed": 3,
+              "Dribble": 5,
+              "Duel": 10,
+              "Foul Committed": 2,
+              "Miscontrol": 3,
+              "Pass": 38,
+              "Pressure": 34,
+              "Shot": 3,
+              "Substitution": 2
+            }
+          },
+          "per_90": {
+            "event_count": 131.07,
+            "event_types": {
+              "Ball Receipt*": 43.29,
+              "Ball Recovery": 2.97,
+              "Block": 1.19,
+              "Carry": 23.13,
+              "Clearance": 1.19,
+              "Dispossessed": 1.78,
+              "Dribble": 2.97,
+              "Duel": 5.93,
+              "Foul Committed": 1.19,
+              "Miscontrol": 1.78,
+              "Pass": 22.54,
+              "Pressure": 20.16,
+              "Shot": 1.78,
+              "Substitution": 1.19
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 3616,
+      "player_name": "Callum Wilson",
+      "positions": [
+        {
+          "position": "Center Forward",
+          "minutes_played": 317.48,
+          "minutes_played_seconds": 19049,
+          "total": {
+            "event_count": 459,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 153,
+              "Ball Recovery": 12,
+              "Block": 8,
+              "Carry": 86,
+              "Dispossessed": 14,
+              "Dribble": 10,
+              "Dribbled Past": 1,
+              "Duel": 15,
+              "Foul Committed": 4,
+              "Foul Won": 11,
+              "Injury Stoppage": 3,
+              "Interception": 1,
+              "Miscontrol": 8,
+              "Offside": 1,
+              "Pass": 61,
+              "Player Off": 1,
+              "Player On": 1,
+              "Pressure": 61,
+              "Shot": 5,
+              "Substitution": 2
+            }
+          },
+          "per_90": {
+            "event_count": 130.12,
+            "event_types": {
+              "50/50": 0.28,
+              "Ball Receipt*": 43.37,
+              "Ball Recovery": 3.4,
+              "Block": 2.27,
+              "Carry": 24.38,
+              "Dispossessed": 3.97,
+              "Dribble": 2.83,
+              "Dribbled Past": 0.28,
+              "Duel": 4.25,
+              "Foul Committed": 1.13,
+              "Foul Won": 3.12,
+              "Injury Stoppage": 0.85,
+              "Interception": 0.28,
+              "Miscontrol": 2.27,
+              "Offside": 0.28,
+              "Pass": 17.29,
+              "Player Off": 0.28,
+              "Player On": 0.28,
+              "Pressure": 17.29,
+              "Shot": 1.42,
+              "Substitution": 0.57
+            }
+          }
+        },
+        {
+          "position": "Left Center Forward",
+          "minutes_played": 192.67,
+          "minutes_played_seconds": 11560,
+          "total": {
+            "event_count": 280,
+            "event_types": {
+              "Ball Receipt*": 105,
+              "Ball Recovery": 8,
+              "Block": 3,
+              "Carry": 47,
+              "Dispossessed": 6,
+              "Dribble": 7,
+              "Duel": 10,
+              "Foul Committed": 3,
+              "Foul Won": 2,
+              "Miscontrol": 9,
+              "Pass": 38,
+              "Pressure": 36,
+              "Shot": 5,
+              "Substitution": 1
+            }
+          },
+          "per_90": {
+            "event_count": 130.8,
+            "event_types": {
+              "Ball Receipt*": 49.05,
+              "Ball Recovery": 3.74,
+              "Block": 1.4,
+              "Carry": 21.96,
+              "Dispossessed": 2.8,
+              "Dribble": 3.27,
+              "Duel": 4.67,
+              "Foul Committed": 1.4,
+              "Foul Won": 0.93,
+              "Miscontrol": 4.2,
+              "Pass": 17.75,
+              "Pressure": 16.82,
+              "Shot": 2.34,
+              "Substitution": 0.47
+            }
+          }
+        },
+        {
+          "position": "Right Center Forward",
+          "minutes_played": 297.13,
+          "minutes_played_seconds": 17828,
+          "total": {
+            "event_count": 382,
+            "event_types": {
+              "Ball Receipt*": 143,
+              "Ball Recovery": 12,
+              "Block": 3,
+              "Carry": 66,
+              "Clearance": 1,
+              "Dispossessed": 6,
+              "Dribble": 15,
+              "Dribbled Past": 1,
+              "Duel": 12,
+              "Foul Committed": 5,
+              "Foul Won": 5,
+              "Interception": 1,
+              "Miscontrol": 10,
+              "Pass": 44,
+              "Pressure": 49,
+              "Shot": 8,
+              "Substitution": 1
+            }
+          },
+          "per_90": {
+            "event_count": 115.71,
+            "event_types": {
+              "Ball Receipt*": 43.31,
+              "Ball Recovery": 3.63,
+              "Block": 0.91,
+              "Carry": 19.99,
+              "Clearance": 0.3,
+              "Dispossessed": 1.82,
+              "Dribble": 4.54,
+              "Dribbled Past": 0.3,
+              "Duel": 3.63,
+              "Foul Committed": 1.51,
+              "Foul Won": 1.51,
+              "Interception": 0.3,
+              "Miscontrol": 3.03,
+              "Pass": 13.33,
+              "Pressure": 14.84,
+              "Shot": 2.42,
+              "Substitution": 0.3
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 3345,
+      "player_name": "Charlie Daniels",
+      "positions": [
+        {
+          "position": "Left Back",
+          "minutes_played": 3443.77,
+          "minutes_played_seconds": 206626,
+          "total": {
+            "event_count": 6606,
+            "event_types": {
+              "Ball Receipt*": 1664,
+              "Ball Recovery": 189,
+              "Block": 54,
+              "Carry": 1565,
+              "Clearance": 86,
+              "Dispossessed": 44,
+              "Dribble": 67,
+              "Dribbled Past": 29,
+              "Duel": 117,
+              "Error": 2,
+              "Foul Committed": 11,
+              "Foul Won": 20,
+              "Injury Stoppage": 1,
+              "Interception": 24,
+              "Miscontrol": 36,
+              "Pass": 2239,
+              "Player Off": 1,
+              "Player On": 1,
+              "Pressure": 427,
+              "Shield": 5,
+              "Shot": 23,
+              "Substitution": 1
+            }
+          },
+          "per_90": {
+            "event_count": 172.64,
+            "event_types": {
+              "Ball Receipt*": 43.49,
+              "Ball Recovery": 4.94,
+              "Block": 1.41,
+              "Carry": 40.9,
+              "Clearance": 2.25,
+              "Dispossessed": 1.15,
+              "Dribble": 1.75,
+              "Dribbled Past": 0.76,
+              "Duel": 3.06,
+              "Error": 0.05,
+              "Foul Committed": 0.29,
+              "Foul Won": 0.52,
+              "Injury Stoppage": 0.03,
+              "Interception": 0.63,
+              "Miscontrol": 0.94,
+              "Pass": 58.51,
+              "Player Off": 0.03,
+              "Player On": 0.03,
+              "Pressure": 11.16,
+              "Shield": 0.13,
+              "Shot": 0.6,
+              "Substitution": 0.03
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 50582,
+      "player_name": "Corey Jordan",
+      "positions": []
+    },
+    {
+      "player_id": 3343,
+      "player_name": "Dan Gosling",
+      "positions": [
+        {
+          "position": "Left Center Midfield",
+          "minutes_played": 428.52,
+          "minutes_played_seconds": 25711,
+          "total": {
+            "event_count": 738,
+            "event_types": {
+              "Ball Receipt*": 200,
+              "Ball Recovery": 19,
+              "Block": 13,
+              "Carry": 148,
+              "Clearance": 6,
+              "Dispossessed": 9,
+              "Dribble": 4,
+              "Dribbled Past": 11,
+              "Duel": 23,
+              "Error": 1,
+              "Foul Committed": 6,
+              "Foul Won": 9,
+              "Interception": 2,
+              "Miscontrol": 11,
+              "Pass": 182,
+              "Pressure": 85,
+              "Shot": 8,
+              "Substitution": 1
+            }
+          },
+          "per_90": {
+            "event_count": 155.0,
+            "event_types": {
+              "Ball Receipt*": 42.01,
+              "Ball Recovery": 3.99,
+              "Block": 2.73,
+              "Carry": 31.08,
+              "Clearance": 1.26,
+              "Dispossessed": 1.89,
+              "Dribble": 0.84,
+              "Dribbled Past": 2.31,
+              "Duel": 4.83,
+              "Error": 0.21,
+              "Foul Committed": 1.26,
+              "Foul Won": 1.89,
+              "Interception": 0.42,
+              "Miscontrol": 2.31,
+              "Pass": 38.22,
+              "Pressure": 17.85,
+              "Shot": 1.68,
+              "Substitution": 0.21
+            }
+          }
+        },
+        {
+          "position": "Left Defensive Midfield",
+          "minutes_played": 669.85,
+          "minutes_played_seconds": 40191,
+          "total": {
+            "event_count": 1318,
+            "event_types": {
+              "Ball Receipt*": 358,
+              "Ball Recovery": 39,
+              "Block": 16,
+              "Carry": 285,
+              "Clearance": 7,
+              "Dispossessed": 11,
+              "Dribble": 12,
+              "Dribbled Past": 10,
+              "Duel": 25,
+              "Foul Committed": 12,
+              "Foul Won": 10,
+              "Injury Stoppage": 1,
+              "Interception": 8,
+              "Miscontrol": 11,
+              "Pass": 367,
+              "Pressure": 131,
+              "Shield": 2,
+              "Shot": 13
+            }
+          },
+          "per_90": {
+            "event_count": 177.08,
+            "event_types": {
+              "Ball Receipt*": 48.1,
+              "Ball Recovery": 5.24,
+              "Block": 2.15,
+              "Carry": 38.29,
+              "Clearance": 0.94,
+              "Dispossessed": 1.48,
+              "Dribble": 1.61,
+              "Dribbled Past": 1.34,
+              "Duel": 3.36,
+              "Foul Committed": 1.61,
+              "Foul Won": 1.34,
+              "Injury Stoppage": 0.13,
+              "Interception": 1.07,
+              "Miscontrol": 1.48,
+              "Pass": 49.31,
+              "Pressure": 17.6,
+              "Shield": 0.27,
+              "Shot": 1.75
+            }
+          }
+        },
+        {
+          "position": "Right Center Midfield",
+          "minutes_played": 1298.53,
+          "minutes_played_seconds": 77912,
+          "total": {
+            "event_count": 2554,
+            "event_types": {
+              "50/50": 2,
+              "Bad Behaviour": 1,
+              "Ball Receipt*": 631,
+              "Ball Recovery": 70,
+              "Block": 34,
+              "Carry": 527,
+              "Clearance": 14,
+              "Dispossessed": 30,
+              "Dribble": 40,
+              "Dribbled Past": 36,
+              "Duel": 74,
+              "Foul Committed": 24,
+              "Foul Won": 29,
+              "Injury Stoppage": 2,
+              "Interception": 14,
+              "Miscontrol": 31,
+              "Pass": 591,
+              "Player Off": 1,
+              "Player On": 1,
+              "Pressure": 379,
+              "Shield": 1,
+              "Shot": 17,
+              "Substitution": 5
+            }
+          },
+          "per_90": {
+            "event_count": 177.02,
+            "event_types": {
+              "50/50": 0.14,
+              "Bad Behaviour": 0.07,
+              "Ball Receipt*": 43.73,
+              "Ball Recovery": 4.85,
+              "Block": 2.36,
+              "Carry": 36.53,
+              "Clearance": 0.97,
+              "Dispossessed": 2.08,
+              "Dribble": 2.77,
+              "Dribbled Past": 2.5,
+              "Duel": 5.13,
+              "Foul Committed": 1.66,
+              "Foul Won": 2.01,
+              "Injury Stoppage": 0.14,
+              "Interception": 0.97,
+              "Miscontrol": 2.15,
+              "Pass": 40.96,
+              "Player Off": 0.07,
+              "Player On": 0.07,
+              "Pressure": 26.27,
+              "Shield": 0.07,
+              "Shot": 1.18,
+              "Substitution": 0.35
+            }
+          }
+        },
+        {
+          "position": "Right Defensive Midfield",
+          "minutes_played": 140.03,
+          "minutes_played_seconds": 8402,
+          "total": {
+            "event_count": 280,
+            "event_types": {
+              "Ball Receipt*": 70,
+              "Ball Recovery": 8,
+              "Block": 8,
+              "Carry": 55,
+              "Clearance": 2,
+              "Dispossessed": 3,
+              "Dribble": 2,
+              "Dribbled Past": 2,
+              "Duel": 3,
+              "Foul Committed": 4,
+              "Injury Stoppage": 1,
+              "Interception": 2,
+              "Miscontrol": 1,
+              "Pass": 76,
+              "Pressure": 41,
+              "Shot": 1,
+              "Substitution": 1
+            }
+          },
+          "per_90": {
+            "event_count": 179.96,
+            "event_types": {
+              "Ball Receipt*": 44.99,
+              "Ball Recovery": 5.14,
+              "Block": 5.14,
+              "Carry": 35.35,
+              "Clearance": 1.29,
+              "Dispossessed": 1.93,
+              "Dribble": 1.29,
+              "Dribbled Past": 1.29,
+              "Duel": 1.93,
+              "Foul Committed": 2.57,
+              "Injury Stoppage": 0.64,
+              "Interception": 1.29,
+              "Miscontrol": 0.64,
+              "Pass": 48.85,
+              "Pressure": 26.35,
+              "Shot": 0.64,
+              "Substitution": 0.64
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 13248,
+      "player_name": "Eunan O''Kane",
+      "positions": [
+        {
+          "position": "Center Attacking Midfield",
+          "minutes_played": 118.02,
+          "minutes_played_seconds": 7081,
+          "total": {
+            "event_count": 203,
+            "event_types": {
+              "Ball Receipt*": 60,
+              "Ball Recovery": 2,
+              "Block": 1,
+              "Carry": 52,
+              "Clearance": 3,
+              "Dispossessed": 1,
+              "Dribble": 3,
+              "Duel": 5,
+              "Miscontrol": 3,
+              "Pass": 56,
+              "Pressure": 15,
+              "Shot": 2
+            }
+          },
+          "per_90": {
+            "event_count": 154.81,
+            "event_types": {
+              "Ball Receipt*": 45.76,
+              "Ball Recovery": 1.53,
+              "Block": 0.76,
+              "Carry": 39.66,
+              "Clearance": 2.29,
+              "Dispossessed": 0.76,
+              "Dribble": 2.29,
+              "Duel": 3.81,
+              "Miscontrol": 2.29,
+              "Pass": 42.71,
+              "Pressure": 11.44,
+              "Shot": 1.53
+            }
+          }
+        },
+        {
+          "position": "Left Center Midfield",
+          "minutes_played": 134.15,
+          "minutes_played_seconds": 8049,
+          "total": {
+            "event_count": 203,
+            "event_types": {
+              "Ball Receipt*": 54,
+              "Ball Recovery": 8,
+              "Carry": 44,
+              "Dispossessed": 4,
+              "Dribble": 3,
+              "Dribbled Past": 2,
+              "Duel": 3,
+              "Foul Committed": 2,
+              "Foul Won": 1,
+              "Interception": 2,
+              "Miscontrol": 2,
+              "Pass": 56,
+              "Pressure": 19,
+              "Shot": 2,
+              "Substitution": 1
+            }
+          },
+          "per_90": {
+            "event_count": 136.19,
+            "event_types": {
+              "Ball Receipt*": 36.23,
+              "Ball Recovery": 5.37,
+              "Carry": 29.52,
+              "Dispossessed": 2.68,
+              "Dribble": 2.01,
+              "Dribbled Past": 1.34,
+              "Duel": 2.01,
+              "Foul Committed": 1.34,
+              "Foul Won": 0.67,
+              "Interception": 1.34,
+              "Miscontrol": 1.34,
+              "Pass": 37.57,
+              "Pressure": 12.75,
+              "Shot": 1.34,
+              "Substitution": 0.67
+            }
+          }
+        },
+        {
+          "position": "Right Center Midfield",
+          "minutes_played": 417.92,
+          "minutes_played_seconds": 25075,
+          "total": {
+            "event_count": 691,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 176,
+              "Ball Recovery": 14,
+              "Block": 8,
+              "Carry": 159,
+              "Clearance": 7,
+              "Dispossessed": 5,
+              "Dribble": 7,
+              "Dribbled Past": 6,
+              "Duel": 7,
+              "Foul Committed": 6,
+              "Foul Won": 10,
+              "Injury Stoppage": 2,
+              "Interception": 4,
+              "Miscontrol": 5,
+              "Pass": 205,
+              "Pressure": 63,
+              "Shot": 4,
+              "Substitution": 2
+            }
+          },
+          "per_90": {
+            "event_count": 148.81,
+            "event_types": {
+              "50/50": 0.22,
+              "Ball Receipt*": 37.9,
+              "Ball Recovery": 3.01,
+              "Block": 1.72,
+              "Carry": 34.24,
+              "Clearance": 1.51,
+              "Dispossessed": 1.08,
+              "Dribble": 1.51,
+              "Dribbled Past": 1.29,
+              "Duel": 1.51,
+              "Foul Committed": 1.29,
+              "Foul Won": 2.15,
+              "Injury Stoppage": 0.43,
+              "Interception": 0.86,
+              "Miscontrol": 1.08,
+              "Pass": 44.15,
+              "Pressure": 13.57,
+              "Shot": 0.86,
+              "Substitution": 0.43
+            }
+          }
+        },
+        {
+          "position": "Right Defensive Midfield",
+          "minutes_played": 142.33,
+          "minutes_played_seconds": 8540,
+          "total": {
+            "event_count": 225,
+            "event_types": {
+              "Ball Receipt*": 51,
+              "Ball Recovery": 6,
+              "Block": 4,
+              "Carry": 51,
+              "Clearance": 1,
+              "Dribble": 2,
+              "Dribbled Past": 2,
+              "Duel": 3,
+              "Foul Won": 2,
+              "Interception": 1,
+              "Miscontrol": 1,
+              "Pass": 66,
+              "Pressure": 35
+            }
+          },
+          "per_90": {
+            "event_count": 142.27,
+            "event_types": {
+              "Ball Receipt*": 32.25,
+              "Ball Recovery": 3.79,
+              "Block": 2.53,
+              "Carry": 32.25,
+              "Clearance": 0.63,
+              "Dribble": 1.26,
+              "Dribbled Past": 1.26,
+              "Duel": 1.9,
+              "Foul Won": 1.26,
+              "Interception": 0.63,
+              "Miscontrol": 0.63,
+              "Pass": 41.73,
+              "Pressure": 22.13
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 3085,
+      "player_name": "Glenn Murray",
+      "positions": [
+        {
+          "position": "Center Attacking Midfield",
+          "minutes_played": 61.38,
+          "minutes_played_seconds": 3683,
+          "total": {
+            "event_count": 88,
+            "event_types": {
+              "Ball Receipt*": 36,
+              "Carry": 11,
+              "Dispossessed": 1,
+              "Dribble": 1,
+              "Duel": 3,
+              "Foul Won": 2,
+              "Miscontrol": 1,
+              "Pass": 18,
+              "Pressure": 13,
+              "Shot": 2
+            }
+          },
+          "per_90": {
+            "event_count": 129.03,
+            "event_types": {
+              "Ball Receipt*": 52.78,
+              "Carry": 16.13,
+              "Dispossessed": 1.47,
+              "Dribble": 1.47,
+              "Duel": 4.4,
+              "Foul Won": 2.93,
+              "Miscontrol": 1.47,
+              "Pass": 26.39,
+              "Pressure": 19.06,
+              "Shot": 2.93
+            }
+          }
+        },
+        {
+          "position": "Center Forward",
+          "minutes_played": 634.15,
+          "minutes_played_seconds": 38049,
+          "total": {
+            "event_count": 960,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 340,
+              "Ball Recovery": 12,
+              "Block": 12,
+              "Carry": 147,
+              "Clearance": 10,
+              "Dispossessed": 17,
+              "Dribble": 15,
+              "Dribbled Past": 6,
+              "Duel": 28,
+              "Foul Committed": 17,
+              "Foul Won": 17,
+              "Injury Stoppage": 1,
+              "Miscontrol": 30,
+              "Offside": 1,
+              "Pass": 150,
+              "Pressure": 129,
+              "Shot": 22,
+              "Substitution": 5
+            }
+          },
+          "per_90": {
+            "event_count": 136.25,
+            "event_types": {
+              "50/50": 0.14,
+              "Ball Receipt*": 48.25,
+              "Ball Recovery": 1.7,
+              "Block": 1.7,
+              "Carry": 20.86,
+              "Clearance": 1.42,
+              "Dispossessed": 2.41,
+              "Dribble": 2.13,
+              "Dribbled Past": 0.85,
+              "Duel": 3.97,
+              "Foul Committed": 2.41,
+              "Foul Won": 2.41,
+              "Injury Stoppage": 0.14,
+              "Miscontrol": 4.26,
+              "Offside": 0.14,
+              "Pass": 21.29,
+              "Pressure": 18.31,
+              "Shot": 3.12,
+              "Substitution": 0.71
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 3304,
+      "player_name": "Harry Arter",
+      "positions": [
+        {
+          "position": "Center Attacking Midfield",
+          "minutes_played": 315.8,
+          "minutes_played_seconds": 18948,
+          "total": {
+            "event_count": 772,
+            "event_types": {
+              "Ball Receipt*": 219,
+              "Ball Recovery": 27,
+              "Block": 3,
+              "Carry": 182,
+              "Clearance": 2,
+              "Dispossessed": 5,
+              "Dribble": 9,
+              "Dribbled Past": 4,
+              "Duel": 8,
+              "Foul Committed": 2,
+              "Foul Won": 5,
+              "Injury Stoppage": 2,
+              "Miscontrol": 12,
+              "Pass": 219,
+              "Pressure": 62,
+              "Shot": 7,
+              "Substitution": 4
+            }
+          },
+          "per_90": {
+            "event_count": 220.01,
+            "event_types": {
+              "Ball Receipt*": 62.41,
+              "Ball Recovery": 7.69,
+              "Block": 0.85,
+              "Carry": 51.87,
+              "Clearance": 0.57,
+              "Dispossessed": 1.42,
+              "Dribble": 2.56,
+              "Dribbled Past": 1.14,
+              "Duel": 2.28,
+              "Foul Committed": 0.57,
+              "Foul Won": 1.42,
+              "Injury Stoppage": 0.57,
+              "Miscontrol": 3.42,
+              "Pass": 62.41,
+              "Pressure": 17.67,
+              "Shot": 1.99,
+              "Substitution": 1.14
+            }
+          }
+        },
+        {
+          "position": "Left Center Midfield",
+          "minutes_played": 1022.4,
+          "minutes_played_seconds": 61344,
+          "total": {
+            "event_count": 2311,
+            "event_types": {
+              "50/50": 4,
+              "Bad Behaviour": 1,
+              "Ball Receipt*": 573,
+              "Ball Recovery": 72,
+              "Block": 25,
+              "Carry": 509,
+              "Clearance": 9,
+              "Dispossessed": 17,
+              "Dribble": 20,
+              "Dribbled Past": 25,
+              "Duel": 46,
+              "Error": 1,
+              "Foul Committed": 17,
+              "Foul Won": 14,
+              "Injury Stoppage": 2,
+              "Interception": 16,
+              "Miscontrol": 13,
+              "Pass": 581,
+              "Player Off": 1,
+              "Player On": 1,
+              "Pressure": 333,
+              "Shot": 25,
+              "Substitution": 6
+            }
+          },
+          "per_90": {
+            "event_count": 203.43,
+            "event_types": {
+              "50/50": 0.35,
+              "Bad Behaviour": 0.09,
+              "Ball Receipt*": 50.44,
+              "Ball Recovery": 6.34,
+              "Block": 2.2,
+              "Carry": 44.81,
+              "Clearance": 0.79,
+              "Dispossessed": 1.5,
+              "Dribble": 1.76,
+              "Dribbled Past": 2.2,
+              "Duel": 4.05,
+              "Error": 0.09,
+              "Foul Committed": 1.5,
+              "Foul Won": 1.23,
+              "Injury Stoppage": 0.18,
+              "Interception": 1.41,
+              "Miscontrol": 1.14,
+              "Pass": 51.14,
+              "Player Off": 0.09,
+              "Player On": 0.09,
+              "Pressure": 29.31,
+              "Shot": 2.2,
+              "Substitution": 0.53
+            }
+          }
+        },
+        {
+          "position": "Right Center Midfield",
+          "minutes_played": 225.18,
+          "minutes_played_seconds": 13511,
+          "total": {
+            "event_count": 458,
+            "event_types": {
+              "Bad Behaviour": 1,
+              "Ball Receipt*": 121,
+              "Ball Recovery": 14,
+              "Block": 3,
+              "Carry": 105,
+              "Dispossessed": 2,
+              "Dribble": 8,
+              "Dribbled Past": 3,
+              "Duel": 12,
+              "Foul Committed": 3,
+              "Foul Won": 2,
+              "Interception": 1,
+              "Miscontrol": 5,
+              "Pass": 130,
+              "Player Off": 1,
+              "Player On": 1,
+              "Pressure": 42,
+              "Shot": 2,
+              "Substitution": 2
+            }
+          },
+          "per_90": {
+            "event_count": 183.05,
+            "event_types": {
+              "Bad Behaviour": 0.4,
+              "Ball Receipt*": 48.36,
+              "Ball Recovery": 5.6,
+              "Block": 1.2,
+              "Carry": 41.97,
+              "Dispossessed": 0.8,
+              "Dribble": 3.2,
+              "Dribbled Past": 1.2,
+              "Duel": 4.8,
+              "Foul Committed": 1.2,
+              "Foul Won": 0.8,
+              "Interception": 0.4,
+              "Miscontrol": 2.0,
+              "Pass": 51.96,
+              "Player Off": 0.4,
+              "Player On": 0.4,
+              "Pressure": 16.79,
+              "Shot": 0.8,
+              "Substitution": 0.8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 9911,
+      "player_name": "Joe Bennett",
+      "positions": []
+    },
+    {
+      "player_id": 129767,
+      "player_name": "Jordan Holmes",
+      "positions": []
+    },
+    {
+      "player_id": 3346,
+      "player_name": "Joshua King",
+      "positions": [
+        {
+          "position": "Center Attacking Midfield",
+          "minutes_played": 209.35,
+          "minutes_played_seconds": 12561,
+          "total": {
+            "event_count": 319,
+            "event_types": {
+              "Ball Receipt*": 102,
+              "Ball Recovery": 7,
+              "Block": 2,
+              "Carry": 53,
+              "Clearance": 1,
+              "Dispossessed": 8,
+              "Dribble": 8,
+              "Dribbled Past": 1,
+              "Duel": 13,
+              "Foul Committed": 2,
+              "Foul Won": 2,
+              "Interception": 1,
+              "Miscontrol": 3,
+              "Pass": 52,
+              "Pressure": 58,
+              "Shot": 3,
+              "Substitution": 3
+            }
+          },
+          "per_90": {
+            "event_count": 137.14,
+            "event_types": {
+              "Ball Receipt*": 43.85,
+              "Ball Recovery": 3.01,
+              "Block": 0.86,
+              "Carry": 22.78,
+              "Clearance": 0.43,
+              "Dispossessed": 3.44,
+              "Dribble": 3.44,
+              "Dribbled Past": 0.43,
+              "Duel": 5.59,
+              "Foul Committed": 0.86,
+              "Foul Won": 0.86,
+              "Interception": 0.43,
+              "Miscontrol": 1.29,
+              "Pass": 22.35,
+              "Pressure": 24.93,
+              "Shot": 1.29,
+              "Substitution": 1.29
+            }
+          }
+        },
+        {
+          "position": "Center Forward",
+          "minutes_played": 906.53,
+          "minutes_played_seconds": 54392,
+          "total": {
+            "event_count": 1559,
+            "event_types": {
+              "Ball Receipt*": 527,
+              "Ball Recovery": 48,
+              "Block": 12,
+              "Carry": 262,
+              "Clearance": 8,
+              "Dispossessed": 34,
+              "Dribble": 49,
+              "Dribbled Past": 4,
+              "Duel": 36,
+              "Foul Committed": 18,
+              "Foul Won": 18,
+              "Injury Stoppage": 6,
+              "Interception": 6,
+              "Miscontrol": 48,
+              "Pass": 191,
+              "Pressure": 255,
+              "Shot": 29,
+              "Substitution": 8
+            }
+          },
+          "per_90": {
+            "event_count": 154.78,
+            "event_types": {
+              "Ball Receipt*": 52.32,
+              "Ball Recovery": 4.77,
+              "Block": 1.19,
+              "Carry": 26.01,
+              "Clearance": 0.79,
+              "Dispossessed": 3.38,
+              "Dribble": 4.86,
+              "Dribbled Past": 0.4,
+              "Duel": 3.57,
+              "Foul Committed": 1.79,
+              "Foul Won": 1.79,
+              "Injury Stoppage": 0.6,
+              "Interception": 0.6,
+              "Miscontrol": 4.77,
+              "Pass": 18.96,
+              "Pressure": 25.32,
+              "Shot": 2.88,
+              "Substitution": 0.79
+            }
+          }
+        },
+        {
+          "position": "Left Center Forward",
+          "minutes_played": 329.13,
+          "minutes_played_seconds": 19748,
+          "total": {
+            "event_count": 646,
+            "event_types": {
+              "Ball Receipt*": 200,
+              "Ball Recovery": 17,
+              "Block": 6,
+              "Carry": 117,
+              "Clearance": 4,
+              "Dispossessed": 16,
+              "Dribble": 20,
+              "Dribbled Past": 2,
+              "Duel": 25,
+              "Foul Committed": 5,
+              "Foul Won": 4,
+              "Injury Stoppage": 3,
+              "Interception": 1,
+              "Miscontrol": 21,
+              "Pass": 85,
+              "Pressure": 104,
+              "Shield": 1,
+              "Shot": 11,
+              "Substitution": 4
+            }
+          },
+          "per_90": {
+            "event_count": 176.65,
+            "event_types": {
+              "Ball Receipt*": 54.69,
+              "Ball Recovery": 4.65,
+              "Block": 1.64,
+              "Carry": 31.99,
+              "Clearance": 1.09,
+              "Dispossessed": 4.38,
+              "Dribble": 5.47,
+              "Dribbled Past": 0.55,
+              "Duel": 6.84,
+              "Foul Committed": 1.37,
+              "Foul Won": 1.09,
+              "Injury Stoppage": 0.82,
+              "Interception": 0.27,
+              "Miscontrol": 5.74,
+              "Pass": 23.24,
+              "Pressure": 28.44,
+              "Shield": 0.27,
+              "Shot": 3.01,
+              "Substitution": 1.09
+            }
+          }
+        },
+        {
+          "position": "Left Midfield",
+          "minutes_played": 64.07,
+          "minutes_played_seconds": 3844,
+          "total": {
+            "event_count": 25,
+            "event_types": {
+              "Ball Receipt*": 6,
+              "Ball Recovery": 1,
+              "Carry": 8,
+              "Dispossessed": 3,
+              "Foul Won": 2,
+              "Pass": 3,
+              "Pressure": 2
+            }
+          },
+          "per_90": {
+            "event_count": 35.12,
+            "event_types": {
+              "Ball Receipt*": 8.43,
+              "Ball Recovery": 1.4,
+              "Carry": 11.24,
+              "Dispossessed": 4.21,
+              "Foul Won": 2.81,
+              "Pass": 4.21,
+              "Pressure": 2.81
+            }
+          }
+        },
+        {
+          "position": "Right Center Forward",
+          "minutes_played": 438.75,
+          "minutes_played_seconds": 26325,
+          "total": {
+            "event_count": 871,
+            "event_types": {
+              "Ball Receipt*": 267,
+              "Ball Recovery": 28,
+              "Block": 8,
+              "Carry": 152,
+              "Clearance": 6,
+              "Dispossessed": 14,
+              "Dribble": 26,
+              "Dribbled Past": 7,
+              "Duel": 28,
+              "Foul Committed": 10,
+              "Foul Won": 5,
+              "Interception": 2,
+              "Miscontrol": 26,
+              "Pass": 120,
+              "Pressure": 158,
+              "Shot": 11,
+              "Substitution": 3
+            }
+          },
+          "per_90": {
+            "event_count": 178.67,
+            "event_types": {
+              "Ball Receipt*": 54.77,
+              "Ball Recovery": 5.74,
+              "Block": 1.64,
+              "Carry": 31.18,
+              "Clearance": 1.23,
+              "Dispossessed": 2.87,
+              "Dribble": 5.33,
+              "Dribbled Past": 1.44,
+              "Duel": 5.74,
+              "Foul Committed": 2.05,
+              "Foul Won": 1.03,
+              "Interception": 0.41,
+              "Miscontrol": 5.33,
+              "Pass": 24.62,
+              "Pressure": 32.41,
+              "Shot": 2.26,
+              "Substitution": 0.62
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 27949,
+      "player_name": "Juan Manuel Iturbe Arévalo",
+      "positions": []
+    },
+    {
+      "player_id": 3463,
+      "player_name": "Junior Stanislas",
+      "positions": [
+        {
+          "position": "Left Midfield",
+          "minutes_played": 1004.85,
+          "minutes_played_seconds": 60291,
+          "total": {
+            "event_count": 2043,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 596,
+              "Ball Recovery": 59,
+              "Block": 23,
+              "Carry": 459,
+              "Clearance": 10,
+              "Dispossessed": 25,
+              "Dribble": 43,
+              "Dribbled Past": 13,
+              "Duel": 31,
+              "Error": 1,
+              "Foul Committed": 11,
+              "Foul Won": 9,
+              "Injury Stoppage": 5,
+              "Interception": 9,
+              "Miscontrol": 18,
+              "Pass": 517,
+              "Player Off": 3,
+              "Player On": 3,
+              "Pressure": 169,
+              "Shield": 1,
+              "Shot": 32,
+              "Substitution": 5
+            }
+          },
+          "per_90": {
+            "event_count": 182.98,
+            "event_types": {
+              "50/50": 0.09,
+              "Ball Receipt*": 53.38,
+              "Ball Recovery": 5.28,
+              "Block": 2.06,
+              "Carry": 41.11,
+              "Clearance": 0.9,
+              "Dispossessed": 2.24,
+              "Dribble": 3.85,
+              "Dribbled Past": 1.16,
+              "Duel": 2.78,
+              "Error": 0.09,
+              "Foul Committed": 0.99,
+              "Foul Won": 0.81,
+              "Injury Stoppage": 0.45,
+              "Interception": 0.81,
+              "Miscontrol": 1.61,
+              "Pass": 46.31,
+              "Player Off": 0.27,
+              "Player On": 0.27,
+              "Pressure": 15.14,
+              "Shield": 0.09,
+              "Shot": 2.87,
+              "Substitution": 0.45
+            }
+          }
+        },
+        {
+          "position": "Right Midfield",
+          "minutes_played": 381.58,
+          "minutes_played_seconds": 22895,
+          "total": {
+            "event_count": 787,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 222,
+              "Ball Recovery": 17,
+              "Block": 9,
+              "Carry": 181,
+              "Clearance": 5,
+              "Dispossessed": 10,
+              "Dribble": 13,
+              "Dribbled Past": 5,
+              "Duel": 21,
+              "Foul Committed": 3,
+              "Foul Won": 7,
+              "Injury Stoppage": 1,
+              "Interception": 5,
+              "Miscontrol": 11,
+              "Pass": 196,
+              "Pressure": 66,
+              "Shield": 1,
+              "Shot": 10,
+              "Substitution": 3
+            }
+          },
+          "per_90": {
+            "event_count": 185.62,
+            "event_types": {
+              "50/50": 0.24,
+              "Ball Receipt*": 52.36,
+              "Ball Recovery": 4.01,
+              "Block": 2.12,
+              "Carry": 42.69,
+              "Clearance": 1.18,
+              "Dispossessed": 2.36,
+              "Dribble": 3.07,
+              "Dribbled Past": 1.18,
+              "Duel": 4.95,
+              "Foul Committed": 0.71,
+              "Foul Won": 1.65,
+              "Injury Stoppage": 0.24,
+              "Interception": 1.18,
+              "Miscontrol": 2.59,
+              "Pass": 46.23,
+              "Pressure": 15.57,
+              "Shield": 0.24,
+              "Shot": 2.36,
+              "Substitution": 0.71
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 4738,
+      "player_name": "Lee Tomlin",
+      "positions": [
+        {
+          "position": "Center Attacking Midfield",
+          "minutes_played": 255.25,
+          "minutes_played_seconds": 15315,
+          "total": {
+            "event_count": 455,
+            "event_types": {
+              "Ball Receipt*": 134,
+              "Ball Recovery": 10,
+              "Block": 6,
+              "Carry": 91,
+              "Dispossessed": 6,
+              "Dribble": 8,
+              "Dribbled Past": 3,
+              "Duel": 12,
+              "Foul Committed": 1,
+              "Foul Won": 7,
+              "Miscontrol": 6,
+              "Pass": 100,
+              "Pressure": 67,
+              "Shot": 2,
+              "Substitution": 2
+            }
+          },
+          "per_90": {
+            "event_count": 160.43,
+            "event_types": {
+              "Ball Receipt*": 47.25,
+              "Ball Recovery": 3.53,
+              "Block": 2.12,
+              "Carry": 32.09,
+              "Dispossessed": 2.12,
+              "Dribble": 2.82,
+              "Dribbled Past": 1.06,
+              "Duel": 4.23,
+              "Foul Committed": 0.35,
+              "Foul Won": 2.47,
+              "Miscontrol": 2.12,
+              "Pass": 35.26,
+              "Pressure": 23.62,
+              "Shot": 0.71,
+              "Substitution": 0.71
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 9593,
+      "player_name": "Lewis Grabban",
+      "positions": [
+        {
+          "position": "Center Attacking Midfield",
+          "minutes_played": 170.93,
+          "minutes_played_seconds": 10256,
+          "total": {
+            "event_count": 386,
+            "event_types": {
+              "Ball Receipt*": 117,
+              "Ball Recovery": 10,
+              "Block": 2,
+              "Carry": 85,
+              "Dispossessed": 10,
+              "Dribble": 6,
+              "Dribbled Past": 1,
+              "Duel": 5,
+              "Foul Committed": 2,
+              "Foul Won": 1,
+              "Interception": 1,
+              "Miscontrol": 13,
+              "Pass": 79,
+              "Pressure": 47,
+              "Shot": 5,
+              "Substitution": 2
+            }
+          },
+          "per_90": {
+            "event_count": 203.24,
+            "event_types": {
+              "Ball Receipt*": 61.6,
+              "Ball Recovery": 5.27,
+              "Block": 1.05,
+              "Carry": 44.75,
+              "Dispossessed": 5.27,
+              "Dribble": 3.16,
+              "Dribbled Past": 0.53,
+              "Duel": 2.63,
+              "Foul Committed": 1.05,
+              "Foul Won": 0.53,
+              "Interception": 0.53,
+              "Miscontrol": 6.84,
+              "Pass": 41.6,
+              "Pressure": 24.75,
+              "Shot": 2.63,
+              "Substitution": 1.05
+            }
+          }
+        },
+        {
+          "position": "Center Forward",
+          "minutes_played": 120.97,
+          "minutes_played_seconds": 7258,
+          "total": {
+            "event_count": 210,
+            "event_types": {
+              "Ball Receipt*": 72,
+              "Ball Recovery": 5,
+              "Block": 1,
+              "Carry": 39,
+              "Dispossessed": 1,
+              "Dribble": 7,
+              "Dribbled Past": 3,
+              "Duel": 3,
+              "Foul Committed": 1,
+              "Miscontrol": 5,
+              "Pass": 33,
+              "Pressure": 39,
+              "Shot": 1
+            }
+          },
+          "per_90": {
+            "event_count": 156.24,
+            "event_types": {
+              "Ball Receipt*": 53.57,
+              "Ball Recovery": 3.72,
+              "Block": 0.74,
+              "Carry": 29.02,
+              "Dispossessed": 0.74,
+              "Dribble": 5.21,
+              "Dribbled Past": 2.23,
+              "Duel": 2.23,
+              "Foul Committed": 0.74,
+              "Miscontrol": 3.72,
+              "Pass": 24.55,
+              "Pressure": 29.02,
+              "Shot": 0.74
+            }
+          }
+        },
+        {
+          "position": "Left Center Forward",
+          "minutes_played": 163.53,
+          "minutes_played_seconds": 9812,
+          "total": {
+            "event_count": 309,
+            "event_types": {
+              "Bad Behaviour": 1,
+              "Ball Receipt*": 91,
+              "Ball Recovery": 7,
+              "Block": 1,
+              "Carry": 62,
+              "Dispossessed": 6,
+              "Dribble": 3,
+              "Dribbled Past": 2,
+              "Duel": 6,
+              "Foul Committed": 4,
+              "Foul Won": 1,
+              "Miscontrol": 2,
+              "Pass": 66,
+              "Pressure": 54,
+              "Shot": 3
+            }
+          },
+          "per_90": {
+            "event_count": 170.06,
+            "event_types": {
+              "Bad Behaviour": 0.55,
+              "Ball Receipt*": 50.08,
+              "Ball Recovery": 3.85,
+              "Block": 0.55,
+              "Carry": 34.12,
+              "Dispossessed": 3.3,
+              "Dribble": 1.65,
+              "Dribbled Past": 1.1,
+              "Duel": 3.3,
+              "Foul Committed": 2.2,
+              "Foul Won": 0.55,
+              "Miscontrol": 1.1,
+              "Pass": 36.32,
+              "Pressure": 29.72,
+              "Shot": 1.65
+            }
+          }
+        },
+        {
+          "position": "Right Center Forward",
+          "minutes_played": 88.82,
+          "minutes_played_seconds": 5329,
+          "total": {
+            "event_count": 171,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 56,
+              "Ball Recovery": 1,
+              "Block": 1,
+              "Carry": 36,
+              "Clearance": 1,
+              "Dispossessed": 3,
+              "Dribble": 2,
+              "Duel": 4,
+              "Foul Won": 1,
+              "Interception": 2,
+              "Miscontrol": 1,
+              "Pass": 38,
+              "Pressure": 21,
+              "Shot": 3
+            }
+          },
+          "per_90": {
+            "event_count": 173.28,
+            "event_types": {
+              "50/50": 1.01,
+              "Ball Receipt*": 56.75,
+              "Ball Recovery": 1.01,
+              "Block": 1.01,
+              "Carry": 36.48,
+              "Clearance": 1.01,
+              "Dispossessed": 3.04,
+              "Dribble": 2.03,
+              "Duel": 4.05,
+              "Foul Won": 1.01,
+              "Interception": 2.03,
+              "Miscontrol": 1.01,
+              "Pass": 38.51,
+              "Pressure": 21.28,
+              "Shot": 3.04
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 3646,
+      "player_name": "Marc Pugh",
+      "positions": [
+        {
+          "position": "Left Midfield",
+          "minutes_played": 1367.13,
+          "minutes_played_seconds": 82028,
+          "total": {
+            "event_count": 2445,
+            "event_types": {
+              "Ball Receipt*": 686,
+              "Ball Recovery": 68,
+              "Block": 25,
+              "Carry": 560,
+              "Clearance": 16,
+              "Dispossessed": 48,
+              "Dribble": 57,
+              "Dribbled Past": 26,
+              "Duel": 62,
+              "Foul Committed": 12,
+              "Foul Won": 27,
+              "Injury Stoppage": 2,
+              "Interception": 12,
+              "Miscontrol": 43,
+              "Pass": 544,
+              "Pressure": 224,
+              "Shield": 1,
+              "Shot": 22,
+              "Substitution": 10
+            }
+          },
+          "per_90": {
+            "event_count": 160.96,
+            "event_types": {
+              "Ball Receipt*": 45.16,
+              "Ball Recovery": 4.48,
+              "Block": 1.65,
+              "Carry": 36.87,
+              "Clearance": 1.05,
+              "Dispossessed": 3.16,
+              "Dribble": 3.75,
+              "Dribbled Past": 1.71,
+              "Duel": 4.08,
+              "Foul Committed": 0.79,
+              "Foul Won": 1.78,
+              "Injury Stoppage": 0.13,
+              "Interception": 0.79,
+              "Miscontrol": 2.83,
+              "Pass": 35.81,
+              "Pressure": 14.75,
+              "Shield": 0.07,
+              "Shot": 1.45,
+              "Substitution": 0.66
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 35227,
+      "player_name": "Matt Butcher",
+      "positions": []
+    },
+    {
+      "player_id": 3049,
+      "player_name": "Matt Ritchie",
+      "positions": [
+        {
+          "position": "Left Midfield",
+          "minutes_played": 130.68,
+          "minutes_played_seconds": 7841,
+          "total": {
+            "event_count": 300,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 79,
+              "Ball Recovery": 9,
+              "Block": 6,
+              "Carry": 64,
+              "Clearance": 1,
+              "Dribble": 3,
+              "Dribbled Past": 1,
+              "Duel": 6,
+              "Foul Committed": 1,
+              "Foul Won": 3,
+              "Miscontrol": 3,
+              "Pass": 90,
+              "Pressure": 30,
+              "Shot": 3
+            }
+          },
+          "per_90": {
+            "event_count": 206.61,
+            "event_types": {
+              "50/50": 0.69,
+              "Ball Receipt*": 54.41,
+              "Ball Recovery": 6.2,
+              "Block": 4.13,
+              "Carry": 44.08,
+              "Clearance": 0.69,
+              "Dribble": 2.07,
+              "Dribbled Past": 0.69,
+              "Duel": 4.13,
+              "Foul Committed": 0.69,
+              "Foul Won": 2.07,
+              "Miscontrol": 2.07,
+              "Pass": 61.98,
+              "Pressure": 20.66,
+              "Shot": 2.07
+            }
+          }
+        },
+        {
+          "position": "Right Center Midfield",
+          "minutes_played": 121.57,
+          "minutes_played_seconds": 7294,
+          "total": {
+            "event_count": 132,
+            "event_types": {
+              "Ball Receipt*": 40,
+              "Ball Recovery": 3,
+              "Carry": 33,
+              "Dispossessed": 1,
+              "Duel": 2,
+              "Foul Won": 2,
+              "Interception": 1,
+              "Miscontrol": 2,
+              "Pass": 39,
+              "Pressure": 7,
+              "Shot": 2
+            }
+          },
+          "per_90": {
+            "event_count": 97.72,
+            "event_types": {
+              "Ball Receipt*": 29.61,
+              "Ball Recovery": 2.22,
+              "Carry": 24.43,
+              "Dispossessed": 0.74,
+              "Duel": 1.48,
+              "Foul Won": 1.48,
+              "Interception": 0.74,
+              "Miscontrol": 1.48,
+              "Pass": 28.87,
+              "Pressure": 5.18,
+              "Shot": 1.48
+            }
+          }
+        },
+        {
+          "position": "Right Midfield",
+          "minutes_played": 2853.92,
+          "minutes_played_seconds": 171235,
+          "total": {
+            "event_count": 5761,
+            "event_types": {
+              "50/50": 3,
+              "Ball Receipt*": 1530,
+              "Ball Recovery": 198,
+              "Block": 79,
+              "Carry": 1251,
+              "Clearance": 40,
+              "Dispossessed": 54,
+              "Dribble": 46,
+              "Dribbled Past": 46,
+              "Duel": 96,
+              "Foul Committed": 48,
+              "Foul Won": 57,
+              "Injury Stoppage": 5,
+              "Interception": 41,
+              "Miscontrol": 50,
+              "Offside": 1,
+              "Pass": 1546,
+              "Player Off": 1,
+              "Player On": 1,
+              "Pressure": 584,
+              "Shield": 1,
+              "Shot": 74,
+              "Substitution": 9
+            }
+          },
+          "per_90": {
+            "event_count": 181.68,
+            "event_types": {
+              "50/50": 0.09,
+              "Ball Receipt*": 48.25,
+              "Ball Recovery": 6.24,
+              "Block": 2.49,
+              "Carry": 39.45,
+              "Clearance": 1.26,
+              "Dispossessed": 1.7,
+              "Dribble": 1.45,
+              "Dribbled Past": 1.45,
+              "Duel": 3.03,
+              "Foul Committed": 1.51,
+              "Foul Won": 1.8,
+              "Injury Stoppage": 0.16,
+              "Interception": 1.29,
+              "Miscontrol": 1.58,
+              "Offside": 0.03,
+              "Pass": 48.75,
+              "Player Off": 0.03,
+              "Player On": 0.03,
+              "Pressure": 18.42,
+              "Shield": 0.03,
+              "Shot": 2.33,
+              "Substitution": 0.28
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 4416,
+      "player_name": "Max-Alain Gradel",
+      "positions": [
+        {
+          "position": "Left Midfield",
+          "minutes_played": 839.03,
+          "minutes_played_seconds": 50342,
+          "total": {
+            "event_count": 1601,
+            "event_types": {
+              "50/50": 2,
+              "Ball Receipt*": 393,
+              "Ball Recovery": 67,
+              "Block": 20,
+              "Carry": 356,
+              "Clearance": 9,
+              "Dispossessed": 22,
+              "Dribble": 42,
+              "Dribbled Past": 20,
+              "Duel": 40,
+              "Foul Committed": 9,
+              "Foul Won": 23,
+              "Injury Stoppage": 3,
+              "Interception": 12,
+              "Miscontrol": 28,
+              "Pass": 322,
+              "Pressure": 206,
+              "Shot": 18,
+              "Substitution": 9
+            }
+          },
+          "per_90": {
+            "event_count": 171.73,
+            "event_types": {
+              "50/50": 0.21,
+              "Ball Receipt*": 42.16,
+              "Ball Recovery": 7.19,
+              "Block": 2.15,
+              "Carry": 38.19,
+              "Clearance": 0.97,
+              "Dispossessed": 2.36,
+              "Dribble": 4.51,
+              "Dribbled Past": 2.15,
+              "Duel": 4.29,
+              "Foul Committed": 0.97,
+              "Foul Won": 2.47,
+              "Injury Stoppage": 0.32,
+              "Interception": 1.29,
+              "Miscontrol": 3.0,
+              "Pass": 34.54,
+              "Pressure": 22.1,
+              "Shot": 1.93,
+              "Substitution": 0.97
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 129557,
+      "player_name": "Rhoys Wiggins",
+      "positions": []
+    },
+    {
+      "player_id": 3807,
+      "player_name": "Ryan Allsop",
+      "positions": []
+    },
+    {
+      "player_id": 29382,
+      "player_name": "Shaun MacDonald",
+      "positions": []
+    },
+    {
+      "player_id": 3608,
+      "player_name": "Simon Francis",
+      "positions": [
+        {
+          "position": "Right Back",
+          "minutes_played": 1677.63,
+          "minutes_played_seconds": 100658,
+          "total": {
+            "event_count": 3887,
+            "event_types": {
+              "50/50": 1,
+              "Ball Receipt*": 992,
+              "Ball Recovery": 81,
+              "Block": 31,
+              "Carry": 852,
+              "Clearance": 45,
+              "Dispossessed": 17,
+              "Dribble": 37,
+              "Dribbled Past": 27,
+              "Duel": 104,
+              "Error": 1,
+              "Foul Committed": 22,
+              "Foul Won": 8,
+              "Injury Stoppage": 1,
+              "Interception": 30,
+              "Miscontrol": 19,
+              "Pass": 1372,
+              "Pressure": 243,
+              "Shot": 4
+            }
+          },
+          "per_90": {
+            "event_count": 208.53,
+            "event_types": {
+              "50/50": 0.05,
+              "Ball Receipt*": 53.22,
+              "Ball Recovery": 4.35,
+              "Block": 1.66,
+              "Carry": 45.71,
+              "Clearance": 2.41,
+              "Dispossessed": 0.91,
+              "Dribble": 1.98,
+              "Dribbled Past": 1.45,
+              "Duel": 5.58,
+              "Error": 0.05,
+              "Foul Committed": 1.18,
+              "Foul Won": 0.43,
+              "Injury Stoppage": 0.05,
+              "Interception": 1.61,
+              "Miscontrol": 1.02,
+              "Pass": 73.6,
+              "Pressure": 13.04,
+              "Shot": 0.21
+            }
+          }
+        },
+        {
+          "position": "Right Center Back",
+          "minutes_played": 1886.2,
+          "minutes_played_seconds": 113172,
+          "total": {
+            "event_count": 3207,
+            "event_types": {
+              "Ball Receipt*": 787,
+              "Ball Recovery": 71,
+              "Block": 27,
+              "Carry": 743,
+              "Clearance": 168,
+              "Dispossessed": 3,
+              "Dribble": 12,
+              "Dribbled Past": 6,
+              "Duel": 86,
+              "Error": 2,
+              "Foul Committed": 16,
+              "Foul Won": 5,
+              "Interception": 30,
+              "Miscontrol": 7,
+              "Pass": 1082,
+              "Pressure": 160,
+              "Shot": 2
+            }
+          },
+          "per_90": {
+            "event_count": 153.02,
+            "event_types": {
+              "Ball Receipt*": 37.55,
+              "Ball Recovery": 3.39,
+              "Block": 1.29,
+              "Carry": 35.45,
+              "Clearance": 8.02,
+              "Dispossessed": 0.14,
+              "Dribble": 0.57,
+              "Dribbled Past": 0.29,
+              "Duel": 4.1,
+              "Error": 0.1,
+              "Foul Committed": 0.76,
+              "Foul Won": 0.24,
+              "Interception": 1.43,
+              "Miscontrol": 0.33,
+              "Pass": 51.63,
+              "Pressure": 7.63,
+              "Shot": 0.1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 3341,
+      "player_name": "Steve Cook",
+      "positions": [
+        {
+          "position": "Left Center Back",
+          "minutes_played": 2713.17,
+          "minutes_played_seconds": 162790,
+          "total": {
+            "event_count": 3912,
+            "event_types": {
+              "Bad Behaviour": 2,
+              "Ball Receipt*": 977,
+              "Ball Recovery": 109,
+              "Block": 49,
+              "Carry": 868,
+              "Clearance": 210,
+              "Dispossessed": 4,
+              "Dribble": 1,
+              "Dribbled Past": 17,
+              "Duel": 92,
+              "Error": 1,
+              "Foul Committed": 15,
+              "Foul Won": 8,
+              "Injury Stoppage": 2,
+              "Interception": 58,
+              "Miscontrol": 4,
+              "Pass": 1316,
+              "Pressure": 156,
+              "Shield": 3,
+              "Shot": 20
+            }
+          },
+          "per_90": {
+            "event_count": 129.77,
+            "event_types": {
+              "Bad Behaviour": 0.07,
+              "Ball Receipt*": 32.41,
+              "Ball Recovery": 3.62,
+              "Block": 1.63,
+              "Carry": 28.79,
+              "Clearance": 6.97,
+              "Dispossessed": 0.13,
+              "Dribble": 0.03,
+              "Dribbled Past": 0.56,
+              "Duel": 3.05,
+              "Error": 0.03,
+              "Foul Committed": 0.5,
+              "Foul Won": 0.27,
+              "Injury Stoppage": 0.07,
+              "Interception": 1.92,
+              "Miscontrol": 0.13,
+              "Pass": 43.65,
+              "Pressure": 5.17,
+              "Shield": 0.1,
+              "Shot": 0.66
+            }
+          }
+        },
+        {
+          "position": "Right Center Back",
+          "minutes_played": 634.22,
+          "minutes_played_seconds": 38053,
+          "total": {
+            "event_count": 922,
+            "event_types": {
+              "Ball Receipt*": 237,
+              "Ball Recovery": 23,
+              "Block": 13,
+              "Carry": 210,
+              "Clearance": 43,
+              "Dispossessed": 1,
+              "Dribbled Past": 4,
+              "Duel": 14,
+              "Foul Committed": 5,
+              "Foul Won": 2,
+              "Injury Stoppage": 1,
+              "Interception": 2,
+              "Pass": 325,
+              "Player Off": 1,
+              "Player On": 1,
+              "Pressure": 33,
+              "Shot": 6,
+              "Substitution": 1
+            }
+          },
+          "per_90": {
+            "event_count": 130.84,
+            "event_types": {
+              "Ball Receipt*": 33.63,
+              "Ball Recovery": 3.26,
+              "Block": 1.84,
+              "Carry": 29.8,
+              "Clearance": 6.1,
+              "Dispossessed": 0.14,
+              "Dribbled Past": 0.57,
+              "Duel": 1.99,
+              "Foul Committed": 0.71,
+              "Foul Won": 0.28,
+              "Injury Stoppage": 0.14,
+              "Interception": 0.28,
+              "Pass": 46.12,
+              "Player Off": 0.14,
+              "Player On": 0.14,
+              "Pressure": 4.68,
+              "Shot": 0.85,
+              "Substitution": 0.14
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 40218,
+      "player_name": "Sylvain Distin",
+      "positions": [
+        {
+          "position": "Left Center Back",
+          "minutes_played": 876.13,
+          "minutes_played_seconds": 52568,
+          "total": {
+            "event_count": 1320,
+            "event_types": {
+              "Ball Receipt*": 317,
+              "Ball Recovery": 40,
+              "Block": 14,
+              "Carry": 286,
+              "Clearance": 44,
+              "Dispossessed": 2,
+              "Dribble": 3,
+              "Dribbled Past": 10,
+              "Duel": 35,
+              "Foul Committed": 5,
+              "Foul Won": 2,
+              "Interception": 4,
+              "Pass": 479,
+              "Pressure": 76,
+              "Shield": 1,
+              "Shot": 2
+            }
+          },
+          "per_90": {
+            "event_count": 135.6,
+            "event_types": {
+              "Ball Receipt*": 32.56,
+              "Ball Recovery": 4.11,
+              "Block": 1.44,
+              "Carry": 29.38,
+              "Clearance": 4.52,
+              "Dispossessed": 0.21,
+              "Dribble": 0.31,
+              "Dribbled Past": 1.03,
+              "Duel": 3.6,
+              "Foul Committed": 0.51,
+              "Foul Won": 0.21,
+              "Interception": 0.41,
+              "Pass": 49.2,
+              "Pressure": 7.81,
+              "Shield": 0.1,
+              "Shot": 0.21
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 45014,
+      "player_name": "Tokelo Anthony Rantie",
+      "positions": []
+    },
+    {
+      "player_id": 9626,
+      "player_name": "Tommy Elphick",
+      "positions": [
+        {
+          "position": "Right Center Back",
+          "minutes_played": 1068.72,
+          "minutes_played_seconds": 64123,
+          "total": {
+            "event_count": 1329,
+            "event_types": {
+              "Ball Receipt*": 343,
+              "Ball Recovery": 28,
+              "Block": 6,
+              "Carry": 291,
+              "Clearance": 53,
+              "Dispossessed": 2,
+              "Dribbled Past": 6,
+              "Duel": 34,
+              "Foul Committed": 10,
+              "Foul Won": 6,
+              "Injury Stoppage": 2,
+              "Interception": 16,
+              "Miscontrol": 2,
+              "Pass": 462,
+              "Pressure": 63,
+              "Shot": 5
+            }
+          },
+          "per_90": {
+            "event_count": 111.92,
+            "event_types": {
+              "Ball Receipt*": 28.89,
+              "Ball Recovery": 2.36,
+              "Block": 0.51,
+              "Carry": 24.51,
+              "Clearance": 4.46,
+              "Dispossessed": 0.17,
+              "Dribbled Past": 0.51,
+              "Duel": 2.86,
+              "Foul Committed": 0.84,
+              "Foul Won": 0.51,
+              "Injury Stoppage": 0.17,
+              "Interception": 1.35,
+              "Miscontrol": 0.17,
+              "Pass": 38.91,
+              "Pressure": 5.31,
+              "Shot": 0.42
+            }
+          }
+        }
+      ]
+    },
+    {
+      "player_id": 3323,
+      "player_name": "Tyrone Mings",
+      "positions": []
+    },
+    {
+      "player_id": 13573,
+      "player_name": "Yann Kermorgant",
+      "positions": []
+    }
+  ]
+}

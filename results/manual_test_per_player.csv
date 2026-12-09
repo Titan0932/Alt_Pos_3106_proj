@@ -1,0 +1,19 @@
+player_id,player_name,main_position,qualifying_alternatives,has_qualifying_alt,only_unsupported_alt,top_k_positions,matched_alternatives,hit,main_in_top_1,main_in_top_k,method
+3329,Cédric Soares,Right Back,Right Wing Back,1,0,Left Defensive Midfield|Left Wing|Center Forward|Left Center Midfield|Right Wing,,0,0,0,frequency_baseline
+3626,Ben Watson,Left Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Left Defensive Midfield|Left Wing|Center Forward|Left Center Midfield|Right Wing,Left Center Midfield,1,1,1,frequency_baseline
+3944,Gylfi Sigurðsson,Center Attacking Midfield,Center Forward|Left Attacking Midfield|Left Wing,1,0,Left Defensive Midfield|Left Wing|Center Forward|Left Center Midfield|Right Wing,Center Forward|Left Wing,1,0,0,frequency_baseline
+9536,Modou Barrow,Right Wing,Left Wing,1,0,Left Defensive Midfield|Left Wing|Center Forward|Left Center Midfield|Right Wing,Left Wing,1,0,1,frequency_baseline
+19288,Martín Demichelis,Left Center Back,Right Center Back,1,0,Left Defensive Midfield|Left Wing|Center Forward|Left Center Midfield|Right Wing,,0,0,0,frequency_baseline
+20045,Ryan Bertrand,Left Back,Left Center Back|Left Wing Back,1,0,Left Defensive Midfield|Left Wing|Center Forward|Left Center Midfield|Right Wing,,0,0,0,frequency_baseline
+3329,Cédric Soares,Right Back,Right Wing Back,1,0,Right Wing Back|Left Wing Back|Left Back|Right Back|Right Midfield,Right Wing Back,1,0,1,nearest_average_baseline
+3626,Ben Watson,Left Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Right Back|Left Back|Right Defensive Midfield|Right Center Midfield|Right Wing Back,Right Center Midfield|Right Defensive Midfield,1,0,0,nearest_average_baseline
+3944,Gylfi Sigurðsson,Center Attacking Midfield,Center Forward|Left Attacking Midfield|Left Wing,1,0,Center Attacking Midfield|Left Wing|Left Midfield|Right Wing|Right Midfield,Left Wing,1,1,1,nearest_average_baseline
+9536,Modou Barrow,Right Wing,Left Wing,1,0,Right Wing|Left Wing|Right Midfield|Left Midfield|Center Attacking Midfield,Left Wing,1,1,1,nearest_average_baseline
+19288,Martín Demichelis,Left Center Back,Right Center Back,1,0,Left Center Back|Right Center Back|Right Back|Left Back|Right Defensive Midfield,Right Center Back,1,1,1,nearest_average_baseline
+20045,Ryan Bertrand,Left Back,Left Center Back|Left Wing Back,1,0,Right Back|Left Back|Left Wing Back|Right Wing Back|Left Center Back,Left Center Back|Left Wing Back,1,0,1,nearest_average_baseline
+3329,Cédric Soares,Right Back,Right Wing Back,1,0,Left Back|Right Back|Right Wing Back|Left Wing Back|Right Midfield,Right Wing Back,1,0,1,random_forest
+3626,Ben Watson,Left Defensive Midfield,Center Defensive Midfield|Left Center Midfield|Right Center Midfield|Right Defensive Midfield,1,0,Right Back|Left Back|Left Center Midfield|Right Center Midfield|Left Defensive Midfield,Left Center Midfield|Right Center Midfield,1,0,1,random_forest
+3944,Gylfi Sigurðsson,Center Attacking Midfield,Center Forward|Left Attacking Midfield|Left Wing,1,0,Right Wing|Left Wing|Center Attacking Midfield|Left Midfield|Right Midfield,Left Wing,1,0,1,random_forest
+9536,Modou Barrow,Right Wing,Left Wing,1,0,Right Midfield|Right Wing|Left Wing|Right Center Forward|Left Midfield,Left Wing,1,0,1,random_forest
+19288,Martín Demichelis,Left Center Back,Right Center Back,1,0,Left Center Back|Right Center Back|Right Back|Left Defensive Midfield|Center Defensive Midfield,Right Center Back,1,1,1,random_forest
+20045,Ryan Bertrand,Left Back,Left Center Back|Left Wing Back,1,0,Left Back|Right Back|Left Wing Back|Right Wing Back|Right Center Midfield,Left Wing Back,1,1,1,random_forest

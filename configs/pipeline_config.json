@@ -1,5 +1,5 @@
 {
-  "input_csv": "premier_league_2015_16_player_position_stats.csv",
+  "input_csv": "extracted/player_data.csv",
   "dropped_positions": [
     "Goalkeeper",
     "Center Midfield",
@@ -11,5 +11,17 @@
   "position_min_minutes_overrides": {
     "Left Wing Back": 90.0,
     "Right Wing Back": 90.0
+  },
+  "alternative_min_minutes": 180.0,
+  "random_seed": 42,
+  "general_test_fraction": 0.20,
+  "cv_folds": 5,
+  "top_k": 5,
+  "rf_n_estimators": 300,
+  "rf_grid": {
+    "max_depth": [8, 16, null],
+    "min_samples_leaf": [1, 3],
+    "class_weight": [null, "balanced"],
+    "sample_weight_mode": ["none", "minutes"]
   }
 }
