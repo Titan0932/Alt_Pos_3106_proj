@@ -16,7 +16,6 @@ import numpy as np
 import pandas as pd
 from sklearn.ensemble import RandomForestClassifier
 
-from modeling.config import MODEL_FEATURE_COLUMNS
 from modeling.features import FeaturePreprocessor
 
 RANKING_COLUMNS: tuple[str, ...] = (
@@ -215,7 +214,9 @@ class RandomForestRecommender(BaseRecommender):
         self.feature_importances_ = {
             feature_name: round(float(importance), 4)
             for feature_name, importance in zip(
-                MODEL_FEATURE_COLUMNS, self.clf.feature_importances_, strict=True
+                self.preprocessor.feature_columns_,
+                self.clf.feature_importances_,
+                strict=True,
             )
         }
         return self

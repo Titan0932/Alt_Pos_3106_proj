@@ -20,10 +20,10 @@ import numpy as np
 import pandas as pd
 
 from modeling.config import (
-    FEATURE_DISPLAY_META,
-    MODEL_FEATURE_COLUMNS,
     PIPELINE_CONFIG_PATH,
     RESULTS_DIR,
+    extract_event_per_90_columns,
+    feature_display_meta,
     load_config,
     resolve_input_csv,
 )
@@ -64,8 +64,9 @@ def format_player_walkthrough(
     """Format a human-readable recommendation walkthrough report for one player."""
     models = bundle["models"]
     role_means: pd.DataFrame = bundle["role_feature_means"]
+    feature_columns = _resolve_bundle_feature_columns(bundle, player_row)
 
-    player_feature_df = pd.DataFrame([player_row])[MODEL_FEATURE_COLUMNS]
+    player_feature_df = pd.DataFrame([player_row])[feature_columns]
     player_features = player_feature_df.iloc[0]
 
     player_id = int(player_row["player_id"])
@@ -159,20 +160,26 @@ def _format_player_header(
     total_minutes = float(player_row["minutes_played"])
     split_label = str(split_row["split"]) if split_row is not None else "unknown"
 
-    return [
+    lines = [
         "=" * REPORT_WIDTH,
         f"PLAYER POSITION RECOMMENDATION WALKTHROUGH: {player_name} (ID: {player_id})",
         "=" * REPORT_WIDTH,
-        f"Team(s)                : {teams}",
-        f"Split                  : {split_label}",
-        f"Total outfield minutes : {total_minutes:.1f} min",
-        f"Main position          : {main_position} ({main_position_minutes:.1f} min)",
-        (
-            "Verified alternatives  : "
-            f"{', '.join(verified_alternatives) if verified_alternatives else 'None'}"
-        ),
-        "",
     ]
+    if teams:
+        lines.append(f"Team(s)                : {teams}")
+    lines.extend(
+        [
+            f"Split                  : {split_label}",
+            f"Total outfield minutes : {total_minutes:.1f} min",
+            f"Main position          : {main_position} ({main_position_minutes:.1f} min)",
+            (
+                "Verified alternatives  : "
+                f"{', '.join(verified_alternatives) if verified_alternatives else 'None'}"
+            ),
+            "",
+        ]
+    )
+    return lines
 
 
 def _format_method_rankings(
@@ -208,6 +215,12 @@ def _format_profile_comparisons(
     overall_mean = role_means.mean(axis=0)
     overall_std = role_means.std(axis=0).replace(0, np.nan)
 
+    feature_columns = list(player_features.index)
+    label_width = max(
+        (len(feature_display_meta(col)[0]) for col in feature_columns),
+        default=20,
+    )
+
     lines = [
         "-" * REPORT_WIDTH,
         f"PROFILE COMPARISONS FOR RANDOM FOREST TOP-{len(rf_rankings_df)} (player vs. role training avg)",
@@ -227,20 +240,20 @@ def _format_profile_comparisons(
         lines.append(f"#{row.rank} {role} (RF prob = {row.score:.3f}):")
         lines.append("   Closest role matches:")
         for feature_column in match_features:
-            label, unit = FEATURE_DISPLAY_META[feature_column]
+            label, unit = feature_display_meta(feature_column)
             player_value = player_features[feature_column]
             role_average = role_means.loc[role, feature_column]
             lines.append(
-                f"     - {label:20s}: player {player_value:6.2f}{unit}  vs.  {role} avg {role_average:6.2f}{unit}"
+                f"     - {label:{label_width}s}: player {player_value:6.2f}{unit}  vs.  {role} avg {role_average:6.2f}{unit}"
             )
         lines.append("   Largest gaps:")
         for feature_column in gap_features:
-            label, unit = FEATURE_DISPLAY_META[feature_column]
+            label, unit = feature_display_meta(feature_column)
             player_value = player_features[feature_column]
             role_average = role_means.loc[role, feature_column]
             delta = player_value - role_average
             lines.append(
-                f"     - {label:20s}: player {player_value:6.2f}{unit}  vs.  {role} avg {role_average:6.2f}{unit}  ({delta:+.2f})"
+                f"     - {label:{label_width}s}: player {player_value:6.2f}{unit}  vs.  {role} avg {role_average:6.2f}{unit}  ({delta:+.2f})"
             )
     lines.append("")
     return lines
@@ -263,7 +276,7 @@ def _pick_comparison_features(
     """
     positive_role_gaps: list[tuple[str, float]] = []
     all_gaps: list[tuple[str, float]] = []
-    for feature_column in MODEL_FEATURE_COLUMNS:
+    for feature_column in player_features.index:
         std_value = overall_std[feature_column]
         if pd.isna(std_value) or pd.isna(player_features[feature_column]):
             continue
@@ -287,6 +300,20 @@ def _pick_comparison_features(
         if feature_column not in selected_match_set
     ][:n_gaps]
     return selected_matches, selected_gaps
+
+
+def _resolve_bundle_feature_columns(
+    bundle: dict[str, Any], player_row: pd.Series
+) -> list[str]:
+    """Resolve the ordered feature list expected by the saved model bundle."""
+    locked_config = bundle.get("locked_config") or {}
+    feature_columns = locked_config.get("feature_columns")
+    if feature_columns:
+        return list(feature_columns)
+    role_means = bundle.get("role_feature_means")
+    if isinstance(role_means, pd.DataFrame) and len(role_means.columns) > 0:
+        return list(role_means.columns)
+    return extract_event_per_90_columns(player_row.index)
 
 
 def _lookup_player_split(

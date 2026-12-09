@@ -6,7 +6,7 @@ Right Wing,5,5,3,60.0,0,frequency_baseline
 Center Attacking Midfield,4,4,2,50.0,0,frequency_baseline
 Left Center Back,7,4,0,0.0,0,frequency_baseline
 Left Back,8,3,0,0.0,0,frequency_baseline
-Left Center Midfield,3,3,0,0.0,0,frequency_baseline
+Left Center Midfield,3,3,1,33.33,0,frequency_baseline
 Left Defensive Midfield,4,3,2,66.67,0,frequency_baseline
 Right Center Midfield,3,3,3,100.0,0,frequency_baseline
 Right Defensive Midfield,4,3,3,100.0,0,frequency_baseline
@@ -22,18 +22,18 @@ Left Wing,5,5,5,100.0,0,nearest_average_baseline
 Right Wing,5,5,5,100.0,0,nearest_average_baseline
 Center Attacking Midfield,4,4,2,50.0,0,nearest_average_baseline
 Left Center Back,7,4,4,100.0,0,nearest_average_baseline
-Left Back,8,3,2,66.67,0,nearest_average_baseline
-Left Center Midfield,3,3,2,66.67,0,nearest_average_baseline
+Left Back,8,3,3,100.0,0,nearest_average_baseline
+Left Center Midfield,3,3,3,100.0,0,nearest_average_baseline
 Left Defensive Midfield,4,3,3,100.0,0,nearest_average_baseline
 Right Center Midfield,3,3,3,100.0,0,nearest_average_baseline
 Right Defensive Midfield,4,3,3,100.0,0,nearest_average_baseline
-Center Defensive Midfield,2,2,2,100.0,0,nearest_average_baseline
+Center Defensive Midfield,2,2,1,50.0,0,nearest_average_baseline
 Right Back,8,2,2,100.0,0,nearest_average_baseline
-Right Midfield,2,2,2,100.0,0,nearest_average_baseline
+Right Midfield,2,2,1,50.0,0,nearest_average_baseline
 Left Center Forward,1,1,1,100.0,0,nearest_average_baseline
 Left Midfield,2,1,1,100.0,0,nearest_average_baseline
 Right Center Forward,1,1,1,100.0,0,nearest_average_baseline
-Center Forward,10,6,5,83.33,0,random_forest
+Center Forward,10,6,6,100.0,0,random_forest
 Right Center Back,8,6,5,83.33,1,random_forest
 Left Wing,5,5,5,100.0,0,random_forest
 Right Wing,5,5,5,100.0,0,random_forest
@@ -46,7 +46,7 @@ Right Center Midfield,3,3,3,100.0,0,random_forest
 Right Defensive Midfield,4,3,3,100.0,0,random_forest
 Center Defensive Midfield,2,2,2,100.0,0,random_forest
 Right Back,8,2,2,100.0,0,random_forest
-Right Midfield,2,2,2,100.0,0,random_forest
+Right Midfield,2,2,1,50.0,0,random_forest
 Left Center Forward,1,1,1,100.0,0,random_forest
 Left Midfield,2,1,1,100.0,0,random_forest
 Right Center Forward,1,1,1,100.0,0,random_forest

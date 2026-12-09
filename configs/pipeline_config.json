@@ -1,5 +1,5 @@
 {
-  "input_csv": "premier_league_2015_16_player_position_stats.csv",
+  "input_csv": "extracted/player_data.csv",
   "dropped_positions": [
     "Goalkeeper",
     "Center Midfield",

@@ -1,6 +1,6 @@
 """Train, tune via 5-fold player-grouped CV, and evaluate all 3 position recommenders.
 
-Reads the extracted player-position CSV (`premier_league_2015_16_player_position_stats.csv`)
+Reads the extracted player-position CSV (`input_csv` in `configs/pipeline_config.json`)
 via `modeling.data_loader` and uses the player-grouped splits in `results/player_splits.csv`.
 
 Run from the repository root:
@@ -14,7 +14,7 @@ import functools
 import itertools
 import json
 import pickle
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -22,9 +22,9 @@ import numpy as np
 import pandas as pd
 
 from modeling.config import (
-    MODEL_FEATURE_COLUMNS,
     PIPELINE_CONFIG_PATH,
     RESULTS_DIR,
+    extract_event_per_90_columns,
     load_config,
     resolve_input_csv,
 )
@@ -58,10 +58,16 @@ def run_cv_for_model(
     config: dict[str, Any],
     model_factory: Callable[[], BaseRecommender],
     sample_weight_mode: str = "none",
+    feature_columns: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     """Run player-grouped K-fold cross-validation on development players and return summary."""
     num_folds = int(config["cv_folds"])
     top_k = int(config["top_k"])
+    model_features = (
+        list(feature_columns)
+        if feature_columns is not None
+        else extract_event_per_90_columns(position_totals.columns)
+    )
 
     development_splits = splits_df[splits_df["split"] == SPLIT_DEVELOPMENT]
     fold_rankings: list[pd.DataFrame] = []
@@ -85,9 +91,9 @@ def run_cv_for_model(
             player_combined["player_id"].isin(validation_player_ids)
         ].copy()
 
-        train_features = train_positions[MODEL_FEATURE_COLUMNS]
+        train_features = train_positions[model_features]
         train_labels = train_positions["position"]
-        validation_features = validation_players[MODEL_FEATURE_COLUMNS]
+        validation_features = validation_players[model_features]
         sample_weights = _make_sample_weight(train_positions, sample_weight_mode)
 
         model = model_factory()
@@ -123,6 +129,7 @@ def run_pipeline(
     results_dir.mkdir(parents=True, exist_ok=True)
 
     position_totals, player_combined = load_tables(input_csv, config)
+    feature_columns = extract_event_per_90_columns(position_totals.columns)
     splits_path = results_dir / SPLITS_FILENAME
     if not splits_path.exists():
         raise FileNotFoundError(
@@ -132,17 +139,27 @@ def run_pipeline(
 
     top_k = int(config["top_k"])
     print(
-        f"Loaded {len(position_totals)} training rows ({position_totals['position'].nunique()} roles) and "
-        f"{len(player_combined)} players from {input_csv.name}"
+        f"Loaded {len(position_totals)} training rows ({position_totals['position'].nunique()} roles), "
+        f"{len(player_combined)} players, and {len(feature_columns)} per-90 features from {input_csv.name}"
     )
 
     # 1. Baselines on 5-fold CV.
     print("Running 5-fold player-grouped CV on development players...")
     frequency_cv = run_cv_for_model(
-        position_totals, player_combined, splits_df, config, FrequencyBaseline
+        position_totals,
+        player_combined,
+        splits_df,
+        config,
+        FrequencyBaseline,
+        feature_columns=feature_columns,
     )
     nearest_average_cv = run_cv_for_model(
-        position_totals, player_combined, splits_df, config, NearestAverageBaseline
+        position_totals,
+        player_combined,
+        splits_df,
+        config,
+        NearestAverageBaseline,
+        feature_columns=feature_columns,
     )
 
     # 2. Tune Random Forest grid on 5-fold CV.
@@ -151,6 +168,7 @@ def run_pipeline(
         player_combined=player_combined,
         splits_df=splits_df,
         config=config,
+        feature_columns=feature_columns,
     )
     tuning_results_df.to_csv(results_dir / CV_TUNING_FILENAME, index=False)
 
@@ -178,7 +196,7 @@ def run_pipeline(
         position_totals["player_id"].isin(development_ids)
     ].copy()
     fitted_models, supported_roles, role_feature_means, feature_importances_df = (
-        _fit_final_models(development_positions, best_rf_params)
+        _fit_final_models(development_positions, best_rf_params, feature_columns)
     )
     feature_importances_df.to_csv(results_dir / RF_IMPORTANCES_FILENAME, index=False)
 
@@ -188,6 +206,7 @@ def run_pipeline(
         eval_player_ids=general_test_ids,
         fitted_models=fitted_models,
         supported_roles=supported_roles,
+        feature_columns=feature_columns,
         top_k=top_k,
         results_dir=results_dir,
         split_prefix=SPLIT_GENERAL_TEST,
@@ -197,6 +216,7 @@ def run_pipeline(
         eval_player_ids=manual_test_ids,
         fitted_models=fitted_models,
         supported_roles=supported_roles,
+        feature_columns=feature_columns,
         top_k=top_k,
         results_dir=results_dir,
         split_prefix=SPLIT_MANUAL_TEST,
@@ -206,7 +226,7 @@ def run_pipeline(
         "input_csv": str(input_csv),
         "best_rf_params": best_rf_params,
         "supported_roles": supported_roles,
-        "feature_columns": MODEL_FEATURE_COLUMNS,
+        "feature_columns": feature_columns,
         "dev_training_rows": int(len(development_positions)),
         "dev_training_players": int(development_positions["player_id"].nunique()),
         "general_test_players": int(len(general_test_ids)),
@@ -266,6 +286,7 @@ def _tune_random_forest_grid(
     player_combined: pd.DataFrame,
     splits_df: pd.DataFrame,
     config: dict[str, Any],
+    feature_columns: Sequence[str],
 ) -> tuple[dict[str, Any], pd.DataFrame, dict[str, Any]]:
     """Evaluate all configured Random Forest grid combinations via 5-fold CV."""
     seed = int(config["random_seed"])
@@ -301,6 +322,7 @@ def _tune_random_forest_grid(
             config,
             model_factory=model_factory,
             sample_weight_mode=sample_weight_mode,
+            feature_columns=feature_columns,
         )
         params = {
             "n_estimators": n_estimators,
@@ -354,10 +376,12 @@ def _build_cv_comparison_table(
 def _fit_final_models(
     development_positions: pd.DataFrame,
     best_rf_params: dict[str, Any],
+    feature_columns: Sequence[str],
 ) -> tuple[dict[str, BaseRecommender], list[str], pd.DataFrame, pd.DataFrame]:
     """Fit all 3 recommenders on the full development set and extract profile summaries."""
+    feature_list = list(feature_columns)
     supported_roles = sorted(development_positions["position"].unique())
-    development_features = development_positions[MODEL_FEATURE_COLUMNS]
+    development_features = development_positions[feature_list]
     development_labels = development_positions["position"]
     sample_weights = _make_sample_weight(
         development_positions, best_rf_params["sample_weight_mode"]
@@ -365,7 +389,7 @@ def _fit_final_models(
 
     role_feature_means = (
         development_features.assign(position=development_labels.values)
-        .groupby("position")[MODEL_FEATURE_COLUMNS]
+        .groupby("position")[feature_list]
         .mean()
         .round(3)
     )
@@ -406,6 +430,7 @@ def _evaluate_held_out_split(
     eval_player_ids: set[int],
     fitted_models: dict[str, BaseRecommender],
     supported_roles: list[str],
+    feature_columns: Sequence[str],
     top_k: int,
     results_dir: Path,
     split_prefix: str,
@@ -416,7 +441,7 @@ def _evaluate_held_out_split(
         .sort_values("player_id")
         .copy()
     )
-    eval_features = eval_players[MODEL_FEATURE_COLUMNS]
+    eval_features = eval_players[list(feature_columns)]
     supported_role_set = set(supported_roles)
 
     summaries: list[dict[str, Any]] = []

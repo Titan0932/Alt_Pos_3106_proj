@@ -1,8 +1,9 @@
-"""Shared paths, feature definitions, and config loader for the modeling pipeline."""
+"""Shared paths, event column prefix helpers, and config loader for the modeling pipeline."""
 
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -13,78 +14,77 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 
 PIPELINE_CONFIG_PATH = CONFIGS_DIR / "pipeline_config.json"
 MANUAL_TEST_PLAYERS_PATH = CONFIGS_DIR / "manual_test_players.json"
-DEFAULT_INPUT_CSV = PROJECT_ROOT / "premier_league_2015_16_player_position_stats.csv"
+DEFAULT_INPUT_CSV = PROJECT_ROOT / "extracted" / "player_data.csv"
 
-# Single source of truth for the stats used by the models.
-# Replace this list with `EVENT_TYPES` from `scripts/functions.py` once its CSV is ready;
-# spaces are normalized to underscores automatically when building CSV column names.
-SELECTED_EVENTS: list[str] = [
-    "pass",
-    "ball_receipt",
-    "carry",
-    "dribble",
-    "shot",
-    "duel",
-    "dispossessed",
-    "miscontrol",
-    "foul_won",
-    "pressure",
-    "ball_recovery",
-    "clearance",
-    "block",
-    "interception",
-    "dribbled_past",
-    "foul_committed",
-]
-
+# Column prefixes used to identify event statistics dynamically from the CSV.
+EVENT_PREFIX = "event_"
 EVENT_TOTAL_PREFIX = "event_total_"
 EVENT_PER_90_PREFIX = "event_per_90_"
 
 
-def _event_slug(event_name: str) -> str:
-    """Normalize an event name (e.g., 'pass attempt' -> 'pass_attempt')."""
-    return event_name.strip().lower().replace(" ", "_")
+def is_event_total_column(column: str) -> bool:
+    """Return True if `column` is a raw event-total column (`event_total_*`)."""
+    return column.startswith(EVENT_TOTAL_PREFIX) and len(column) > len(EVENT_TOTAL_PREFIX)
 
 
-RAW_EVENT_TOTAL_COLUMNS: list[str] = [
-    f"{EVENT_TOTAL_PREFIX}{_event_slug(name)}" for name in SELECTED_EVENTS
-]
+def is_event_per_90_column(column: str) -> bool:
+    """Return True if `column` is a per-90 event feature column (`event_per_90_*`)."""
+    return column.startswith(EVENT_PER_90_PREFIX) and len(column) > len(EVENT_PER_90_PREFIX)
 
-# Exact ordered list of numeric features fed into the models.
-MODEL_FEATURE_COLUMNS: list[str] = [
-    f"{EVENT_PER_90_PREFIX}{_event_slug(name)}" for name in SELECTED_EVENTS
-]
 
-# Optional pretty display labels for walkthrough output; any new event added to
-# SELECTED_EVENTS falls back automatically to a title-cased label with "/90".
-_DISPLAY_LABEL_OVERRIDES: dict[str, str] = {
-    "pass": "Passes",
-    "ball_receipt": "Ball receipts",
-    "carry": "Carries",
-    "dribble": "Dribbles",
-    "shot": "Shots",
-    "duel": "Duels",
-    "dispossessed": "Dispossessed",
-    "miscontrol": "Miscontrols",
-    "foul_won": "Fouls won",
-    "pressure": "Pressures",
-    "ball_recovery": "Ball recoveries",
-    "clearance": "Clearances",
-    "block": "Blocks",
-    "interception": "Interceptions",
-    "dribbled_past": "Dribbled past",
-    "foul_committed": "Fouls committed",
-}
+def is_event_column(column: str) -> bool:
+    """Return True if `column` is an event-total or event-per-90 column."""
+    return is_event_total_column(column) or is_event_per_90_column(column)
 
-FEATURE_DISPLAY_META: dict[str, tuple[str, str]] = {
-    f"{EVENT_PER_90_PREFIX}{_event_slug(name)}": (
-        _DISPLAY_LABEL_OVERRIDES.get(
-            _event_slug(name), _event_slug(name).replace("_", " ").capitalize()
-        ),
-        "/90",
-    )
-    for name in SELECTED_EVENTS
-}
+
+def extract_event_total_columns(columns: Iterable[str]) -> list[str]:
+    """Return all `event_total_*` columns in their original order."""
+    return [str(col) for col in columns if is_event_total_column(str(col))]
+
+
+def extract_event_per_90_columns(columns: Iterable[str]) -> list[str]:
+    """Return all `event_per_90_*` columns in their original order."""
+    return [str(col) for col in columns if is_event_per_90_column(str(col))]
+
+
+def total_to_per_90_column(total_column: str) -> str:
+    """Map an `event_total_<slug>` column name to `event_per_90_<slug>`."""
+    if not is_event_total_column(total_column):
+        raise ValueError(
+            f"Expected column starting with {EVENT_TOTAL_PREFIX!r}, got {total_column!r}"
+        )
+    slug = total_column.removeprefix(EVENT_TOTAL_PREFIX)
+    return f"{EVENT_PER_90_PREFIX}{slug}"
+
+
+def per_90_to_total_column(per_90_column: str) -> str:
+    """Map an `event_per_90_<slug>` column name to `event_total_<slug>`."""
+    if not is_event_per_90_column(per_90_column):
+        raise ValueError(
+            f"Expected column starting with {EVENT_PER_90_PREFIX!r}, got {per_90_column!r}"
+        )
+    slug = per_90_column.removeprefix(EVENT_PER_90_PREFIX)
+    return f"{EVENT_TOTAL_PREFIX}{slug}"
+
+
+def feature_display_meta(feature_column: str) -> tuple[str, str]:
+    """Derive a human-readable `(label, unit)` pair for any event feature column."""
+    if is_event_per_90_column(feature_column):
+        slug = feature_column.removeprefix(EVENT_PER_90_PREFIX)
+        unit = "/90"
+    elif is_event_total_column(feature_column):
+        slug = feature_column.removeprefix(EVENT_TOTAL_PREFIX)
+        unit = ""
+    else:
+        slug = feature_column
+        unit = ""
+
+    raw_label = slug.replace("_", " ").strip()
+    if any(ch.isupper() for ch in raw_label):
+        label = raw_label
+    else:
+        label = raw_label.capitalize()
+    return label, unit
 
 
 def load_config(path: Path = PIPELINE_CONFIG_PATH) -> dict[str, Any]:
