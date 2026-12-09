@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 import pandas as pd
@@ -410,8 +411,10 @@ def generate_csv(players, dest_str):
             #    continue
             position_name = position["position_name"]
             minutes_played = position["seconds_played"]/60
+            if minutes_played <= 0:
+                continue
             events_total = list(position["events"].values())
-            events_per_90 = [round(x/minutes_played, 2) for x in events_total]
+            events_per_90 = [round((x / minutes_played) * 90, 2) for x in events_total]
             minutes_played = round(minutes_played, 2)
 
             temp_row = [id, name, matches_played, position_name, minutes_played, *events_total, *events_per_90]
@@ -420,6 +423,26 @@ def generate_csv(players, dest_str):
     df.to_csv(f"{dest_str}/player_data.csv", index=False)
     
     return df
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="Extract player-position event statistics from StatsBomb data into a CSV."
+    )
+  
+    parser.add_argument(
+        "--output-dir",
+        type=str,
+        default="extracted",
+        help="Directory where player_data.csv will be written (default: extracted)",
+    )
+    args = parser.parse_args()
+
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    players = populate_season_match_data(COMPETITION_ID, SEASON_ID)
+    df = generate_csv(players, str(output_dir))
+    print(f"Wrote {len(df)} rows to {output_dir / 'player_data.csv'}")
 
 
 
